@@ -552,6 +552,35 @@ DAY["2026-12-08"]["carry"] = [{"day": "2026-11-20", "from": "Fri Nov 20", "say":
                                          "Oven and cooktop, Note 4 under Table 220.55: one wall oven or one cooktop counts at its nameplate. A cooktop and up to two wall ovens on one circuit in the same room: add the nameplates and treat the total as one range. A 6 kW cooktop and two 4 kW ovens are one 14 kW range, 8.8 kW.",
                                          "Air conditioning against heat, 220.60: count only the larger. Heat counts in full (220.51). A/C in VA is amperes × volts: 25 A at 240 V is 6,000 VA, so against 10 kW of heat you count the 10 kW."]}]
 DAY["2026-11-20"]["carried_to"] = "2026-12-08"
+# 2c. SAT NOV 21: THE QUIZ WAS TAKEN (12 of 12), THE VIDEO AND THE DRILL WERE NOT (2026-11-21). The video is 100
+#     minutes and Tuesday's twenty questions are all Unit 17, so it has to be seen by then, and neither Monday nor
+#     Tuesday had 83 minutes. The captions say where the questions come from: nonlinear loads 45:25 to 56:40, then
+#     frequency, phase and peak against effective 75:45 to 98:08. The first 45 minutes are history and rectifiers
+#     and 56:40 to 75:45 is drives and power quality; none of Tuesday's twenty is drawn from either (five questions
+#     elsewhere in the bank cite 17.2, in the theory unit quiz he took before this plan and the theory final). So Tuesday
+#     watches those two parts (28 minutes at his pace) ahead of its own power factor video. To make the room,
+#     Tuesday's series-parallel video goes to Wed Dec 2 and the lighting load stretch from 2b goes to Fri Nov 27.
+#     The drill goes to Thu Nov 26, the one night that week with no video.
+DAY["2026-11-27"]["carry"] = DAY["2026-11-24"].pop("carry")
+_u16 = [v for v in DAY["2026-11-24"]["video"] if v["id"] == "ETC6U16"]
+assert len(_u16) == 1 and len(DAY["2026-11-24"]["video"]) == 2
+DAY["2026-11-24"]["video"] = [v for v in DAY["2026-11-24"]["video"] if v["id"] != "ETC6U16"]
+DAY["2026-11-24"]["title"] = "Theory IV · alternating current, power factor"
+DAY["2026-11-24"]["carry"] = [{"day": "2026-11-21", "from": "Sat Nov 21", "say": "the two parts of the alternating current video that Tuesday's questions come from", "vsay": "the two parts of the alternating current video tonight's questions come from",
+                               "video": [vid("ETC7U17", 2725, 3400, "Nonlinear loads: the current waveform does not follow the shape of the voltage"),
+                                         vid("ETC7U17", 4545, 5888, "Frequency, in phase and out of phase, then peak against effective (RMS)")],
+                               "steps": ["Watch these two before tonight's questions; all twenty come from them. The rest of that video is history and variable-speed drives; none of the twenty asks about it.",
+                                         "Peak = effective × 1.414. Effective (RMS) = peak × 0.707. A 120 V circuit peaks at 120 × 1.414 = 170 V; 170 × 0.707 = 120.",
+                                         "Three one-liners he does not say in these two parts. Nonlinear loads make harmonics: waveforms at a multiple of the 60 Hz fundamental. Voltage is always the reference waveform. In a purely capacitive circuit the current leads the voltage by up to 90°; in a purely inductive one it lags."]}]
+DAY["2026-11-21"]["carried_to"] = "2026-11-24"
+DAY["2026-11-24"]["quiz_gate"] = "carry"   # the twenty come from the carried parts, so they may be taken before the power factor video
+DAY["2026-11-24"]["pages"] = DAY["2026-11-21"]["pages"] + [p for p in DAY["2026-11-24"]["pages"] if p["what"] != "Unit 16"]
+assert len(DAY["2026-11-24"]["pages"]) == 2
+DAY["2026-11-24"]["steps"] = ["Order tonight: the two alternating current parts, then the twenty questions while it is fresh, then the power factor video. Its formulas: PF = W ÷ VA; VA = E × I, × 1.732 for three-phase. Its questions come Saturday."]
+DAY["2026-12-02"]["carry"] = [{"day": "2026-11-24", "from": "Tue Nov 24", "say": "the 14-minute series-parallel video", "vsay": "series-parallel circuits",
+                               "video": _u16, "steps": ["Moved off Tue Nov 24 to make room there. In the book: Exam Prep p.71–72 (printed 51–52), Unit 16."]}]
+DAY["2026-11-21"]["drill_at"] = "2026-11-26"
+DAY["2026-11-26"].setdefault("drills_in", []).append("2026-11-21")
 # 3. Minutes that are true. A question that is a whole calculation gets two minutes; a reading night says how
 #    long the reading is; a notebook night redoes only as many misses as the night holds.
 for _day, _m in {"2026-12-01": 2, "2026-12-04": 2, "2026-12-07": 2, "2026-12-10": 2}.items(): DAY[_day]["minq"] = _m

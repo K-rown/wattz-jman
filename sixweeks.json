@@ -1137,7 +1137,9 @@
     "to": 22
    },
    "stars": [],
-   "minutes_real": 124
+   "carried_to": "2026-11-24",
+   "drill_at": "2026-11-26",
+   "minutes_real": 101
   },
   {
    "day": "2026-11-22",
@@ -1235,39 +1237,33 @@
   {
    "day": "2026-11-24",
    "kind": "study",
-   "title": "Theory IV · power factor, series-parallel",
+   "title": "Theory IV · alternating current, power factor",
    "video": [
     {
      "id": "ETC7U20",
      "from": 0,
      "to": 3121,
      "say": "Unit 20 true power, power factor, apparent power"
-    },
-    {
-     "id": "ETC6U16",
-     "from": 0,
-     "to": 841,
-     "say": "Unit 16 series-parallel circuits"
     }
    ],
    "pages": [
+    {
+     "book": "Exam Prep",
+     "printed": "55–62",
+     "viewer": "75–82",
+     "what": "Unit 17",
+     "url": "https://www.mikeholt.com/checkout/#/account/digital-books/book-viewer/23EP-DB/5382"
+    },
     {
      "book": "Exam Prep",
      "printed": "67–73",
      "viewer": "87–93",
      "what": "Unit 20",
      "url": "https://www.mikeholt.com/checkout/#/account/digital-books/book-viewer/23EP-DB/5382"
-    },
-    {
-     "book": "Exam Prep",
-     "printed": "51–52",
-     "viewer": "71–72",
-     "what": "Unit 16",
-     "url": "https://www.mikeholt.com/checkout/#/account/digital-books/book-viewer/23EP-DB/5382"
     }
    ],
    "steps": [
-    "The formulas tonight: PF = W ÷ VA; VA = E × I, × 1.732 for three-phase. The quiz is Unit 17, from the last theory night."
+    "Order tonight: the two alternating current parts, then the twenty questions while it is fresh, then the power factor video. Its formulas: PF = W ÷ VA; VA = E × I, × 1.732 for three-phase. Its questions come Saturday."
    ],
    "drill": {
     "mix": [
@@ -1299,26 +1295,33 @@
    "drill_at": "2026-12-09",
    "carry": [
     {
-     "day": "2026-11-20",
-     "from": "Fri Nov 20",
-     "say": "the 12 minutes of the dwelling video that work the lighting load",
-     "vsay": "the lighting load, worked on video",
+     "day": "2026-11-21",
+     "from": "Sat Nov 21",
+     "say": "the two parts of the alternating current video that Tuesday's questions come from",
+     "vsay": "the two parts of the alternating current video tonight's questions come from",
      "video": [
       {
-       "id": "23EPUnit6",
-       "from": 1643,
-       "to": 2340,
-       "say": "The lighting load, worked: 3 VA a square foot, then the 35%"
+       "id": "ETC7U17",
+       "from": 2725,
+       "to": 3400,
+       "say": "Nonlinear loads: the current waveform does not follow the shape of the voltage"
+      },
+      {
+       "id": "ETC7U17",
+       "from": 4545,
+       "to": 5888,
+       "say": "Frequency, in phase and out of phase, then peak against effective (RMS)"
       }
      ],
      "steps": [
-      "He teaches from the 2023 book. When he says 220.41, open 220.14(J); when he says Table 220.45, open Table 220.42. Both are highlighted in your book already.",
-      "Three steps, the same for every house. One: square feet × 3 VA, plus 1,500 VA for each of the two small-appliance circuits, plus 1,500 VA for the laundry circuit (220.52). Two: Table 220.42, the first 3,000 VA counts in full and the rest at 35%. Three: add those two.",
-      "A 2,000 sq ft house: 6,000 + 3,000 + 1,500 = 10,500 VA. First 3,000 in full; the other 7,500 × 0.35 = 2,625. 3,000 + 2,625 = 5,625 VA."
+      "Watch these two before tonight's questions; all twenty come from them. The rest of that video is history and variable-speed drives; none of the twenty asks about it.",
+      "Peak = effective × 1.414. Effective (RMS) = peak × 0.707. A 120 V circuit peaks at 120 × 1.414 = 170 V; 170 × 0.707 = 120.",
+      "Three one-liners he does not say in these two parts. Nonlinear loads make harmonics: waveforms at a multiple of the 60 Hz fundamental. Voltage is always the reference waveform. In a purely capacitive circuit the current leads the voltage by up to 90°; in a purely inductive one it lags."
      ]
     }
    ],
-   "minutes_real": 95
+   "quiz_gate": "carry",
+   "minutes_real": 101
   },
   {
    "day": "2026-11-25",
@@ -1438,8 +1441,11 @@
     "23UNEC1Article344",
     "23UNEC1Article352"
    ],
+   "drills_in": [
+    "2026-11-21"
+   ],
    "read_min": 30,
-   "minutes_real": 82
+   "minutes_real": 105
   },
   {
    "day": "2026-11-27",
@@ -1509,7 +1515,28 @@
     }
    ],
    "drill_at": "2026-12-11",
-   "minutes_real": 94
+   "carry": [
+    {
+     "day": "2026-11-20",
+     "from": "Fri Nov 20",
+     "say": "the 12 minutes of the dwelling video that work the lighting load",
+     "vsay": "the lighting load, worked on video",
+     "video": [
+      {
+       "id": "23EPUnit6",
+       "from": 1643,
+       "to": 2340,
+       "say": "The lighting load, worked: 3 VA a square foot, then the 35%"
+      }
+     ],
+     "steps": [
+      "He teaches from the 2023 book. When he says 220.41, open 220.14(J); when he says Table 220.45, open Table 220.42. Both are highlighted in your book already.",
+      "Three steps, the same for every house. One: square feet × 3 VA, plus 1,500 VA for each of the two small-appliance circuits, plus 1,500 VA for the laundry circuit (220.52). Two: Table 220.42, the first 3,000 VA counts in full and the rest at 35%. Three: add those two.",
+      "A 2,000 sq ft house: 6,000 + 3,000 + 1,500 = 10,500 VA. First 3,000 in full; the other 7,500 × 0.35 = 2,625. 3,000 + 2,625 = 5,625 VA."
+     ]
+    }
+   ],
+   "minutes_real": 104
   },
   {
    "day": "2026-11-28",
@@ -2058,8 +2085,27 @@
     }
    ],
    "drill_at": "2026-12-16",
+   "carry": [
+    {
+     "day": "2026-11-24",
+     "from": "Tue Nov 24",
+     "say": "the 14-minute series-parallel video",
+     "vsay": "series-parallel circuits",
+     "video": [
+      {
+       "id": "ETC6U16",
+       "from": 0,
+       "to": 841,
+       "say": "Unit 16 series-parallel circuits"
+      }
+     ],
+     "steps": [
+      "Moved off Tue Nov 24 to make room there. In the book: Exam Prep p.71–72 (printed 51–52), Unit 16."
+     ]
+    }
+   ],
    "note": "PSI got your application on Nov 17 and allows ten business days to approve it. They run out about today. Approval email in your work inbox? Book the seat tonight: a morning slot on Sat Dec 19, or the first morning after it. No email yet? Call PSI tomorrow and ask where the application stands.",
-   "minutes_real": 80
+   "minutes_real": 92
   },
   {
    "day": "2026-12-03",
@@ -3852,6 +3898,6 @@
    "pages": []
   }
  ],
- "checked": "Plan checked Nov 20: every weeknight from Nov 20 fits 1 h 45 and every Saturday 2 h 05 at the pace you really watch, every count and minute shown is the real one, every problem a night asks for is written on its card, page ranges match the books' contents, no quiz asks ahead of its video, and the two benchmarks hold no question seen before.",
+ "checked": "Plan checked Nov 21: every weeknight from Nov 20 fits 1 h 45 and every Saturday 2 h 05 at the pace you really watch, every count and minute shown is the real one, every problem a night asks for is written on its card, page ranges match the books' contents, no quiz asks ahead of its video, and the two benchmarks hold no question seen before.",
  "pace": 1.2
 }
