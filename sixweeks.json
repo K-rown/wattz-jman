@@ -1144,16 +1144,115 @@
   {
    "day": "2026-11-22",
    "kind": "sim",
-   "title": "Sim #3",
+   "title": "Sim #3 · the exam's length",
    "quiz": {
-    "key": "Simulated_Exams_Exam_B"
+    "mix": [
+     {
+      "key": "Simulated_Exams_Exam_B",
+      "from": 1,
+      "to": 14
+     },
+     {
+      "key": "Simulated_Exams_Exam_B",
+      "from": 22,
+      "to": 23
+     },
+     {
+      "key": "Simulated_Exams_Exam_B",
+      "from": 25,
+      "to": 30
+     },
+     {
+      "key": "Simulated_Exams_Exam_B",
+      "from": 32,
+      "to": 32
+     },
+     {
+      "key": "Simulated_Exams_Exam_B",
+      "from": 34,
+      "to": 35
+     },
+     {
+      "key": "Simulated_Exams_Exam_B",
+      "from": 38,
+      "to": 40
+     },
+     {
+      "key": "Simulated_Exams_Exam_B",
+      "from": 42,
+      "to": 45
+     },
+     {
+      "key": "Simulated_Exams_Exam_B",
+      "from": 47,
+      "to": 48
+     },
+     {
+      "key": "Simulated_Exams_Exam_B",
+      "from": 51,
+      "to": 51
+     },
+     {
+      "key": "Simulated_Exams_Exam_B",
+      "from": 53,
+      "to": 55
+     },
+     {
+      "key": "Simulated_Exams_Exam_B",
+      "from": 57,
+      "to": 62
+     },
+     {
+      "key": "Simulated_Exams_Exam_B",
+      "from": 64,
+      "to": 69
+     },
+     {
+      "key": "Simulated_Exams_Exam_B",
+      "from": 71,
+      "to": 74
+     },
+     {
+      "key": "Simulated_Exams_Exam_B",
+      "from": 76,
+      "to": 77
+     },
+     {
+      "key": "Simulated_Exams_Exam_B",
+      "from": 81,
+      "to": 85
+     },
+     {
+      "key": "Simulated_Exams_Exam_B",
+      "from": 88,
+      "to": 88
+     },
+     {
+      "key": "Simulated_Exams_Exam_B",
+      "from": 91,
+      "to": 94
+     },
+     {
+      "key": "Simulated_Exams_Exam_B",
+      "from": 96,
+      "to": 96
+     },
+     {
+      "key": "Simulated_Exams_Exam_B",
+      "from": 98,
+      "to": 100
+     }
+    ],
+    "name": "Exam B, the exam's length",
+    "minutes": 210,
+    "theory_n": 10
    },
-   "minutes": 240,
-   "note": "Mike's Exam B, 100 questions, 4 hours: the one code-wide stress test. Heavier on Chapters 5–8 than Maryland is.",
+   "minutes": 210,
+   "note": "70 questions, 3½ hours: the real exam's length and clock, and 49 right is its pass mark. These are 70 of Mike's Exam B. It has only 10 theory questions where PSI asks 20, so tonight runs heavier on code lookups than the real one.",
    "steps": [
-    "Start by 9 am. Four hours on the clock, 2020 code book only, phone face down. No scheduled break; the clock runs if you leave the room.",
-    "First pass, done by the 160-minute mark: answer all 100. Any answer you did not check in the book, tap ⚑ under it and keep moving. Past 3 minutes on one question: best guess, tap ⚑, next. Never leave a blank.",
-    "Second pass, the last 80 minutes: tap Second pass at the top. It shows only what you marked. Open the book on each one, code lookups first, calculations after. Tap ⚑ again when the book agrees with your answer.",
+    "3½ hours on the clock, 2020 code book only, phone face down. No scheduled break; the clock runs if you leave the room. Tired is fine: tonight the job is the two passes, not the score.",
+    "First pass, done by the 140-minute mark: answer all 70. Any answer you did not check in the book, tap ⚑ under it and keep moving. Past 3 minutes on one question: best guess, tap ⚑, next. Never leave a blank.",
+    "Second pass, the last 70 minutes: tap Second pass at the top. It shows only what you marked. Open the book on each one, code lookups first, calculations after. Tap ⚑ again when the book agrees with your answer.",
     "Do not grade while the clock has time and marks are left. Sim #2 was 46 of 70, three short of passing, graded with 45 minutes unused. 16 of its 23 wrong answers were given in under two minutes.",
     "After grading, read every miss and press Rewatch where it offers one. Mike writes to the 2023 code and your exam is the 2020: a miss on a rule that changed between them says so. Review stops at 60 min; the redo nights bring the misses back."
    ],
@@ -3898,6 +3997,6 @@
    "pages": []
   }
  ],
- "checked": "Plan checked Nov 21: every weeknight from Nov 20 fits 1 h 45 and every Saturday 2 h 05 at the pace you really watch, every count and minute shown is the real one, every problem a night asks for is written on its card, page ranges match the books' contents, no quiz asks ahead of its video, and the two benchmarks hold no question seen before.",
+ "checked": "Plan checked Nov 22: every weeknight from Nov 20 fits 1 h 45 and every Saturday 2 h 05 at the pace you really watch, every count and minute shown is the real one, every problem a night asks for is written on its card, page ranges match the books' contents, no quiz asks ahead of its video, and the two benchmarks hold no question seen before.",
  "pace": 1.2
 }

@@ -629,6 +629,28 @@ for d in days:
     if d["kind"] == "sim" and d["day"] >= "2026-11-22":
         q = d["quiz"]
         d["steps"] = SIM_STEPS2(d["minutes"], sum(x["to"] - x["from"] + 1 for x in q["mix"]) if "mix" in q else len(Q[q["key"]]["questions"]))
+# 10. SIM #3 IS THE EXAM'S LENGTH (2026-11-22). He opened it at seven in the evening, short of sleep, saw 100
+#     questions and four hours and said he had wanted a sim exam: the real one is 70 in 3½ hours. So tonight is 70
+#     of Exam B's 100 on the real clock. Exam B has 10 theory questions where PSI asks 20 and 17 on Articles
+#     100-285 where PSI asks 20; all of those are in. The other 43 keep PSI's proportions for the rest of the code
+#     (wiring methods 17, equipment 9, special occupancies 6, special equipment 3, Chapters 7 and 8 8). Left out
+#     first: the three that cite an article the 2020 book does not have (Q19, Q24, Q49) and the two that hang on
+#     820.154, which the 2020 book moved. The dealing above is untouched: Exam B stays reserved whole, and the 30
+#     not asked tonight are asked nowhere else.
+_B70 = (list(range(1, 11))                                                                   # theory, all ten
+        + [30, 34, 39, 40, 42, 43, 44, 48, 58, 61, 66, 73, 77, 81, 94, 99, 100]              # Articles 100-285, all seventeen
+        + [25, 26, 27, 29, 38, 45, 47, 55, 62, 64, 68, 74, 76, 91, 92, 93, 98]               # 300-398 and Chapter 9
+        + [13, 14, 51, 54, 57, 60, 67, 72, 96]                                               # 400-490
+        + [32, 35, 53, 65, 82, 84] + [11, 23, 28] + [12, 22, 59, 69, 71, 83, 85, 88])        # 500-590, 600-695, 700-830
+assert len(_B70) == len(set(_B70)) == 70 and not set(_B70) & {19, 24, 49, 21, 46}
+assert DAY["2026-11-22"]["quiz"] == {"key": "Simulated_Exams_Exam_B"} and DAY["2026-11-22"]["minutes"] == 240
+DAY["2026-11-22"]["quiz"] = dict(mix("Exam B, the exam's length", ranges([("Simulated_Exams_Exam_B", n) for n in sorted(_B70)]), 210), theory_n=10)
+DAY["2026-11-22"]["minutes"] = 210
+DAY["2026-11-22"]["title"] = "Sim #3 · the exam's length"
+DAY["2026-11-22"]["note"] = ("70 questions, 3½ hours: the real exam's length and clock, and 49 right is its pass mark. These are 70 of Mike's Exam B. "
+                             "It has only 10 theory questions where PSI asks 20, so tonight runs heavier on code lookups than the real one.")
+DAY["2026-11-22"]["steps"] = SIM_STEPS2(210, 70)
+DAY["2026-11-22"]["steps"][0] = "3½ hours on the clock, 2020 code book only, phone face down. No scheduled break; the clock runs if you leave the room. Tired is fine: tonight the job is the two passes, not the score."
 
 CROSSWALK = [
     ("220.41 dwelling general lighting", "220.14(J)"), ("Table 220.42(A) lighting unit loads", "Table 220.12"),
