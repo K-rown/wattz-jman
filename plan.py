@@ -629,26 +629,38 @@ for d in days:
     if d["kind"] == "sim" and d["day"] >= "2026-11-22":
         q = d["quiz"]
         d["steps"] = SIM_STEPS2(d["minutes"], sum(x["to"] - x["from"] + 1 for x in q["mix"]) if "mix" in q else len(Q[q["key"]]["questions"]))
-# 10. SIM #3 IS THE EXAM'S LENGTH (2026-11-22). He opened it at seven in the evening, short of sleep, saw 100
-#     questions and four hours and said he had wanted a sim exam: the real one is 70 in 3½ hours. So tonight is 70
-#     of Exam B's 100 on the real clock. Exam B has 10 theory questions where PSI asks 20 and 17 on Articles
-#     100-285 where PSI asks 20; all of those are in. The other 43 keep PSI's proportions for the rest of the code
-#     (wiring methods 17, equipment 9, special occupancies 6, special equipment 3, Chapters 7 and 8 8). Left out
-#     first: the three that cite an article the 2020 book does not have (Q19, Q24, Q49) and the two that hang on
-#     820.154, which the 2020 book moved. The dealing above is untouched: Exam B stays reserved whole, and the 30
-#     not asked tonight are asked nowhere else.
-_B70 = (list(range(1, 11))                                                                   # theory, all ten
-        + [30, 34, 39, 40, 42, 43, 44, 48, 58, 61, 66, 73, 77, 81, 94, 99, 100]              # Articles 100-285, all seventeen
-        + [25, 26, 27, 29, 38, 45, 47, 55, 62, 64, 68, 74, 76, 91, 92, 93, 98]               # 300-398 and Chapter 9
-        + [13, 14, 51, 54, 57, 60, 67, 72, 96]                                               # 400-490
-        + [32, 35, 53, 65, 82, 84] + [11, 23, 28] + [12, 22, 59, 69, 71, 83, 85, 88])        # 500-590, 600-695, 700-830
-assert len(_B70) == len(set(_B70)) == 70 and not set(_B70) & {19, 24, 49, 21, 46}
+# 10. SIM #3 IS THE EXAM, IN LENGTH AND IN WEIGHT (2026-11-22). He opened it at seven in the evening, short of
+#     sleep, saw 100 questions and four hours and said he had wanted a sim exam whose score he can hold against
+#     the real one: 70 questions, 3½ hours, PSI's weights. So tonight is PSI's outline exactly: theory 20,
+#     Articles 100-285 20, wiring methods 12, equipment 6, special occupancies 4, special equipment 2, Chapters 7
+#     and 8 6. Exam B gives 56 of them. It has only ten theory questions, so ten more come from the theory final,
+#     ones this plan asks nowhere else and whose wording nothing else in the plan repeats; and four on Articles
+#     100-285 come from the pools' leftovers, drawn after every other night has been dealt, so no other night
+#     changes. Left out of Exam B first: the questions citing an article the 2020 book does not have (Q19, Q24,
+#     Q49) and the two on 820.154, which the 2020 book moved. Exam B stays reserved whole; the 44 of it not asked
+#     tonight are asked nowhere else.
+_B56 = (list(range(1, 11))                                                         # theory, all ten
+        + [30, 34, 39, 42, 43, 44, 48, 58, 61, 66, 73, 77, 81, 94, 99, 100]        # Articles 100-285, sixteen of its seventeen
+        + [25, 26, 45, 47, 55, 64, 68, 74, 76, 91, 92, 93]                         # 300-398 and Chapter 9
+        + [13, 14, 54, 60, 67, 96] + [32, 53, 65, 84] + [28, 37]                   # 400-490, 500-590, 600-695
+        + [22, 59, 69, 71, 83, 88])                                                # 700-830
+assert len(_B56) == len(set(_B56)) == 56 and not set(_B56) & {19, 24, 49, 21, 46}
 assert DAY["2026-11-22"]["quiz"] == {"key": "Simulated_Exams_Exam_B"} and DAY["2026-11-22"]["minutes"] == 240
-DAY["2026-11-22"]["quiz"] = dict(mix("Exam B, the exam's length", ranges([("Simulated_Exams_Exam_B", n) for n in sorted(_B70)]), 210), theory_n=10)
+_seen = Seen(list(USED) + RESERVED); _th = []
+for _n in (59, 60, 62, 85, 83, 82, 43, 42, 46, 47, 99, 100, 91, 96, 97, 98, 94, 93, 92, 95, 16, 15, 48):   # the theory final, calculations first; never the Unit 17 ones Tuesday teaches
+    _x = ("Theory_Final_Exam", _n)
+    if len(_th) == 10 or _x in USED or _seen.has(_x): continue
+    _seen.add(_x); _th.append(_x)
+assert len(_th) == 10, _th
+USED.update(_th)
+_wp = take("250", 2, fresh=True, strict=False) + take("230", 1, fresh=True, strict=False) + take("210", 1, fresh=True, strict=False)
+_b = lambda ns: [("Simulated_Exams_Exam_B", n) for n in ns]
+DAY["2026-11-22"]["quiz"] = mix("Maryland mix · Exam B", ranges(_b(_B56[:10]) + sorted(_th) + _b(sorted(_B56[10:])) + sorted(_wp)), 210)
+assert sum(x["to"] - x["from"] + 1 for x in DAY["2026-11-22"]["quiz"]["mix"]) == 70
 DAY["2026-11-22"]["minutes"] = 210
-DAY["2026-11-22"]["title"] = "Sim #3 · the exam's length"
-DAY["2026-11-22"]["note"] = ("70 questions, 3½ hours: the real exam's length and clock, and 49 right is its pass mark. These are 70 of Mike's Exam B. "
-                             "It has only 10 theory questions where PSI asks 20, so tonight runs heavier on code lookups than the real one.")
+DAY["2026-11-22"]["title"] = "Sim #3 · Maryland shape"
+DAY["2026-11-22"]["note"] = ("70 questions in PSI Maryland's own proportions, 3½ hours. 49 right passes the real one. Twenty of them are theory, mixed in with the rest. "
+                             "56 are from Mike's Exam B; ten theory and four code questions come from his other books to fill PSI's weights.")
 DAY["2026-11-22"]["steps"] = SIM_STEPS2(210, 70)
 DAY["2026-11-22"]["steps"][0] = "3½ hours on the clock, 2020 code book only, phone face down. No scheduled break; the clock runs if you leave the room. Tired is fine: tonight the job is the two passes, not the score."
 

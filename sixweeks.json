@@ -1144,22 +1144,42 @@
   {
    "day": "2026-11-22",
    "kind": "sim",
-   "title": "Sim #3 · the exam's length",
+   "title": "Sim #3 · Maryland shape",
    "quiz": {
     "mix": [
      {
       "key": "Simulated_Exams_Exam_B",
       "from": 1,
+      "to": 10
+     },
+     {
+      "key": "Theory_Final_Exam",
+      "from": 91,
+      "to": 100
+     },
+     {
+      "key": "Simulated_Exams_Exam_B",
+      "from": 13,
       "to": 14
      },
      {
       "key": "Simulated_Exams_Exam_B",
       "from": 22,
-      "to": 23
+      "to": 22
      },
      {
       "key": "Simulated_Exams_Exam_B",
       "from": 25,
+      "to": 26
+     },
+     {
+      "key": "Simulated_Exams_Exam_B",
+      "from": 28,
+      "to": 28
+     },
+     {
+      "key": "Simulated_Exams_Exam_B",
+      "from": 30,
       "to": 30
      },
      {
@@ -1170,12 +1190,17 @@
      {
       "key": "Simulated_Exams_Exam_B",
       "from": 34,
-      "to": 35
+      "to": 34
      },
      {
       "key": "Simulated_Exams_Exam_B",
-      "from": 38,
-      "to": 40
+      "from": 37,
+      "to": 37
+     },
+     {
+      "key": "Simulated_Exams_Exam_B",
+      "from": 39,
+      "to": 39
      },
      {
       "key": "Simulated_Exams_Exam_B",
@@ -1189,18 +1214,13 @@
      },
      {
       "key": "Simulated_Exams_Exam_B",
-      "from": 51,
-      "to": 51
-     },
-     {
-      "key": "Simulated_Exams_Exam_B",
       "from": 53,
       "to": 55
      },
      {
       "key": "Simulated_Exams_Exam_B",
-      "from": 57,
-      "to": 62
+      "from": 58,
+      "to": 61
      },
      {
       "key": "Simulated_Exams_Exam_B",
@@ -1210,6 +1230,11 @@
      {
       "key": "Simulated_Exams_Exam_B",
       "from": 71,
+      "to": 71
+     },
+     {
+      "key": "Simulated_Exams_Exam_B",
+      "from": 73,
       "to": 74
      },
      {
@@ -1220,7 +1245,12 @@
      {
       "key": "Simulated_Exams_Exam_B",
       "from": 81,
-      "to": 85
+      "to": 81
+     },
+     {
+      "key": "Simulated_Exams_Exam_B",
+      "from": 83,
+      "to": 84
      },
      {
       "key": "Simulated_Exams_Exam_B",
@@ -1239,16 +1269,35 @@
      },
      {
       "key": "Simulated_Exams_Exam_B",
-      "from": 98,
+      "from": 99,
       "to": 100
+     },
+     {
+      "key": "Exam_Prep_Ch_2",
+      "from": 47,
+      "to": 47
+     },
+     {
+      "key": "Exam_Prep_Ch_2",
+      "from": 203,
+      "to": 203
+     },
+     {
+      "key": "Exam_Prep_Ch_2",
+      "from": 252,
+      "to": 252
+     },
+     {
+      "key": "NEC_Vol_1_Ch_2",
+      "from": 25,
+      "to": 25
      }
     ],
-    "name": "Exam B, the exam's length",
-    "minutes": 210,
-    "theory_n": 10
+    "name": "Maryland mix · Exam B",
+    "minutes": 210
    },
    "minutes": 210,
-   "note": "70 questions, 3½ hours: the real exam's length and clock, and 49 right is its pass mark. These are 70 of Mike's Exam B. It has only 10 theory questions where PSI asks 20, so tonight runs heavier on code lookups than the real one.",
+   "note": "70 questions in PSI Maryland's own proportions, 3½ hours. 49 right passes the real one. Twenty of them are theory, mixed in with the rest. 56 are from Mike's Exam B; ten theory and four code questions come from his other books to fill PSI's weights.",
    "steps": [
     "3½ hours on the clock, 2020 code book only, phone face down. No scheduled break; the clock runs if you leave the room. Tired is fine: tonight the job is the two passes, not the score.",
     "First pass, done by the 140-minute mark: answer all 70. Any answer you did not check in the book, tap ⚑ under it and keep moving. Past 3 minutes on one question: best guess, tap ⚑, next. Never leave a blank.",
