@@ -1380,6 +1380,10 @@
     }
    ],
    "read_min": 25,
+   "coach": {
+    "sim": "2026-11-22",
+    "text": "Sim #3: 52 of 70. PSI's bar is 49, so you are 3 over. Nothing was marked for a second pass. 8 wrong answers went in under two minutes, unmarked. Most misses: Theory and calculations, 8 of 20. Next Sunday: mark every answer you did not check in the book, and give the whole second pass to those."
+   },
    "minutes_real": 100
   },
   {
@@ -4046,6 +4050,6 @@
    "pages": []
   }
  ],
- "checked": "Plan checked Nov 22: every weeknight from Nov 20 fits 1 h 45 and every Saturday 2 h 05 at the pace you really watch, every count and minute shown is the real one, every problem a night asks for is written on its card, page ranges match the books' contents, no quiz asks ahead of its video, and the two benchmarks hold no question seen before.",
+ "checked": "Plan checked Nov 23: every weeknight from Nov 20 fits 1 h 45 and every Saturday 2 h 05 at the pace you really watch, every count and minute shown is the real one, every problem a night asks for is written on its card, page ranges match the books' contents, no quiz asks ahead of its video, and the two benchmarks hold no question seen before.",
  "pace": 1.2
 }
