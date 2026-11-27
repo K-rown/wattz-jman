@@ -2,20 +2,24 @@
  "id": "six",
  "title": "Six weeks to the exam",
  "start": "2026-11-07",
- "exam_week": "2026-12-14",
+ "exam_week": "2026-12-20",
  "off": {
   "2026-11-11": "Skipped · admin and the Germantown drive",
-  "2026-11-14": "Day off"
+  "2026-11-14": "Day off",
+  "2026-11-23": "Not sat · moved to Mon Nov 30",
+  "2026-11-25": "Not sat · moved to Tue Dec 1",
+  "2026-11-26": "Thanksgiving · moved to Wed Dec 2"
  },
  "chat": "https://claude.ai/code/session_01StANTDh1Xk6D1iJErq86dB",
  "exam": {
+  "when": "Wed Dec 23, 1:00 pm, PSI Rockville (3206 Tower Oaks Blvd, Suite 400)",
   "questions": 70,
   "minutes": 210,
   "pass": 49,
   "shape": "Theory 20 · Wiring & Protection (100–285) 20 · Wiring Methods (300–398) 12 · Equipment (400–490) 6 · Special Occupancies 4 · Special Equipment 2 · Communications (700–830) 6",
   "source": "PSI Maryland Master and Journeyperson Electrician bulletin, read 2026-11-07"
  },
- "ready": "Ready is both benchmarks (Dec 6 and Dec 13, in the exam's shape) at 80% or better. Both 74–79: sit it anyway and taper. Either under 72: move the date.",
+ "ready": "On track is both benchmarks (Dec 6 and Dec 13, in the exam's shape) at 56 of 70 or better. 49 is a pass. Both under 50: move the date; PSI moves it free until 1:00 pm Mon Dec 21.",
  "offsets": {
   "NEC Vol 1": 20,
   "B&G": 14,
@@ -61,16 +65,16 @@
    "theme": "The notebook, then Chapters 7 and 8"
   },
   {
-   "label": "Exam week",
+   "label": "Review",
    "from": "2026-12-14",
    "to": "2026-12-19",
-   "theme": "Taper. Sit it when PSI gives the date."
+   "theme": "Misses, timed questions from all over the book, lookup drills. Nothing new."
   },
   {
-   "label": "Holding",
+   "label": "Exam week",
    "from": "2026-12-20",
-   "to": "2027-01-10",
-   "theme": "Only if the date comes later: a sim a Sunday, an hour a night"
+   "to": "2026-12-23",
+   "theme": "PSI's practice test Sunday at 1, pack Monday, rest Tuesday. The exam: Wed Dec 23, 1:00 pm."
   }
  ],
  "crosswalk": [
@@ -334,7 +338,7 @@
     "from": 21,
     "to": 46
    },
-   "drill_at": "2026-12-22"
+   "drill_at": "2026-12-02"
   },
   {
    "day": "2026-11-12",
@@ -773,7 +777,7 @@
      "a": "4 AWG copper. Table 250.66, aluminum column: 4/0 or 250 kcmil."
     }
    ],
-   "drill_at": "2026-12-23",
+   "drill_at": "2026-12-14",
    "minutes_real": 112
   },
   {
@@ -873,7 +877,7 @@
      "a": "6 AWG copper. 250.122(B): the EGC grows in the same proportion. 52,620 ÷ 26,240 = 2.005; 10,380 × 2.005 = 20,815 cmil; 8 AWG is 16,510, too small, so 6 AWG (26,240)."
     }
    ],
-   "drill_at": "2026-12-26",
+   "drill_at": "unsat",
    "minutes_real": 115
   },
   {
@@ -934,7 +938,7 @@
     "minutes": 30
    },
    "stars": [],
-   "drill_at": "2026-12-28",
+   "drill_at": "unsat",
    "minutes_real": 107
   },
   {
@@ -1005,8 +1009,8 @@
      "a": "22 in. to the opposite wall: 314.28(A)(2), 6 × the largest (6 × 3 = 18) plus the others in the same row (2 + 2) = 22. The two entries of the 3 in. raceway: 6 × 3 = 18 in. apart at least."
     }
    ],
-   "drill_at": "2026-12-29",
    "carried_to": "2026-11-23",
+   "drill_at": "unsat",
    "minutes_real": 116
   },
   {
@@ -1380,10 +1384,7 @@
     }
    ],
    "read_min": 25,
-   "coach": {
-    "sim": "2026-11-22",
-    "text": "Sim #3: 52 of 70. PSI's bar is 49, so you are 3 over. Nothing was marked for a second pass. 8 wrong answers went in under two minutes, unmarked. Most misses: Theory and calculations, 8 of 20. Next Sunday: mark every answer you did not check in the book, and give the whole second pass to those."
-   },
+   "not_before": "2026-11-30",
    "minutes_real": 100
   },
   {
@@ -1537,6 +1538,7 @@
     }
    ],
    "drill_at": "2026-12-10",
+   "not_before": "2026-11-30",
    "minutes_real": 100
   },
   {
@@ -1597,6 +1599,7 @@
     "2026-11-21"
    ],
    "read_min": 30,
+   "not_before": "2026-11-30",
    "minutes_real": 105
   },
   {
@@ -1744,6 +1747,10 @@
     "to": 20
    },
    "stars": [],
+   "coach": {
+    "sim": "2026-11-22",
+    "text": "Sim #3: 52 of 70. PSI's bar is 49, so you are 3 over. Nothing was marked for a second pass. 8 wrong answers went in under two minutes, unmarked. Most misses: Theory and calculations, 8 of 20. Tomorrow: mark every answer you did not check in the book, and give the whole second pass to those."
+   },
    "minutes_real": 120
   },
   {
@@ -2004,7 +2011,7 @@
    "minutes": 210,
    "note": "70 questions, 3½ hours, Maryland's proportions.",
    "steps": [
-    "Start by 9 am. 3½ hours on the clock, 2020 code book only, phone face down. No scheduled break; the clock runs if you leave the room.",
+    "Start at 1 pm, the hour of the real exam (9 am if the afternoon is taken). 3½ hours on the clock, 2020 code book only, phone face down. Silence, and nothing to eat or drink at the desk: PSI's room allows neither. No scheduled break; the clock runs if you leave the room.",
     "First pass, done by the 140-minute mark: answer all 70. Any answer you did not check in the book, tap ⚑ under it and keep moving. Past 3 minutes on one question: best guess, tap ⚑, next. Never leave a blank.",
     "Second pass, the last 70 minutes: tap Second pass at the top. It shows only what you marked. Open the book on each one, code lookups first, calculations after. Tap ⚑ again when the book agrees with your answer.",
     "Do not grade while the clock has time and marks are left. Sim #2 was 46 of 70, three short of passing, graded with 45 minutes unused. 16 of its 23 wrong answers were given in under two minutes.",
@@ -2138,8 +2145,8 @@
    "stars": [
     "23UNEC1Article240"
    ],
-   "drill_at": "2026-12-15",
    "minq": 2,
+   "drill_at": "2026-12-15",
    "minutes_real": 101
   },
   {
@@ -2236,7 +2243,6 @@
      "min": 3
     }
    ],
-   "drill_at": "2026-12-16",
    "carry": [
     {
      "day": "2026-11-24",
@@ -2256,8 +2262,11 @@
      ]
     }
    ],
-   "note": "PSI got your application on Nov 17 and allows ten business days to approve it. They run out about today. Approval email in your work inbox? Book the seat tonight: a morning slot on Sat Dec 19, or the first morning after it. No email yet? Call PSI tomorrow and ask where the application stands.",
-   "minutes_real": 92
+   "drills_in": [
+    "2026-11-11"
+   ],
+   "drill_at": "2026-12-16",
+   "minutes_real": 114
   },
   {
    "day": "2026-12-03",
@@ -2354,7 +2363,7 @@
      "a": "60 A. Table 430.52: dual-element fuse, 175%. 30.8 × 1.75 = 53.9 A; next size up, 60 A."
     }
    ],
-   "drill_at": "2026-12-17",
+   "drill_at": "2026-12-15",
    "minutes_real": 96
   },
   {
@@ -2449,8 +2458,8 @@
      "min": 3
     }
    ],
-   "drill_at": "2026-12-17",
    "minq": 2,
+   "drill_at": "2026-12-16",
    "minutes_real": 93
   },
   {
@@ -2458,7 +2467,7 @@
    "kind": "notebook",
    "title": "Theory VI · every theory miss, then twenty mixed",
    "redo": "^(Theory\\b|\\d{1,2}\\.\\d)",
-   "what": "Your theory misses from Sims #1 to #4 and the theory nights, redone below. Twenty of benchmark 1's seventy are theory.",
+   "what": "Your theory misses from the sims and the theory nights, redone below. Twenty of the exam's seventy are theory.",
    "steps": [],
    "drill": {
     "mix": [
@@ -2520,7 +2529,6 @@
    "video": [],
    "stars": [],
    "pages": [],
-   "drill_at": "2026-12-21",
    "carry": [
     {
      "day": "2026-11-12",
@@ -2529,8 +2537,9 @@
      "quiz": true
     }
    ],
-   "redo_max": 36,
-   "minutes_real": 114
+   "redo_max": 30,
+   "drill_at": "2026-12-21",
+   "minutes_real": 105
   },
   {
    "day": "2026-12-06",
@@ -2893,9 +2902,9 @@
     "minutes": 210
    },
    "minutes": 210,
-   "note": "Benchmark 1, in the exam's shape. 80 or better (56 of 70): on track. 74–79: sit it and taper. Under 72 (50): this score alone moves the date, today, while a reschedule is still free.",
+   "note": "Benchmark 1, in the exam's shape. 56 or better (80%): on track for Dec 23. 49 to 55: a pass, keep going. Under 49: Dec 13 decides.",
    "steps": [
-    "Start by 9 am. 3½ hours on the clock, 2020 code book only, phone face down. No scheduled break; the clock runs if you leave the room.",
+    "Start at 1 pm, the hour of the real exam (9 am if the afternoon is taken). 3½ hours on the clock, 2020 code book only, phone face down. Silence, and nothing to eat or drink at the desk: PSI's room allows neither. No scheduled break; the clock runs if you leave the room.",
     "First pass, done by the 140-minute mark: answer all 70. Any answer you did not check in the book, tap ⚑ under it and keep moving. Past 3 minutes on one question: best guess, tap ⚑, next. Never leave a blank.",
     "Second pass, the last 70 minutes: tap Second pass at the top. It shows only what you marked. Open the book on each one, code lookups first, calculations after. Tap ⚑ again when the book agrees with your answer.",
     "Do not grade while the clock has time and marks are left. Sim #2 was 46 of 70, three short of passing, graded with 45 minutes unused. 16 of its 23 wrong answers were given in under two minutes.",
@@ -3159,7 +3168,8 @@
     "minutes": 30
    },
    "stars": [],
-   "minutes_real": 106
+   "drill_at": "2026-12-16",
+   "minutes_real": 84
   },
   {
    "day": "2026-12-13",
@@ -3522,9 +3532,9 @@
     "minutes": 210
    },
    "minutes": 210,
-   "note": "Benchmark 2, same shape. Both benchmarks 80 or better: sit it. Both 74–79: sit it; Mike's questions run harder than PSI's. Either under 72: the holding weeks below, and the date moves.",
+   "note": "Benchmark 2, same shape. 49 or better: you sit it on Dec 23; Mike's questions run harder than PSI's. This one and Dec 6 both under 50: move the date into January. PSI moves it free until 1:00 pm Mon Dec 21.",
    "steps": [
-    "Start by 9 am. 3½ hours on the clock, 2020 code book only, phone face down. No scheduled break; the clock runs if you leave the room.",
+    "Start at 1 pm, the hour of the real exam (9 am if the afternoon is taken). 3½ hours on the clock, 2020 code book only, phone face down. Silence, and nothing to eat or drink at the desk: PSI's room allows neither. No scheduled break; the clock runs if you leave the room.",
     "First pass, done by the 140-minute mark: answer all 70. Any answer you did not check in the book, tap ⚑ under it and keep moving. Past 3 minutes on one question: best guess, tap ⚑, next. Never leave a blank.",
     "Second pass, the last 70 minutes: tap Second pass at the top. It shows only what you marked. Open the book on each one, code lookups first, calculations after. Tap ⚑ again when the book agrees with your answer.",
     "Do not grade while the clock has time and marks are left. Sim #2 was 46 of 70, three short of passing, graded with 45 minutes unused. 16 of its 23 wrong answers were given in under two minutes.",
@@ -3536,520 +3546,187 @@
   },
   {
    "day": "2026-12-14",
-   "kind": "taper",
-   "title": "Taper, one hour",
-   "steps": [],
+   "kind": "notebook",
+   "title": "Review · your newest misses",
+   "redo": "^",
+   "redo_max": 10,
+   "redo_sort": "new",
+   "quiz": {
+    "mix": [
+     {
+      "key": "Exam_Prep_Module_II_Practice_Exam",
+      "from": 21,
+      "to": 40
+     }
+    ],
+    "name": "Code-wide · 20 timed",
+    "minutes": 30
+   },
+   "what": "Your newest misses first, then timed questions from all over the book. No new material from here on.",
+   "steps": [
+    "From tonight every calculation goes through the computer's calculator: PSI gives you one on the screen and nothing else.",
+    "Open your PSI account (test-takers.psiexams.com/mdelec, Tests) and see that the practice test you paid for is listed. Do not start it: it is one attempt, and it is Sunday's."
+   ],
    "video": [],
    "stars": [],
    "pages": [],
    "drills_in": [
-    "2026-11-30"
+    "2026-11-30",
+    "2026-11-16"
    ],
-   "redo": "^",
-   "redo_max": 20,
-   "redo_sort": "new",
-   "what": "Sunday's benchmark misses come first. No new material this week.",
-   "minutes_real": 52
+   "minutes_real": 90
   },
   {
    "day": "2026-12-15",
-   "kind": "taper",
-   "title": "Taper, one hour",
+   "kind": "notebook",
+   "title": "Review · theory misses",
+   "redo": "^(Theory\\b|\\d{1,2}\\.\\d)",
+   "redo_max": 10,
+   "redo_sort": "twice",
+   "quiz": {
+    "mix": [
+     {
+      "key": "Exam_Prep_Module_II_Practice_Exam",
+      "from": 41,
+      "to": 51
+     },
+     {
+      "key": "Exam_Prep_Module_II_Practice_Exam",
+      "from": 53,
+      "to": 61
+     }
+    ],
+    "name": "Code-wide · 20 timed",
+    "minutes": 30
+   },
+   "what": "Theory tonight, what you have missed twice first. Then timed questions from all over the book.",
    "steps": [],
    "video": [],
    "stars": [],
    "pages": [],
    "drills_in": [
-    "2026-12-01"
+    "2026-12-01",
+    "2026-12-03"
    ],
-   "redo": "^(Theory\\b|\\d{1,2}\\.\\d)",
-   "redo_max": 20,
-   "redo_sort": "twice",
-   "what": "Theory tonight. What you have missed twice comes first.",
-   "minutes_real": 52
+   "minutes_real": 90
   },
   {
    "day": "2026-12-16",
-   "kind": "taper",
-   "title": "Taper, one hour",
-   "steps": [
-    "Call PSI once: arrival time, what ID they want. The bulletin gives an on-screen calculator and nothing else: use the computer's calculator on every quiz from today."
-   ],
-   "video": [],
-   "stars": [],
-   "pages": [],
-   "drills_in": [
-    "2026-12-02"
-   ],
-   "redo": "^",
-   "redo_max": 20,
-   "redo_sort": "twice",
-   "what": "Any article. What you have missed twice comes first.",
-   "tick_name": "Call PSI",
-   "minutes_real": 52
-  },
-  {
-   "day": "2026-12-17",
-   "kind": "taper",
-   "title": "Taper, one hour",
-   "steps": [
-    "Pack: the 2020 NEC, tabbed with permanent plastic tabs only (no Post-it flags, no paper inserts, nothing written in it, nothing loose), two forms of ID with the name on the application, the PSI confirmation."
-   ],
-   "video": [],
-   "stars": [],
-   "pages": [],
-   "drills_in": [
-    "2026-12-03",
-    "2026-12-04"
-   ],
-   "tick_name": "Pack the bag",
-   "minutes_real": 45
-  },
-  {
-   "day": "2026-12-18",
-   "kind": "taper",
-   "title": "Night before",
-   "steps": [
-    "Sim Exams book Ch 4 (printed p59–62). Nothing else. No swim in the morning, or a short easy one done two hours before the slot. In bed early."
-   ],
-   "video": [],
-   "stars": [],
-   "pages": [],
-   "minutes_real": 0
-  },
-  {
-   "day": "2026-12-19",
-   "kind": "taper",
-   "title": "Exam day",
-   "steps": [
-    "Breakfast. Arrive 30 minutes early. Read every question twice before touching the book. Flag the long ones and come back. 49 right is a pass."
-   ],
-   "video": [],
-   "stars": [],
-   "pages": [],
-   "minutes_real": 0
-  },
-  {
-   "day": "2026-12-20",
-   "kind": "sim",
-   "title": "Holding sim",
-   "quiz": {
-    "key": "NEC_Vol_1_Final_Exam_A"
-   },
-   "minutes": 240,
-   "note": "Only if PSI has not given you a date yet. Same conditions, same clock.",
-   "steps": [
-    "Start by 9 am. Four hours on the clock, 2020 code book only, phone face down. No scheduled break; the clock runs if you leave the room.",
-    "First pass, done by the 160-minute mark: answer all 100. Any answer you did not check in the book, tap ⚑ under it and keep moving. Past 3 minutes on one question: best guess, tap ⚑, next. Never leave a blank.",
-    "Second pass, the last 80 minutes: tap Second pass at the top. It shows only what you marked. Open the book on each one, code lookups first, calculations after. Tap ⚑ again when the book agrees with your answer.",
-    "Do not grade while the clock has time and marks are left. Sim #2 was 46 of 70, three short of passing, graded with 45 minutes unused. 16 of its 23 wrong answers were given in under two minutes.",
-    "After grading, read every miss and press Rewatch where it offers one. Mike writes to the 2023 code and your exam is the 2020: a miss on a rule that changed between them says so. Review stops at 60 min; the redo nights bring the misses back."
-   ],
-   "video": [],
-   "stars": [],
-   "pages": []
-  },
-  {
-   "day": "2026-12-21",
    "kind": "notebook",
-   "title": "Holding week · about an hour",
+   "title": "Review · what you have missed twice",
    "redo": "^",
    "redo_max": 10,
    "redo_sort": "twice",
-   "what": "Until PSI gives a date: ten of the misses still red, then twenty timed questions. No new material; the book does not get thicker.",
    "quiz": {
-    "key": "Exam_Prep_Module_II_Practice_Exam",
-    "from": 21,
-    "to": 40
+    "mix": [
+     {
+      "key": "Exam_Prep_Module_II_Practice_Exam",
+      "from": 62,
+      "to": 80
+     }
+    ],
+    "name": "Code-wide · 19 timed",
+    "minutes": 28
    },
+   "what": "Any article, what you have missed twice first. On the drills, say the article before you open the book. The last full night.",
    "steps": [],
+   "video": [],
+   "stars": [],
+   "pages": [],
+   "drills_in": [
+    "2026-12-02",
+    "2026-12-04",
+    "2026-12-12"
+   ],
+   "minutes_real": 111
+  },
+  {
+   "day": "2026-12-20",
+   "kind": "taper",
+   "title": "PSI's own practice test · 1:00 pm",
+   "steps": [
+    "1:00 pm, the hour of the real exam, and the same morning Wednesday will have: sleep in, a real lunch, your one drink at 12:00, nothing at the desk.",
+    "Log in at test-takers.psiexams.com/mdelec, Tests, and start the Journeyman Electrician Practice Test you bought with the booking. It is one attempt.",
+    "Sit it like Wednesday: silence, the 2020 code book and nothing else, the computer's calculator, phone in another room. Two passes: answer everything and note what you did not check in the book, then go back to those with the book.",
+    "When it ends, stop. Nothing else today. Write down the score and whatever it says about weak areas."
+   ],
+   "note": "Last call on the date. PSI moves it free until 1:00 pm tomorrow, Mon Dec 21, at test-takers.psiexams.com/mdelec/manage or (855) 898-0715; after that the fee goes with it. If Dec 13 was 49 or better, you sit it Wednesday. Move it only if Dec 6 and Dec 13 were both under 50.",
+   "video": [],
+   "stars": [],
+   "pages": [],
+   "minutes_real": 0
+  },
+  {
+   "day": "2026-12-21",
+   "kind": "taper",
+   "title": "Taper · a short night, then pack",
+   "redo": "^",
+   "redo_max": 15,
+   "redo_sort": "twice",
+   "what": "What you have missed twice comes first. Then pack.",
+   "tick_name": "Pack the bag",
+   "steps": [
+    "Pack tonight: the 2020 NEC (permanent plastic tabs only; highlighting is fine; nothing written in it, nothing loose inside) and your driver's license. The name on it must match your PSI registration. Nothing else goes into the room."
+   ],
    "video": [],
    "stars": [],
    "pages": [],
    "drills_in": [
     "2026-12-05"
    ],
-   "minutes_real": 68
+   "minutes_real": 45
   },
   {
    "day": "2026-12-22",
-   "kind": "notebook",
-   "title": "Holding week · about an hour",
-   "redo": "^",
-   "redo_max": 10,
-   "redo_sort": "twice",
-   "what": "Until PSI gives a date: ten of the misses still red, then twenty timed questions. No new material; the book does not get thicker.",
-   "quiz": {
-    "key": "Exam_Prep_Module_II_Practice_Exam",
-    "from": 41,
-    "to": 60
-   },
-   "steps": [],
+   "kind": "taper",
+   "title": "Night before",
+   "steps": [
+    "Ten minutes with the Sim Exams book, Ch 4 test-taking tips (printed p59–62). No questions tonight.",
+    "Bag by the door: the 2020 NEC and your driver's license. No hard workout tonight or tomorrow morning. In bed early enough for eight hours."
+   ],
    "video": [],
    "stars": [],
    "pages": [],
-   "drills_in": [
-    "2026-11-11"
-   ],
-   "minutes_real": 68
+   "minutes_real": 0
   },
   {
    "day": "2026-12-23",
-   "kind": "notebook",
-   "title": "Holding week · about an hour",
-   "redo": "^",
-   "redo_max": 10,
-   "redo_sort": "twice",
-   "what": "Until PSI gives a date: ten of the misses still red, then twenty timed questions. No new material; the book does not get thicker.",
-   "quiz": {
-    "key": "Exam_Prep_Module_II_Practice_Exam",
-    "from": 61,
-    "to": 80
-   },
-   "steps": [],
-   "video": [],
-   "stars": [],
-   "pages": [],
-   "drills_in": [
-    "2026-11-16"
-   ],
-   "minutes_real": 68
-  },
-  {
-   "day": "2026-12-24",
    "kind": "taper",
-   "title": "Christmas Eve · off",
+   "title": "Exam day · 1:00 pm, PSI Rockville",
    "steps": [
-    "Day off. The plan says so."
+    "Sleep in. A real lunch by 11:30. Your one energy drink at 12:00, finished before you walk in: nothing to eat or drink is allowed in the room.",
+    "Be at 3206 Tower Oaks Blvd, Suite 400, Rockville by 12:30 with the 2020 NEC and your driver's license. PSI gives the seat away 15 minutes after 1:00, and the fee with it. Phone and everything else stay out of the room.",
+    "First pass: answer all 70, flag every answer you did not check in the book, never leave a blank. Second pass: the book on every flag, code lookups first, calculations after. Use the whole 3½ hours.",
+    "49 right is a pass, and the score shows when you finish. A few questions may be unscored trial ones: if one looks strange, best guess, flag, move on."
    ],
    "video": [],
    "stars": [],
    "pages": [],
    "minutes_real": 0
-  },
-  {
-   "day": "2026-12-25",
-   "kind": "taper",
-   "title": "Christmas · off",
-   "steps": [
-    "Day off. The plan says so."
-   ],
-   "video": [],
-   "stars": [],
-   "pages": [],
-   "minutes_real": 0
-  },
-  {
-   "day": "2026-12-26",
-   "kind": "notebook",
-   "title": "Holding week · about an hour",
-   "redo": "^",
-   "redo_max": 10,
-   "redo_sort": "twice",
-   "what": "Until PSI gives a date: ten of the misses still red, then twenty timed questions. No new material; the book does not get thicker.",
-   "quiz": {
-    "key": "Exam_Prep_Module_II_Practice_Exam",
-    "from": 81,
-    "to": 100
-   },
-   "steps": [],
-   "video": [],
-   "stars": [],
-   "pages": [],
-   "drills_in": [
-    "2026-11-17"
-   ],
-   "minutes_real": 68
-  },
-  {
-   "day": "2026-12-27",
-   "kind": "sim",
-   "title": "Holding sim",
-   "quiz": {
-    "key": "B&G_Final_Exam_A"
-   },
-   "minutes": 240,
-   "note": "Only if PSI has not given you a date yet. Same conditions, same clock.",
-   "steps": [
-    "Start by 9 am. Four hours on the clock, 2020 code book only, phone face down. No scheduled break; the clock runs if you leave the room.",
-    "First pass, done by the 160-minute mark: answer all 100. Any answer you did not check in the book, tap ⚑ under it and keep moving. Past 3 minutes on one question: best guess, tap ⚑, next. Never leave a blank.",
-    "Second pass, the last 80 minutes: tap Second pass at the top. It shows only what you marked. Open the book on each one, code lookups first, calculations after. Tap ⚑ again when the book agrees with your answer.",
-    "Do not grade while the clock has time and marks are left. Sim #2 was 46 of 70, three short of passing, graded with 45 minutes unused. 16 of its 23 wrong answers were given in under two minutes.",
-    "After grading, read every miss and press Rewatch where it offers one. Mike writes to the 2023 code and your exam is the 2020: a miss on a rule that changed between them says so. Review stops at 60 min; the redo nights bring the misses back."
-   ],
-   "video": [],
-   "stars": [],
-   "pages": []
-  },
-  {
-   "day": "2026-12-28",
-   "kind": "notebook",
-   "title": "Holding week · about an hour",
-   "redo": "^",
-   "redo_max": 10,
-   "redo_sort": "twice",
-   "what": "Until PSI gives a date: ten of the misses still red, then twenty timed questions. No new material; the book does not get thicker.",
-   "quiz": {
-    "key": "NEC_Vol_2_Final_Exam_A",
-    "from": 1,
-    "to": 20
-   },
-   "steps": [],
-   "video": [],
-   "stars": [],
-   "pages": [],
-   "drills_in": [
-    "2026-11-18"
-   ],
-   "minutes_real": 68
-  },
-  {
-   "day": "2026-12-29",
-   "kind": "notebook",
-   "title": "Holding week · about an hour",
-   "redo": "^",
-   "redo_max": 10,
-   "redo_sort": "twice",
-   "what": "Until PSI gives a date: ten of the misses still red, then twenty timed questions. No new material; the book does not get thicker.",
-   "quiz": {
-    "key": "NEC_Vol_2_Final_Exam_A",
-    "from": 21,
-    "to": 40
-   },
-   "steps": [],
-   "video": [],
-   "stars": [],
-   "pages": [],
-   "drills_in": [
-    "2026-11-19"
-   ],
-   "minutes_real": 68
-  },
-  {
-   "day": "2026-12-30",
-   "kind": "notebook",
-   "title": "Holding week · about an hour",
-   "redo": "^",
-   "redo_max": 10,
-   "redo_sort": "twice",
-   "what": "Until PSI gives a date: ten of the misses still red, then twenty timed questions. No new material; the book does not get thicker.",
-   "drill_note": "Ten sections from the Missed questions list, book shut to start, 60 seconds each to find.",
-   "quiz": {
-    "key": "NEC_Vol_2_Final_Exam_A",
-    "from": 41,
-    "to": 60
-   },
-   "steps": [],
-   "video": [],
-   "stars": [],
-   "pages": [],
-   "minutes_real": 65
-  },
-  {
-   "day": "2026-12-31",
-   "kind": "taper",
-   "title": "New Year's Eve · off",
-   "steps": [
-    "Day off. The plan says so."
-   ],
-   "video": [],
-   "stars": [],
-   "pages": [],
-   "minutes_real": 0
-  },
-  {
-   "day": "2027-01-01",
-   "kind": "taper",
-   "title": "New Year's Day · off",
-   "steps": [
-    "Day off. The plan says so."
-   ],
-   "video": [],
-   "stars": [],
-   "pages": [],
-   "minutes_real": 0
-  },
-  {
-   "day": "2027-01-02",
-   "kind": "notebook",
-   "title": "Holding week · about an hour",
-   "redo": "^",
-   "redo_max": 10,
-   "redo_sort": "twice",
-   "what": "Until PSI gives a date: ten of the misses still red, then twenty timed questions. No new material; the book does not get thicker.",
-   "drill_note": "Ten sections from the Missed questions list, book shut to start, 60 seconds each to find.",
-   "quiz": {
-    "key": "NEC_Vol_2_Final_Exam_A",
-    "from": 61,
-    "to": 80
-   },
-   "steps": [],
-   "video": [],
-   "stars": [],
-   "pages": [],
-   "minutes_real": 65
-  },
-  {
-   "day": "2027-01-03",
-   "kind": "sim",
-   "title": "Holding sim",
-   "quiz": {
-    "key": "NEC_Vol_1_Final_Exam_B"
-   },
-   "minutes": 240,
-   "note": "Only if PSI has not given you a date yet. Same conditions, same clock.",
-   "steps": [
-    "Start by 9 am. Four hours on the clock, 2020 code book only, phone face down. No scheduled break; the clock runs if you leave the room.",
-    "First pass, done by the 160-minute mark: answer all 100. Any answer you did not check in the book, tap ⚑ under it and keep moving. Past 3 minutes on one question: best guess, tap ⚑, next. Never leave a blank.",
-    "Second pass, the last 80 minutes: tap Second pass at the top. It shows only what you marked. Open the book on each one, code lookups first, calculations after. Tap ⚑ again when the book agrees with your answer.",
-    "Do not grade while the clock has time and marks are left. Sim #2 was 46 of 70, three short of passing, graded with 45 minutes unused. 16 of its 23 wrong answers were given in under two minutes.",
-    "After grading, read every miss and press Rewatch where it offers one. Mike writes to the 2023 code and your exam is the 2020: a miss on a rule that changed between them says so. Review stops at 60 min; the redo nights bring the misses back."
-   ],
-   "video": [],
-   "stars": [],
-   "pages": []
-  },
-  {
-   "day": "2027-01-04",
-   "kind": "notebook",
-   "title": "Holding week · about an hour",
-   "redo": "^",
-   "redo_max": 10,
-   "redo_sort": "twice",
-   "what": "Until PSI gives a date: ten of the misses still red, then twenty timed questions. No new material; the book does not get thicker.",
-   "drill_note": "Ten sections from the Missed questions list, book shut to start, 60 seconds each to find.",
-   "quiz": {
-    "key": "NEC_Vol_2_Final_Exam_A",
-    "from": 81,
-    "to": 100
-   },
-   "steps": [],
-   "video": [],
-   "stars": [],
-   "pages": [],
-   "minutes_real": 65
-  },
-  {
-   "day": "2027-01-05",
-   "kind": "notebook",
-   "title": "Holding week · about an hour",
-   "redo": "^",
-   "redo_max": 10,
-   "redo_sort": "twice",
-   "what": "Until PSI gives a date: ten of the misses still red, then twenty timed questions. No new material; the book does not get thicker.",
-   "drill_note": "Ten sections from the Missed questions list, book shut to start, 60 seconds each to find.",
-   "quiz": {
-    "key": "NEC_Vol_2_Final_Exam_B",
-    "from": 1,
-    "to": 20
-   },
-   "steps": [],
-   "video": [],
-   "stars": [],
-   "pages": [],
-   "minutes_real": 65
-  },
-  {
-   "day": "2027-01-06",
-   "kind": "notebook",
-   "title": "Holding week · about an hour",
-   "redo": "^",
-   "redo_max": 10,
-   "redo_sort": "twice",
-   "what": "Until PSI gives a date: ten of the misses still red, then twenty timed questions. No new material; the book does not get thicker.",
-   "drill_note": "Ten sections from the Missed questions list, book shut to start, 60 seconds each to find.",
-   "quiz": {
-    "key": "NEC_Vol_2_Final_Exam_B",
-    "from": 21,
-    "to": 40
-   },
-   "steps": [],
-   "video": [],
-   "stars": [],
-   "pages": [],
-   "minutes_real": 65
-  },
-  {
-   "day": "2027-01-07",
-   "kind": "notebook",
-   "title": "Holding week · about an hour",
-   "redo": "^",
-   "redo_max": 10,
-   "redo_sort": "twice",
-   "what": "Until PSI gives a date: ten of the misses still red, then twenty timed questions. No new material; the book does not get thicker.",
-   "drill_note": "Ten sections from the Missed questions list, book shut to start, 60 seconds each to find.",
-   "quiz": {
-    "key": "NEC_Vol_2_Final_Exam_B",
-    "from": 41,
-    "to": 60
-   },
-   "steps": [],
-   "video": [],
-   "stars": [],
-   "pages": [],
-   "minutes_real": 65
-  },
-  {
-   "day": "2027-01-08",
-   "kind": "notebook",
-   "title": "Holding week · about an hour",
-   "redo": "^",
-   "redo_max": 10,
-   "redo_sort": "twice",
-   "what": "Until PSI gives a date: ten of the misses still red, then twenty timed questions. No new material; the book does not get thicker.",
-   "drill_note": "Ten sections from the Missed questions list, book shut to start, 60 seconds each to find.",
-   "quiz": {
-    "key": "NEC_Vol_2_Final_Exam_B",
-    "from": 61,
-    "to": 80
-   },
-   "steps": [],
-   "video": [],
-   "stars": [],
-   "pages": [],
-   "minutes_real": 65
-  },
-  {
-   "day": "2027-01-09",
-   "kind": "notebook",
-   "title": "Holding week · about an hour",
-   "redo": "^",
-   "redo_max": 10,
-   "redo_sort": "twice",
-   "what": "Until PSI gives a date: ten of the misses still red, then twenty timed questions. No new material; the book does not get thicker.",
-   "drill_note": "Ten sections from the Missed questions list, book shut to start, 60 seconds each to find.",
-   "quiz": {
-    "key": "NEC_Vol_2_Final_Exam_B",
-    "from": 81,
-    "to": 100
-   },
-   "steps": [],
-   "video": [],
-   "stars": [],
-   "pages": [],
-   "minutes_real": 65
-  },
-  {
-   "day": "2027-01-10",
-   "kind": "sim",
-   "title": "Holding sim",
-   "quiz": {
-    "key": "B&G_Final_Exam_B"
-   },
-   "minutes": 240,
-   "note": "Only if PSI has not given you a date yet. Same conditions, same clock.",
-   "steps": [
-    "Start by 9 am. Four hours on the clock, 2020 code book only, phone face down. No scheduled break; the clock runs if you leave the room.",
-    "First pass, done by the 160-minute mark: answer all 100. Any answer you did not check in the book, tap ⚑ under it and keep moving. Past 3 minutes on one question: best guess, tap ⚑, next. Never leave a blank.",
-    "Second pass, the last 80 minutes: tap Second pass at the top. It shows only what you marked. Open the book on each one, code lookups first, calculations after. Tap ⚑ again when the book agrees with your answer.",
-    "Do not grade while the clock has time and marks are left. Sim #2 was 46 of 70, three short of passing, graded with 45 minutes unused. 16 of its 23 wrong answers were given in under two minutes.",
-    "After grading, read every miss and press Rewatch where it offers one. Mike writes to the 2023 code and your exam is the 2020: a miss on a rule that changed between them says so. Review stops at 60 min; the redo nights bring the misses back."
-   ],
-   "video": [],
-   "stars": [],
-   "pages": []
   }
  ],
- "checked": "Plan checked Nov 23: every weeknight from Nov 20 fits 1 h 45 and every Saturday 2 h 05 at the pace you really watch, every count and minute shown is the real one, every problem a night asks for is written on its card, page ranges match the books' contents, no quiz asks ahead of its video, and the two benchmarks hold no question seen before.",
+ "drawn": {
+  "2026-11-11": "2026-11-12",
+  "2026-11-12": "2026-11-13",
+  "2026-11-23": "2026-11-30",
+  "2026-11-25": "2026-12-01",
+  "2026-11-26": "2026-12-02",
+  "2026-11-30": "2026-12-03",
+  "2026-12-01": "2026-12-04",
+  "2026-12-02": "2026-12-05",
+  "2026-12-03": "2026-12-07",
+  "2026-12-04": "2026-12-08",
+  "2026-12-05": "2026-12-09",
+  "2026-12-07": "2026-12-10",
+  "2026-12-08": "2026-12-11",
+  "2026-12-09": "2026-12-12",
+  "2026-12-10": "2026-12-14",
+  "2026-12-11": "2026-12-15",
+  "2026-12-12": "2026-12-16",
+  "2026-12-14": "2026-12-17",
+  "2026-12-15": "2026-12-18",
+  "2026-12-16": "2026-12-19"
+ },
+ "checked": "Plan checked Nov 27: every weeknight from Nov 20 fits 1 h 45 and every Saturday 2 h 05 at the pace you really watch, every count and minute shown is the real one, every problem a night asks for is written on its card, page ranges match the books' contents, no quiz asks ahead of its video, and the two benchmarks hold no question seen before.",
  "pace": 1.2
 }

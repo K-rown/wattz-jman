@@ -614,17 +614,18 @@ def SIM_STEPS2(mins, n):
 #    thing the unattended Sunday run may change: no question, video, minute or row moves because of it.
 import os as _os
 SIMNOTES = json.load(open("simnotes.json", encoding="utf-8")) if _os.path.exists("simnotes.json") else {}
+# 2026-11-27: three nights that were not sat are drawn again from Mon Nov 30 (section 11); a note is keyed by
+# the written night whose card is drawn next after the sim, so "before it" is measured from where it is drawn.
+NOT_BEFORE = {"2026-11-23": "2026-11-30", "2026-11-25": "2026-11-30", "2026-11-26": "2026-11-30"}
 for _day, _n in SIMNOTES.items():
     assert _day in DAY and DAY[_day]["kind"] != "sim", "simnotes.json: %s is not a study night" % _day
-    assert _n.get("sim") in DAY and DAY[_n["sim"]]["kind"] == "sim" and _n["sim"] < _day, "simnotes.json: %s names no sim before it" % _day
+    assert _n.get("sim") in DAY and DAY[_n["sim"]]["kind"] == "sim" and _n["sim"] < NOT_BEFORE.get(_day, _day), "simnotes.json: %s names no sim before it" % _day
     assert isinstance(_n.get("text"), str) and 20 <= len(_n["text"]) <= 480, "simnotes.json: the note for %s must be 20 to 480 characters" % _day
     DAY[_day]["coach"] = {"sim": _n["sim"], "text": _n["text"]}
 # 8. THE SEAT (2026-11-19). PSI's "Your Application was received" email for MD Journey Electrician is dated
 #    Nov 17 and allows ten business days to approve: Nov 18, 19, 20, 23, 24, 25, 27, 30, Dec 1, Dec 2.
 #    The plan's exam day is Sat Dec 19 and a December Saturday fills, so the night the ten days run out says so.
-DAY["2026-12-02"]["note"] = ("PSI got your application on Nov 17 and allows ten business days to approve it. They run out about today. "
-                             "Approval email in your work inbox? Book the seat tonight: a morning slot on Sat Dec 19, or the first morning after it. "
-                             "No email yet? Call PSI tomorrow and ask where the application stands.")
+#    2026-11-27: approved Nov 23 and booked Nov 27 (section 11), so that night carries no note.
 for d in days:
     if d["kind"] == "sim" and d["day"] >= "2026-11-22":
         q = d["quiz"]
@@ -664,6 +665,79 @@ DAY["2026-11-22"]["note"] = ("70 questions in PSI Maryland's own proportions, 3�
 DAY["2026-11-22"]["steps"] = SIM_STEPS2(210, 70)
 DAY["2026-11-22"]["steps"][0] = "3½ hours on the clock, 2020 code book only, phone face down. No scheduled break; the clock runs if you leave the room. Tired is fine: tonight the job is the two passes, not the score."
 
+# 11. THE SEAT IS BOOKED: WED DEC 23, 1:00 PM, PSI ROCKVILLE (2026-11-27). Four days after the plan's old exam
+#     day, and three nights of Thanksgiving week were not sat: Mon Nov 23, Wed Nov 25, Thu Nov 26 (Tue Nov 24 and
+#     Fri Nov 27 were). Week 5's notebook nights redo the misses those three make, so they cannot wait until
+#     after it: they are drawn first, Mon Nov 30 to Wed Dec 2 (not_before: the page lays them there and walks
+#     every later night three nights on, sims staying on their Sundays). Sat Nov 28 stays where it is; Sunday's
+#     sim asks its transformer video. The last written night, Chapters 7 and 8, now lands Wed Dec 16. After it:
+#     three review nights (Dec 17 to 19: ten misses, the timed questions that were dealt for the holding weeks,
+#     the lookup drills that had no night), PSI's own practice test Sun Dec 20 at the real hour, pack on
+#     Monday, nothing on Tuesday. The holding weeks are gone: there is a date. Nothing is dealt here; every
+#     question below was handed out above. Of the five drills he skipped in weeks 1 and 2, Art 300 and Art
+#     500-525 get a night; the other three (written Nov 17, 18, 19) are asked on no night, as before.
+for _x, _to in NOT_BEFORE.items(): DAY[_x]["not_before"] = _to
+_hq = [DAY[_x]["quiz"] for _x in ("2026-12-21", "2026-12-22", "2026-12-23")]
+assert [(_q["key"], _q["from"], _q["to"]) for _q in _hq] == [("Exam_Prep_Module_II_Practice_Exam", lo, lo + 19) for lo in (21, 41, 61)]
+# Mike's Module II practice exam is written to the 2023 code: what cites an article or a section the 2020 book lacks is left out
+_m2 = [("Exam_Prep_Module_II_Practice_Exam", n) for n in range(21, 81)]
+_m2 = [x for x in _m2 if (art_of(QN[x]) in ART2020 or QN[x]["ref"].startswith("90.")) and x not in NOT2020 and not _new2023(x)]
+assert len(_m2) == 59, len(_m2)   # Q52 cites Article 722, which the 2020 book does not have
+_rq = [mix("Code-wide · %d timed" % len(part), ranges(part), round(len(part) * 1.5)) for part in (_m2[:20], _m2[20:40], _m2[40:])]
+days[:] = [d for d in days if d["day"] < "2026-12-14"]
+for _x in [k for k in DAY if k >= "2026-12-14"]: del DAY[_x]
+for d in days:
+    if d.get("drill_at", "") >= "2026-12-14": del d["drill_at"]
+_n0 = len(days)
+add(D(2026, 12, 14), "notebook", "Review · your newest misses", redo=r"^", redo_max=10, redo_sort="new", quiz=_rq[0],
+    what="Your newest misses first, then timed questions from all over the book. No new material from here on.",
+    steps=["From tonight every calculation goes through the computer's calculator: PSI gives you one on the screen and nothing else.",
+           "Open your PSI account (test-takers.psiexams.com/mdelec, Tests) and see that the practice test you paid for is listed. Do not start it: it is one attempt, and it is Sunday's."])
+add(D(2026, 12, 15), "notebook", "Review · theory misses", redo=THEORY_RE, redo_max=10, redo_sort="twice", quiz=_rq[1],
+    what="Theory tonight, what you have missed twice first. Then timed questions from all over the book.")
+add(D(2026, 12, 16), "notebook", "Review · what you have missed twice", redo=r"^", redo_max=10, redo_sort="twice", quiz=_rq[2],
+    what="Any article, what you have missed twice first. On the drills, say the article before you open the book. The last full night.")
+add(D(2026, 12, 20), "taper", "PSI's own practice test · 1:00 pm",
+    steps=["1:00 pm, the hour of the real exam, and the same morning Wednesday will have: sleep in, a real lunch, your one drink at 12:00, nothing at the desk.",
+           "Log in at test-takers.psiexams.com/mdelec, Tests, and start the Journeyman Electrician Practice Test you bought with the booking. It is one attempt.",
+           "Sit it like Wednesday: silence, the 2020 code book and nothing else, the computer's calculator, phone in another room. Two passes: answer everything and note what you did not check in the book, then go back to those with the book.",
+           "When it ends, stop. Nothing else today. Write down the score and whatever it says about weak areas."],
+    note="Last call on the date. PSI moves it free until 1:00 pm tomorrow, Mon Dec 21, at test-takers.psiexams.com/mdelec/manage or (855) 898-0715; after that the fee goes with it. "
+         "If Dec 13 was 49 or better, you sit it Wednesday. Move it only if Dec 6 and Dec 13 were both under 50.")
+add(D(2026, 12, 21), "taper", "Taper · a short night, then pack", redo=r"^", redo_max=15, redo_sort="twice",
+    what="What you have missed twice comes first. Then pack.", tick_name="Pack the bag",
+    steps=["Pack tonight: the 2020 NEC (permanent plastic tabs only; highlighting is fine; nothing written in it, nothing loose inside) and your driver's license. The name on it must match your PSI registration. Nothing else goes into the room."])
+add(D(2026, 12, 22), "taper", "Night before",
+    steps=["Ten minutes with the Sim Exams book, Ch 4 test-taking tips (printed p59–62). No questions tonight.",
+           "Bag by the door: the 2020 NEC and your driver's license. No hard workout tonight or tomorrow morning. In bed early enough for eight hours."])
+add(D(2026, 12, 23), "taper", "Exam day · 1:00 pm, PSI Rockville",
+    steps=["Sleep in. A real lunch by 11:30. Your one energy drink at 12:00, finished before you walk in: nothing to eat or drink is allowed in the room.",
+           "Be at 3206 Tower Oaks Blvd, Suite 400, Rockville by 12:30 with the 2020 NEC and your driver's license. PSI gives the seat away 15 minutes after 1:00, and the fee with it. Phone and everything else stay out of the room.",
+           "First pass: answer all 70, flag every answer you did not check in the book, never leave a blank. Second pass: the book on every flag, code lookups first, calculations after. Use the whole 3½ hours.",
+           "49 right is a pass, and the score shows when you finish. A few questions may be unscored trial ones: if one looks strange, best guess, flag, move on."])
+for d in days[_n0:]: DAY[d["day"]] = d
+days.sort(key=lambda x: x["day"])
+# the drills whose night is gone, each with its own questions and its own score key. Art 300 goes to the Motors
+# night, which lands on Sat Dec 5, three nights after the wiring methods reading; the mixed ones go last.
+for _src, _dst in [("2026-11-11", "2026-12-02"), ("2026-11-30", "2026-12-14"), ("2026-11-16", "2026-12-14"), ("2026-12-01", "2026-12-15"), ("2026-12-03", "2026-12-15"),
+                   ("2026-12-02", "2026-12-16"), ("2026-12-04", "2026-12-16"), ("2026-12-12", "2026-12-16"), ("2026-12-05", "2026-12-21")]:
+    assert "mix" in DAY[_src]["drill"] and not DAY[_src].get("drill_at") and _dst > _src, (_src, _dst)
+    DAY[_src]["drill_at"] = _dst
+    DAY[_dst].setdefault("drills_in", []).append(_src)
+for _src in ("2026-11-17", "2026-11-18", "2026-11-19"):
+    assert not DAY[_src].get("drill_at"); DAY[_src]["drill_at"] = "unsat"   # on no night: the page shows a drill only where drill_at or drills_in puts it
+DAY["2026-12-05"]["redo_max"] = 30   # the theory notebook was written for a Saturday and is drawn on Wed Dec 9: six fewer misses hold it to 1 h 45
+assert DAY["2026-12-05"]["what"].startswith("Your theory misses from Sims #1 to #4")   # it was the night before benchmark 1 and is now three nights after it
+DAY["2026-12-05"]["what"] = "Your theory misses from the sims and the theory nights, redone below. Twenty of the exam's seventy are theory."
+# the sims still to come are sat like the real one: its hour, its silence, nothing on the desk
+for _x in ("2026-11-29", "2026-12-06", "2026-12-13"):
+    assert DAY[_x]["steps"][0].startswith("Start by 9 am. 3½ hours on the clock")
+    DAY[_x]["steps"][0] = ("Start at 1 pm, the hour of the real exam (9 am if the afternoon is taken). 3½ hours on the clock, 2020 code book only, phone face down. "
+                           "Silence, and nothing to eat or drink at the desk: PSI's room allows neither. No scheduled break; the clock runs if you leave the room.")
+DAY["2026-12-06"]["note"] = "Benchmark 1, in the exam's shape. 56 or better (80%): on track for Dec 23. 49 to 55: a pass, keep going. Under 49: Dec 13 decides."
+DAY["2026-12-13"]["note"] = ("Benchmark 2, same shape. 49 or better: you sit it on Dec 23; Mike's questions run harder than PSI's. "
+                             "This one and Dec 6 both under 50: move the date into January. PSI moves it free until 1:00 pm Mon Dec 21.")
+
 CROSSWALK = [
     ("220.41 dwelling general lighting", "220.14(J)"), ("Table 220.42(A) lighting unit loads", "Table 220.12"),
     ("220.42(B) energy-code exception", "220.12 Exception"), ("220.43 office receptacle load", "220.14(K)"),
@@ -682,20 +756,44 @@ WEEKS = [
     ("Week 3", "2026-11-23", "2026-11-29", "Art 230, raceway fill, wiring methods, voltage drop, theory"),
     ("Week 4", "2026-11-30", "2026-12-06", "Conductor sizing, Art 240, motors, theory review"),
     ("Week 5", "2026-12-07", "2026-12-13", "The notebook, then Chapters 7 and 8"),
-    ("Exam week", "2026-12-14", "2026-12-19", "Taper. Sit it when PSI gives the date."),
-    ("Holding", "2026-12-20", "2027-01-10", "Only if the date comes later: a sim a Sunday, an hour a night"),
+    ("Review", "2026-12-14", "2026-12-19", "Misses, timed questions from all over the book, lookup drills. Nothing new."),
+    ("Exam week", "2026-12-20", "2026-12-23", "PSI's practice test Sunday at 1, pack Monday, rest Tuesday. The exam: Wed Dec 23, 1:00 pm."),
 ]
 # Nights off, named from the chat. The page also keeps the ones he taps (Skip tonight, Take
 # this day off). A night off moves the plan, it never deletes a day: the page draws every day
 # after it one free night later, keeps the sims on their Sundays, and lists anything pushed
 # past Dec 13. Days keep their written date as their name, so ticks and scores stay put.
-OFF_NIGHTS = {"2026-11-11": "Skipped · admin and the Germantown drive", "2026-11-14": "Day off"}
-out = {"id": "six", "title": "Six weeks to the exam", "start": "2026-11-07", "exam_week": "2026-12-14", "off": OFF_NIGHTS,
+OFF_NIGHTS = {"2026-11-11": "Skipped · admin and the Germantown drive", "2026-11-14": "Day off",
+              "2026-11-23": "Not sat · moved to Mon Nov 30", "2026-11-25": "Not sat · moved to Tue Dec 1", "2026-11-26": "Thanksgiving · moved to Wed Dec 2"}
+out = {"id": "six", "title": "Six weeks to the exam", "start": "2026-11-07", "exam_week": "2026-12-20", "off": OFF_NIGHTS,
        "chat": "https://claude.ai/code/session_01StANTDh1Xk6D1iJErq86dB",   # the Claude chat that keeps this plan: a press after grading lands back in it
-       "exam": {"questions": 70, "minutes": 210, "pass": 49, "shape": "Theory 20 · Wiring & Protection (100–285) 20 · Wiring Methods (300–398) 12 · Equipment (400–490) 6 · Special Occupancies 4 · Special Equipment 2 · Communications (700–830) 6", "source": "PSI Maryland Master and Journeyperson Electrician bulletin, read 2026-11-07"},
-       "ready": "Ready is both benchmarks (Dec 6 and Dec 13, in the exam's shape) at 80% or better. Both 74–79: sit it anyway and taper. Either under 72: move the date.",
+       "exam": {"when": "Wed Dec 23, 1:00 pm, PSI Rockville (3206 Tower Oaks Blvd, Suite 400)", "questions": 70, "minutes": 210, "pass": 49, "shape": "Theory 20 · Wiring & Protection (100–285) 20 · Wiring Methods (300–398) 12 · Equipment (400–490) 6 · Special Occupancies 4 · Special Equipment 2 · Communications (700–830) 6", "source": "PSI Maryland Master and Journeyperson Electrician bulletin, read 2026-11-07"},
+       "ready": "On track is both benchmarks (Dec 6 and Dec 13, in the exam's shape) at 56 of 70 or better. 49 is a pass. Both under 50: move the date; PSI moves it free until 1:00 pm Mon Dec 21.",
        "offsets": OFF, "weeks": [dict(zip(("label", "from", "to", "theme"), w)) for w in WEEKS],
        "crosswalk": CROSSWALK, "days": days}
+def lay_out(days, off, end, start):
+    """where the page draws each written day (its sixLayout, with the nights off this file names): a sim keeps its
+    Sunday, every other night before exam week takes the next free night, in order of not_before or its own date"""
+    nxt = lambda s: (dt.date.fromisoformat(s) + dt.timedelta(days=1)).isoformat()
+    at = {}; free = lambda s: s not in off and s not in at
+    flow = sorted([d for d in days if d["day"] < end], key=lambda d: d["day"])
+    for d in flow:
+        if d["kind"] == "sim":
+            s = d["day"]
+            while not free(s): s = nxt(s)
+            at[s] = d
+    cur = start; key = lambda d: d.get("not_before") or d["day"]
+    for d in sorted([d for d in flow if d["kind"] != "sim"], key=lambda d: (key(d), d["day"])):
+        s = max(cur, key(d))
+        while not free(s): s = nxt(s)
+        cur = nxt(s); at[s] = d
+    m = {d["day"]: s for s, d in at.items()}
+    late = [(d["day"], s) for s, d in at.items() if s >= end]
+    assert not late, "pushed into exam week: %s" % late
+    m.update({d["day"]: d["day"] for d in days if d["day"] >= end})
+    return m
+DRAWN = lay_out(days, OFF_NIGHTS, out["exam_week"], out["start"])
+out["drawn"] = {k: v for k, v in sorted(DRAWN.items()) if k != v}
 def count(spec):
     if not spec: return 0
     if "mix" in spec: return sum(p["to"] - p["from"] + 1 for p in spec["mix"])
@@ -759,8 +857,8 @@ for d in days:
     if d["day"] < FIRST: continue
     if d["day"] >= NEW and d["kind"] in ("study", "notebook", "taper"):
         t = night_minutes(d); d["minutes_real"] = round(t)
-        wd = dt.date.fromisoformat(d["day"]).weekday()
-        cap = TAPER if d["kind"] == "taper" else HOLDING if d["day"] >= "2026-12-20" else SATURDAY if wd == 5 else WEEKNIGHT
+        wd = dt.date.fromisoformat(DRAWN[d["day"]]).weekday()
+        cap = TAPER if d["kind"] == "taper" else SATURDAY if wd == 5 else WEEKNIGHT
         if t > cap: bad.append((d["day"], "night is %d min at his pace, over %d" % (t, cap)))
         if d["kind"] == "study" and wd < 5 and d["video"] and d.get("drill") and not d.get("drill_at"): bad.append((d["day"], "a lookup drill on a weeknight that has a video"))
         m = INVISIBLE.search(" ".join(list(d.get("steps", [])) + [d.get("what") or ""]))
@@ -774,7 +872,7 @@ for d in days:
                 if d["kind"] != "sim" and (set_with_next(p["key"], lo - 1) or set_with_next(p["key"], hi)): bad.append((d["day"], "%s %d-%d cuts a set of questions that share one scenario or figure" % (p["key"], lo, hi)))
                 for n in range(lo, hi + 1):
                     if re.search(r"\bFigure \d", QN.get((p["key"], n), {}).get("q", "")) and "%s#%d" % (p["key"], n) not in FIGS: bad.append((d["day"], "%s #%d names a figure the page does not have" % (p["key"], n)))
-    if not (FIRST <= d["day"] < "2026-12-14"): continue
+    if not (FIRST <= d["day"] <= "2026-12-23"): continue
     if d["kind"] in ("study", "notebook") and d["day"] < NEW:
         t = round(count(d.get("drill")) * MIN_Q) + sum(v["to"] - v["from"] for v in d["video"]) / 90 + round(count(d.get("quiz")) * MIN_Q)
         d["minutes_real"] = round(t)

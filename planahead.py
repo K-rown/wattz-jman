@@ -9,6 +9,8 @@ six = json.load(open(args[0] if args else R + 'sixweeks.json', encoding='utf-8')
 Q = json.load(open(R + 'quizzes.json', encoding='utf-8'))
 SEC = json.load(open(R + 'sections.json', encoding='utf-8'))
 DAYS = [d for d in six['days'] if d['day'] < six['exam_week']]
+_at = six.get('drawn') or {}   # 2026-11-27: nights are checked in the order they are drawn, which is the order he sits them
+DAYS.sort(key=lambda d: _at.get(d['day'], d['day']))
 A, B = '23UNECBGArticle250PartA', '23UNECBGArticle250PartB'
 U1, U2, U3, U4, U5, U6 = '23EPUnit1', '23EPUnit2', '23EPUnit3edit', '23EPUnit4', '23EPUnit5', '23EPUnit6'
 

@@ -30,9 +30,11 @@ NOTES_PATH = os.path.join(HERE, "simnotes.json")
 
 def notes(): return load("simnotes.json", {}) or {}
 def sim_key(d): return "mix:" + d["day"] if "mix" in d["quiz"] else d["quiz"]["key"]
+DRAWN = SIX.get("drawn") or {}   # written day -> the date the page draws it on, where the two differ
 def next_night(day):
-    for d in DAYS:
-        if d["day"] > day and d["kind"] != "sim" and d["day"] not in OFF: return d["day"]
+    """the written day whose card is drawn on the first study night after `day` (a note is keyed by the written day)"""
+    for at, written in sorted((DRAWN.get(d["day"], d["day"]), d["day"]) for d in DAYS if d["kind"] != "sim"):
+        if at > day and at not in OFF: return written
     return None
 
 def which(today=None):
@@ -176,7 +178,7 @@ def review(day, sc):
            "misses on a rule that changed in 2023: " + (" ".join("Q%d" % n for n in c23) or "none")]
     if "benchmark" in d["title"].lower():
         pct = 100 * sc["right"] / total
-        rep.append("BENCHMARK: %.0f%%. The plan's rule: 80 or better on track; 74 to 79 sit it and taper; under 72 this score alone moves the date. Say which it is at the top of your report." % pct)
+        rep.append("BENCHMARK: %.0f%%. The exam is booked for Wed Dec 23. The plan's rule: 56 of 70 or better on track; 49 to 55 a pass, keep going; both benchmarks under 50 moves the date, free until 1 pm Mon Dec 21. Say which it is at the top of your report." % pct)
     return text, rep
 
 def prove():
