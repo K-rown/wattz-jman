@@ -3574,12 +3574,17 @@
       "key": "Exam_Prep_Module_II_Practice_Exam",
       "from": 21,
       "to": 40
+     },
+     {
+      "key": "Exam_Prep_Unit_5",
+      "from": 21,
+      "to": 27
      }
     ],
-    "name": "Code-wide · 20 timed",
-    "minutes": 30
+    "name": "Code-wide and voltage drop · 27 timed",
+    "minutes": 44
    },
-   "what": "Your newest misses first, then timed questions from all over the book. No new material from here on.",
+   "what": "Your newest misses first, then timed questions from all over the book. No new material from here on. Seven of tonight's 27 are voltage drop. One asks the resistance of a length: ohms per 1,000 ft × feet ÷ 1,000. The other six are 2 × K × I × D ÷ CM: K is 12.9 for copper and 21.2 for aluminum, CM is in Chapter 9, Table 8.",
    "steps": [
     "From tonight every calculation goes through the computer's calculator: PSI gives you one on the screen and nothing else.",
     "Open your PSI account (test-takers.psiexams.com/mdelec, Tests) and see that the practice test you paid for is listed. Do not start it: it is one attempt, and it is Sunday's."
@@ -3591,7 +3596,8 @@
     "2026-11-30",
     "2026-11-16"
    ],
-   "minutes_real": 90
+   "minq": 1.63,
+   "minutes_real": 104
   },
   {
    "day": "2026-12-15",
@@ -3611,12 +3617,17 @@
       "key": "Exam_Prep_Module_II_Practice_Exam",
       "from": 53,
       "to": 61
+     },
+     {
+      "key": "Exam_Prep_Unit_5",
+      "from": 28,
+      "to": 34
      }
     ],
-    "name": "Code-wide · 20 timed",
-    "minutes": 30
+    "name": "Code-wide and voltage drop · 27 timed",
+    "minutes": 44
    },
-   "what": "Theory tonight, what you have missed twice first. Then timed questions from all over the book.",
+   "what": "Theory tonight, what you have missed twice first. Then timed questions from all over the book. Seven of tonight's 27 are voltage drop: 2 × K × I × D ÷ CM, with 1.732 in place of the 2 when the question says three-phase and K 21.2 when it says aluminum.",
    "steps": [],
    "video": [],
    "stars": [],
@@ -3625,7 +3636,8 @@
     "2026-12-01",
     "2026-12-03"
    ],
-   "minutes_real": 90
+   "minq": 1.63,
+   "minutes_real": 104
   },
   {
    "day": "2026-12-16",
@@ -3640,12 +3652,17 @@
       "key": "Exam_Prep_Module_II_Practice_Exam",
       "from": 62,
       "to": 80
+     },
+     {
+      "key": "Exam_Prep_Unit_5",
+      "from": 35,
+      "to": 40
      }
     ],
-    "name": "Code-wide · 19 timed",
-    "minutes": 28
+    "name": "Code-wide and voltage drop · 25 timed",
+    "minutes": 40
    },
-   "what": "Any article, what you have missed twice first. On the drills, say the article before you open the book. The last full night.",
+   "what": "Any article, what you have missed twice first. On the drills, say the article before you open the book. The last full night. Six of tonight's 25 are voltage drop. Five ask the wire size: the volts allowed are 3% of the circuit's voltage, CM = 2 × K × I × D ÷ those volts (1.732 for three-phase), then the first size in Table 8 that is at least that big. A motor's amperes come from Table 430.248. 250 kcmil is 250,000 circular mils.",
    "steps": [],
    "video": [],
    "stars": [],
@@ -3655,7 +3672,8 @@
     "2026-12-04",
     "2026-12-12"
    ],
-   "minutes_real": 111
+   "minq": 1.62,
+   "minutes_real": 123
   },
   {
    "day": "2026-12-20",

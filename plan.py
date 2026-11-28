@@ -766,6 +766,27 @@ assert "mix" in DAY["2026-11-28"]["drill"] and not DAY["2026-11-28"].get("drill_
 DAY["2026-11-28"]["drill_at"] = "2026-12-09"
 DAY["2026-12-09"].setdefault("drills_in", []).append("2026-11-28")
 
+# 13. THE FORMULA GETS ITS QUESTIONS (2026-11-27). Unit 5 Q1-20, the only Unit 5 questions the plan dealt, are
+#     Table 8 lookups. On Nov 27 he worked the card's four problems: the set-up was right every time and three
+#     of the four came out wrong (24 and 160 keyed as one number, a 2 where three-phase wants 1.732, a guessed
+#     circular mils where the size was the question, a slipped decimal). Q21-40 are those same problems, twenty
+#     of them, and were on no night. They go into the three review nights' timed questions, 7, 7 and 6, inside
+#     the minutes those nights had spare; nothing is taken off. A calculation is two minutes, so each night's
+#     minq is the blend that makes the row's minutes true. Every answer was worked against Table 8 (2020).
+for _x, _lo, _hi, _say in [
+        ("2026-12-14", 21, 27, " Seven of tonight's 27 are voltage drop. One asks the resistance of a length: ohms per 1,000 ft × feet ÷ 1,000. The other six are 2 × K × I × D ÷ CM: K is 12.9 for copper and 21.2 for aluminum, CM is in Chapter 9, Table 8."),
+        ("2026-12-15", 28, 34, " Seven of tonight's 27 are voltage drop: 2 × K × I × D ÷ CM, with 1.732 in place of the 2 when the question says three-phase and K 21.2 when it says aluminum."),
+        ("2026-12-16", 35, 40, " Six of tonight's 25 are voltage drop. Five ask the wire size: the volts allowed are 3% of the circuit's voltage, CM = 2 × K × I × D ÷ those volts (1.732 for three-phase), then the first size in Table 8 that is at least that big. A motor's amperes come from Table 430.248. 250 kcmil is 250,000 circular mils.")]:
+    _q = DAY[_x]["quiz"]; _n = sum(_p["to"] - _p["from"] + 1 for _p in _q["mix"])
+    assert _q["name"] == "Code-wide · %d timed" % _n and not DAY[_x].get("minq"), (_x, _q["name"])
+    used_range("Exam_Prep_Unit_5", _lo, _hi)
+    _q["mix"].append({"key": "Exam_Prep_Unit_5", "from": _lo, "to": _hi})
+    _k = _hi - _lo + 1
+    _q["name"] = "Code-wide and voltage drop · %d timed" % (_n + _k)
+    _q["minutes"] = round(_n * 1.5 + _k * 2)
+    DAY[_x]["minq"] = round((_n * 1.5 + _k * 2) / (_n + _k), 2)   # 1.5 a lookup, 2 a calculation
+    DAY[_x]["what"] += _say
+
 CROSSWALK = [
     ("220.41 dwelling general lighting", "220.14(J)"), ("Table 220.42(A) lighting unit loads", "Table 220.12"),
     ("220.42(B) energy-code exception", "220.12 Exception"), ("220.43 office receptacle load", "220.14(K)"),
