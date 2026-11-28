@@ -1670,28 +1670,8 @@
     }
    ],
    "drill_at": "2026-12-11",
-   "carry": [
-    {
-     "day": "2026-11-20",
-     "from": "Fri Nov 20",
-     "say": "the 12 minutes of the dwelling video that work the lighting load",
-     "vsay": "the lighting load, worked on video",
-     "video": [
-      {
-       "id": "23EPUnit6",
-       "from": 1643,
-       "to": 2340,
-       "say": "The lighting load, worked: 3 VA a square foot, then the 35%"
-      }
-     ],
-     "steps": [
-      "He teaches from the 2023 book. When he says 220.41, open 220.14(J); when he says Table 220.45, open Table 220.42. Both are highlighted in your book already.",
-      "Three steps, the same for every house. One: square feet × 3 VA, plus 1,500 VA for each of the two small-appliance circuits, plus 1,500 VA for the laundry circuit (220.52). Two: Table 220.42, the first 3,000 VA counts in full and the rest at 35%. Three: add those two.",
-      "A 2,000 sq ft house: 6,000 + 3,000 + 1,500 = 10,500 VA. First 3,000 in full; the other 7,500 × 0.35 = 2,625. 3,000 + 2,625 = 5,625 VA."
-     ]
-    }
-   ],
-   "minutes_real": 104
+   "carried_to": "2026-11-28",
+   "minutes_real": 94
   },
   {
    "day": "2026-11-28",
@@ -1701,14 +1681,14 @@
     {
      "id": "ETC8U24",
      "from": 0,
-     "to": 2820,
-     "say": "Unit 24 transformers, the first 47 minutes: ratios, kVA, primary and secondary current"
+     "to": 2644,
+     "say": "Unit 24 transformers, the first 44 minutes: ratios, kVA, primary and secondary current"
     },
     {
      "id": "ETC8U22",
      "from": 0,
-     "to": 2066,
-     "say": "Unit 22 generators"
+     "to": 1974,
+     "say": "Unit 22 generators, up to the closing summary"
     }
    ],
    "pages": [
@@ -1751,7 +1731,22 @@
     "sim": "2026-11-22",
     "text": "Sim #3: 52 of 70. PSI's bar is 49, so you are 3 over. Nothing was marked for a second pass. 8 wrong answers went in under two minutes, unmarked. Most misses: Theory and calculations, 8 of 20. Tomorrow: mark every answer you did not check in the book, and give the whole second pass to those."
    },
-   "minutes_real": 120
+   "carry": [
+    {
+     "day": "2026-11-27",
+     "from": "Fri Nov 27",
+     "say": "the 20 questions that go with the voltage drop video",
+     "quiz": true,
+     "steps": [
+      "All twenty are read off Chapter 9, Table 8, open in front of you. None of them needs the voltage drop formula.",
+      "Questions 1 to 9: find the wire size and read the circular mils column. Aluminum has the same circular mils as copper.",
+      "Questions 10 to 13: the ohms per 1,000 ft, copper uncoated column. Take the stranded row unless the question says solid, and the aluminum column when it says aluminum.",
+      "Questions 14 to 20, the resistance of a length: ohms per 1,000 ft × feet ÷ 1,000. 300 ft of 12 AWG stranded copper: 1.98 × 0.3 = 0.594 Ω."
+     ]
+    }
+   ],
+   "drill_at": "2026-12-09",
+   "minutes_real": 124
   },
   {
    "day": "2026-11-29",
@@ -2460,7 +2455,28 @@
    ],
    "minq": 2,
    "drill_at": "2026-12-16",
-   "minutes_real": 93
+   "carry": [
+    {
+     "day": "2026-11-20",
+     "from": "Fri Nov 20",
+     "say": "the 12 minutes of the dwelling video that work the lighting load",
+     "vsay": "the lighting load, worked on video",
+     "video": [
+      {
+       "id": "23EPUnit6",
+       "from": 1643,
+       "to": 2340,
+       "say": "The lighting load, worked: 3 VA a square foot, then the 35%"
+      }
+     ],
+     "steps": [
+      "He teaches from the 2023 book. When he says 220.41, open 220.14(J); when he says Table 220.45, open Table 220.42. Both are highlighted in your book already.",
+      "Three steps, the same for every house. One: square feet × 3 VA, plus 1,500 VA for each of the two small-appliance circuits, plus 1,500 VA for the laundry circuit (220.52). Two: Table 220.42, the first 3,000 VA counts in full and the rest at 35%. Three: add those two.",
+      "A 2,000 sq ft house: 6,000 + 3,000 + 1,500 = 10,500 VA. First 3,000 in full; the other 7,500 × 0.35 = 2,625. 3,000 + 2,625 = 5,625 VA."
+     ]
+    }
+   ],
+   "minutes_real": 103
   },
   {
    "day": "2026-12-05",
@@ -3036,10 +3052,11 @@
     }
    ],
    "drills_in": [
-    "2026-11-24"
+    "2026-11-24",
+    "2026-11-28"
    ],
    "redo_max": 26,
-   "minutes_real": 102
+   "minutes_real": 125
   },
   {
    "day": "2026-12-10",

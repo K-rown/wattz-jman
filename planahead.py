@@ -44,7 +44,9 @@ TFE_NONE = {1: 1, 2: 1, 3: 1, 4: 2, 5: 2, 6: 2, 7: 3, 8: 3, 9: 4, 10: 4, 11: 5, 
 def theory(unit, sec=None):
     if unit in TH_VID: return day_of(TH_VID[unit]), 'Theory U%d' % unit
     if unit == 24:
-        t = 2800 if sec and sec >= 11 else 2430 if sec and sec >= 7 else 1300
+        # 24.11, the current rating, runs 41:24 to 44:04 in the captions (the last worked answer, 90 A, is at 43:44);
+        # the card stops the video at 44:04 since 2026-11-27, so 24.12 on (wye and delta) is past what is watched
+        t = 2800 if sec and sec >= 12 else 2630 if sec == 11 else 2430 if sec and sec >= 7 else 1300
         return day_of('ETC8U24', t), 'Theory U24.%s' % (sec or '?')
     if unit <= 23: return 'PRIOR', 'Theory U%d (watched before this plan, not in it)' % unit
     return None, 'Theory U%d (never taught)' % unit

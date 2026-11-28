@@ -738,6 +738,34 @@ DAY["2026-12-06"]["note"] = "Benchmark 1, in the exam's shape. 56 or better (80%
 DAY["2026-12-13"]["note"] = ("Benchmark 2, same shape. 49 or better: you sit it on Dec 23; Mike's questions run harder than PSI's. "
                              "This one and Dec 6 both under 50: move the date into January. PSI moves it free until 1:00 pm Mon Dec 21.")
 
+# 12. FRI NOV 27 STOPPED AFTER THE VIDEO (2026-11-27). He watched all of Unit 5, worked the first problem (right
+#     set-up, 24 and 160 keyed as one number), then left for the gym and his mother's. The twenty questions were
+#     not taken and the lighting load stretch was not watched. Every weeknight next week is full, so:
+#     - the twenty go first on Sat Nov 28, the day after the video and the day before Sim #4. They are Table 8
+#       lookups, not the formula, and the card says so;
+#     - to hold Saturday inside its two hours its lookup drill goes to Sat Dec 12, after the motor nights it
+#       looks things up for, and its two videos stop where their sections do: transformers at 44:04, the end
+#       of the current rating (the old 47:00 stopped part-way into wye and delta, which no question here asks),
+#       generators at 32:54, before the closing summary;
+#     - the lighting load stretch goes to Tue Dec 8 (written Dec 4), three nights before its twenty questions.
+assert not DAY["2026-11-27"].get("carried_to") and not DAY["2026-11-28"].get("carry") and not DAY["2026-12-04"].get("carry")
+assert [c["day"] for c in DAY["2026-11-27"]["carry"]] == ["2026-11-20"]
+DAY["2026-12-04"]["carry"] = DAY["2026-11-27"].pop("carry")
+assert DAY["2026-11-27"]["quiz"] == {"key": "Exam_Prep_Unit_5", "from": 1, "to": 20}
+DAY["2026-11-28"]["carry"] = [{"day": "2026-11-27", "from": "Fri Nov 27", "say": "the 20 questions that go with the voltage drop video", "quiz": True,
+                               "steps": ["All twenty are read off Chapter 9, Table 8, open in front of you. None of them needs the voltage drop formula.",
+                                         "Questions 1 to 9: find the wire size and read the circular mils column. Aluminum has the same circular mils as copper.",
+                                         "Questions 10 to 13: the ohms per 1,000 ft, copper uncoated column. Take the stranded row unless the question says solid, and the aluminum column when it says aluminum.",
+                                         "Questions 14 to 20, the resistance of a length: ohms per 1,000 ft × feet ÷ 1,000. 300 ft of 12 AWG stranded copper: 1.98 × 0.3 = 0.594 Ω."]}]
+DAY["2026-11-27"]["carried_to"] = "2026-11-28"
+_v = DAY["2026-11-28"]["video"]
+assert [(v["id"], v["from"], v["to"]) for v in _v] == [("ETC8U24", 0, 2820), ("ETC8U22", 0, dur("ETC8U22"))]
+_v[0]["to"] = 2644; _v[0]["say"] = "Unit 24 transformers, the first 44 minutes: ratios, kVA, primary and secondary current"
+_v[1]["to"] = 1974; _v[1]["say"] = "Unit 22 generators, up to the closing summary"
+assert "mix" in DAY["2026-11-28"]["drill"] and not DAY["2026-11-28"].get("drill_at")
+DAY["2026-11-28"]["drill_at"] = "2026-12-09"
+DAY["2026-12-09"].setdefault("drills_in", []).append("2026-11-28")
+
 CROSSWALK = [
     ("220.41 dwelling general lighting", "220.14(J)"), ("Table 220.42(A) lighting unit loads", "Table 220.12"),
     ("220.42(B) energy-code exception", "220.12 Exception"), ("220.43 office receptacle load", "220.14(K)"),
