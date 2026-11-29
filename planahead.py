@@ -16,7 +16,7 @@ U1, U2, U3, U4, U5, U6 = '23EPUnit1', '23EPUnit2', '23EPUnit3edit', '23EPUnit4',
 
 def day_of(vid, t=None):
     for i, d in enumerate(DAYS):
-        for v in d['video']:
+        for v in d['video'] + [v for c in d.get('carry', []) for v in c.get('video', [])]:   # 2026-11-29: a carried video is taught on the night it is carried to
             if v['id'] == vid and (t is None or (v['from'] <= t <= v['to'])): return i
     return None
 

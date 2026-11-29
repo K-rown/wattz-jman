@@ -338,7 +338,7 @@
     "from": 21,
     "to": 46
    },
-   "drill_at": "2026-12-02"
+   "drill_at": "unsat"
   },
   {
    "day": "2026-11-12",
@@ -411,7 +411,7 @@
     "name": "Theory · Ohm's and Watt's law",
     "minutes": 30
    },
-   "carried_to": "2026-12-05",
+   "carried_to": "2026-12-02",
    "minutes_real": 104
   },
   {
@@ -1669,7 +1669,7 @@
      "a": "0.594 Ω. Chapter 9, Table 8: 12 AWG stranded, uncoated copper is 1.98 Ω per 1,000 ft. 1.98 × 0.3 = 0.594."
     }
    ],
-   "drill_at": "2026-12-11",
+   "drill_at": "unsat",
    "carried_to": "2026-11-28",
    "minutes_real": 94
   },
@@ -1678,12 +1678,6 @@
    "kind": "study",
    "title": "Theory V · transformers and generators",
    "video": [
-    {
-     "id": "ETC8U24",
-     "from": 0,
-     "to": 2644,
-     "say": "Unit 24 transformers, the first 44 minutes: ratios, kVA, primary and secondary current"
-    },
     {
      "id": "ETC8U22",
      "from": 0,
@@ -1746,7 +1740,8 @@
     }
    ],
    "drill_at": "2026-12-09",
-   "minutes_real": 124
+   "carried_to": "2026-12-05",
+   "minutes_real": 87
   },
   {
    "day": "2026-11-29",
@@ -2255,13 +2250,16 @@
      "steps": [
       "Moved off Tue Nov 24 to make room there. In the book: Exam Prep p.71–72 (printed 51–52), Unit 16."
      ]
+    },
+    {
+     "day": "2026-11-12",
+     "from": "Fri Nov 13",
+     "say": "the Ohm's and Watt's law quiz that was never taken",
+     "quiz": true
     }
    ],
-   "drills_in": [
-    "2026-11-11"
-   ],
    "drill_at": "2026-12-16",
-   "minutes_real": 114
+   "minutes_real": 122
   },
   {
    "day": "2026-12-03",
@@ -2483,7 +2481,7 @@
    "kind": "notebook",
    "title": "Theory VI · every theory miss, then twenty mixed",
    "redo": "^(Theory\\b|\\d{1,2}\\.\\d)",
-   "what": "Your theory misses from the sims and the theory nights, redone below. Twenty of the exam's seventy are theory.",
+   "what": "Your theory misses from the sims and the theory nights, redone below. Twenty of the exam's seventy are theory. The transformer video left from Sat Nov 28 comes first.",
    "steps": [],
    "drill": {
     "mix": [
@@ -2547,15 +2545,28 @@
    "pages": [],
    "carry": [
     {
-     "day": "2026-11-12",
-     "from": "Fri Nov 13",
-     "say": "the Ohm's and Watt's law quiz that was never taken",
-     "quiz": true
+     "day": "2026-11-28",
+     "from": "Sat Nov 28",
+     "say": "the transformer video",
+     "vsay": "transformers: ratios, kVA, primary and secondary current",
+     "video": [
+      {
+       "id": "ETC8U24",
+       "from": 0,
+       "to": 2644,
+       "say": "Unit 24 transformers, the first 44 minutes: ratios, kVA, primary and secondary current"
+      }
+     ],
+     "steps": [
+      "Watch it before tonight's twenty questions: eleven of them come from it.",
+      "Keep from it: a 4:1 transformer divides the voltage by 4 and multiplies the current by 4. Current = VA ÷ volts, and VA ÷ (volts × 1.732) for three-phase.",
+      "In the book: Exam Prep p.111–116 (printed 91–96), Unit 24."
+     ]
     }
    ],
-   "redo_max": 30,
+   "redo_max": 25,
    "drill_at": "2026-12-21",
-   "minutes_real": 105
+   "minutes_real": 104
   },
   {
    "day": "2026-12-06",
@@ -3092,7 +3103,7 @@
    "kind": "notebook",
    "title": "Twice-missed, and theory",
    "redo": "^",
-   "what": "Whatever you have missed twice comes first. Then the theory questions: 20 of the 70 are theory, the biggest block on the exam.",
+   "what": "Three things tonight, all theory or your own misses: the twenty power questions left from Sat Nov 28, what you have missed twice, and twenty more theory questions. 20 of the 70 are theory, the biggest block on the exam.",
    "steps": [],
    "quiz": {
     "key": "Theory_Final_Exam",
@@ -3102,12 +3113,23 @@
    "video": [],
    "stars": [],
    "pages": [],
-   "drills_in": [
-    "2026-11-27"
-   ],
    "redo_max": 30,
    "redo_sort": "twice",
-   "minutes_real": 98
+   "carry": [
+    {
+     "day": "2026-11-28",
+     "from": "Sat Nov 28",
+     "say": "the 20 power questions from the theory night that was not sat",
+     "quiz": true,
+     "steps": [
+      "Power = volts × amperes for a heater or a lamp.",
+      "Power lost in a wire or at a terminal = I × I × R. 10 A through 0.5 Ω: 10 × 10 × 0.5 = 50 W.",
+      "Efficiency = output watts ÷ input watts: 900 W out of 1,000 W in is 90%. Asked for the input: output ÷ efficiency; then amperes = watts ÷ volts.",
+      "Cost = kilowatts × hours × the price of a kWh. 2,000 W for 5 hours a day for 30 days: 2 × 5 × 30 = 300 kWh, and at 10 cents that is $30. A year is 365 days."
+     ]
+    }
+   ],
+   "minutes_real": 105
   },
   {
    "day": "2026-12-12",
@@ -3762,6 +3784,6 @@
   "2026-12-15": "2026-12-18",
   "2026-12-16": "2026-12-19"
  },
- "checked": "Plan checked Nov 27: every weeknight from Nov 20 fits 1 h 45 and every Saturday 2 h 05 at the pace you really watch, every count and minute shown is the real one, every problem a night asks for is written on its card, page ranges match the books' contents, no quiz asks ahead of its video, and the two benchmarks hold no question seen before.",
+ "checked": "Plan checked Nov 29: every weeknight from Nov 20 fits 1 h 45 and every Saturday 2 h 05 at the pace you really watch, every count and minute shown is the real one, every problem a night asks for is written on its card, page ranges match the books' contents, no quiz asks ahead of its video, and the two benchmarks hold no question seen before.",
  "pace": 1.2
 }

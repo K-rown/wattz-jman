@@ -787,6 +787,55 @@ for _x, _lo, _hi, _say in [
     DAY[_x]["minq"] = round((_n * 1.5 + _k * 2) / (_n + _k), 2)   # 1.5 a lookup, 2 a calculation
     DAY[_x]["what"] += _say
 
+# 14. SAT NOV 28 WAS NOT SAT (2026-11-29). He worked until seven and went out; Sunday's sim is sat at six in the
+#     evening. Every night from Mon Nov 30 to Sat Dec 19 already holds a full night, so Saturday cannot be drawn
+#     again whole. What it held goes to the nights that ask it, and lookup drills give way to theory (theory was
+#     12 of 20 on Sim #3, code 40 of 50):
+#     - the transformer video goes to the theory night that asks it (written Dec 5, drawn Wed Dec 9: eleven of
+#       its twenty questions cite Unit 24). That night's Ohm's and Watt's law quiz moves to the Motors Saturday
+#       (written Dec 2, drawn Sat Dec 5, the day before benchmark 1), and it redoes five fewer misses;
+#     - the Motors Saturday gives up the Art 300 lookup drill to hold that quiz;
+#     - Saturday's own twenty questions (Unit 20: power, power loss, efficiency, cost) go to the second theory
+#       night (written Dec 11, drawn Tue Dec 15), which gives up the Art 320-356 lookup drill;
+#     - on no night: the generators video (one question in the sims still to come cites Unit 22), Unit 5 Q1-20
+#       (Table 8 lookups; Q21-40, on the review nights, read the same table) and those two lookup drills.
+#     Nothing is re-dealt. Sim #4 asks one transformer question (Module I Q39) before the video is seen.
+_s = DAY["2026-11-28"]
+assert not _s.get("carried_to") and [v["id"] for v in _s["video"]] == ["ETC8U24", "ETC8U22"]
+assert _s["quiz"] == {"key": "Exam_Prep_Unit_20", "from": 1, "to": 20}
+_t = [v for v in _s["video"] if v["id"] == "ETC8U24"]
+_s["video"] = [v for v in _s["video"] if v["id"] != "ETC8U24"]
+_th = DAY["2026-12-05"]
+assert [c["day"] for c in _th["carry"]] == ["2026-11-12"] and _th["redo_max"] == 30
+assert sum(1 for _p in _th["quiz"]["mix"] for _n in range(_p["from"], _p["to"] + 1) if QN[(_p["key"], _n)]["ref"].startswith("Theory 24.")) == 11
+_ohm = _th["carry"]
+_th["carry"] = [{"day": "2026-11-28", "from": "Sat Nov 28", "say": "the transformer video", "vsay": "transformers: ratios, kVA, primary and secondary current",
+                 "video": _t,
+                 "steps": ["Watch it before tonight's twenty questions: eleven of them come from it.",
+                           "Keep from it: a 4:1 transformer divides the voltage by 4 and multiplies the current by 4. Current = VA ÷ volts, and VA ÷ (volts × 1.732) for three-phase.",
+                           "In the book: Exam Prep p.111–116 (printed 91–96), Unit 24."]}]
+_th["redo_max"] = 25
+_th["what"] += " The transformer video left from Sat Nov 28 comes first."
+_m = DAY["2026-12-02"]
+assert _m["drills_in"] == ["2026-11-11"] and [c["day"] for c in _m["carry"]] == ["2026-11-24"] and DAY["2026-11-11"]["drill_at"] == "2026-12-02"
+del _m["drills_in"]
+DAY["2026-11-11"]["drill_at"] = "unsat"
+_m["carry"] = _m["carry"] + _ohm
+assert DAY["2026-11-12"]["carried_to"] == "2026-12-05"
+DAY["2026-11-12"]["carried_to"] = "2026-12-02"
+_t2 = DAY["2026-12-11"]
+assert _t2["drills_in"] == ["2026-11-27"] and not _t2.get("carry") and DAY["2026-11-27"]["drill_at"] == "2026-12-11"
+del _t2["drills_in"]
+DAY["2026-11-27"]["drill_at"] = "unsat"
+_t2["carry"] = [{"day": "2026-11-28", "from": "Sat Nov 28", "say": "the 20 power questions from the theory night that was not sat", "quiz": True,
+                 "steps": ["Power = volts × amperes for a heater or a lamp.",
+                           "Power lost in a wire or at a terminal = I × I × R. 10 A through 0.5 Ω: 10 × 10 × 0.5 = 50 W.",
+                           "Efficiency = output watts ÷ input watts: 900 W out of 1,000 W in is 90%. Asked for the input: output ÷ efficiency; then amperes = watts ÷ volts.",
+                           "Cost = kilowatts × hours × the price of a kWh. 2,000 W for 5 hours a day for 30 days: 2 × 5 × 30 = 300 kWh, and at 10 cents that is $30. A year is 365 days."]}]
+assert _t2["what"].startswith("Whatever you have missed twice comes first. Then the theory questions")
+_t2["what"] = "Three things tonight, all theory or your own misses: the twenty power questions left from Sat Nov 28, what you have missed twice, and twenty more theory questions. 20 of the 70 are theory, the biggest block on the exam."
+_s["carried_to"] = "2026-12-05"
+
 CROSSWALK = [
     ("220.41 dwelling general lighting", "220.14(J)"), ("Table 220.42(A) lighting unit loads", "Table 220.12"),
     ("220.42(B) energy-code exception", "220.12 Exception"), ("220.43 office receptacle load", "220.14(K)"),
