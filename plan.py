@@ -836,6 +836,56 @@ assert _t2["what"].startswith("Whatever you have missed twice comes first. Then 
 _t2["what"] = "Three things tonight, all theory or your own misses: the twenty power questions left from Sat Nov 28, what you have missed twice, and twenty more theory questions. 20 of the 70 are theory, the biggest block on the exam."
 _s["carried_to"] = "2026-12-05"
 
+# 15. THE POWER FORMULAS GET THEIR QUESTIONS BEFORE BENCHMARK 1 (2026-11-29, the evening of Sim #4: 54 of 70,
+#     theory 14 of 20, code 40 of 50). Four of the six theory misses were Unit 20 (power loss twice, power
+#     factor, apparent power) and his worksheets say why: "forgot power factor + power loss + power". He watched
+#     the Unit 20 video on Tue Nov 24, whose card says its questions come Saturday; that Saturday was not sat,
+#     section 14 put its twenty questions on Tue Dec 15, after both benchmarks, and Q21-32 (power factor,
+#     apparent power, true power) were on no night at all. Benchmark 1 asks power factor three times. So:
+#     - Sat Dec 5 (written Dec 2), the day before benchmark 1, holds Unit 20 Q1-10 (power, power loss) and the
+#       nine of Q21-32 that neither benchmark repeats (Q21, Q24 and Q28 are worded as benchmark questions and
+#       stay unseen), in place of the Ohm's and Watt's law quiz;
+#     - that quiz, unchanged, goes back to a theory night: written Dec 11, drawn Tue Dec 15;
+#     - Unit 20 Q11-20 (efficiency, cost) join the Chapters 7 and 8 night (written Dec 12, drawn Wed Dec 16),
+#       the one night with minutes to spare.
+#     A one-step theory calculation stays at a minute and a half: on Sim #4 his ran from 17 seconds to 1:53.
+#     Nothing is re-dealt.
+_s = DAY["2026-11-28"]; _m = DAY["2026-12-02"]; _t2 = DAY["2026-12-11"]; _c78 = DAY["2026-12-12"]
+assert _s["quiz"] == {"key": "Exam_Prep_Unit_20", "from": 1, "to": 20} and len(Q["Exam_Prep_Unit_20"]["questions"]) == 32
+_bm = [_tok((_p["key"], _n)) for _d in ("2026-12-06", "2026-12-13") for _p in DAY[_d]["quiz"]["mix"] for _n in range(_p["from"], _p["to"] + 1)]
+def _in_bm(x):   # the wording, or the same numbers in nearly the same words (the rule Seen uses), is in a benchmark
+    s, w, d = _tok(x)
+    return any(t == s or (d == e and len(w & v) >= 0.6 * len(w | v) and difflib.SequenceMatcher(None, s, t).ratio() >= 0.88) for t, v, e in _bm)
+_pf = [_n for _n in range(21, 33) if not _in_bm(("Exam_Prep_Unit_20", _n))]
+assert _pf == [22, 23, 25, 26, 27, 29, 30, 31, 32], _pf
+assert not any(_in_bm(("Exam_Prep_Unit_20", _n)) for _n in range(1, 21)) and not any(_in_bm((_p["key"], _n)) for _p in DAY["2026-11-12"]["quiz"]["mix"] for _n in range(_p["from"], _p["to"] + 1))
+for _n in _pf: used_range("Exam_Prep_Unit_20", _n, _n)
+_s["quiz"] = {"mix": ranges([("Exam_Prep_Unit_20", _n) for _n in list(range(1, 11)) + _pf]), "name": "Theory · power, power loss, power factor", "minutes": 29}
+assert sum(_p["to"] - _p["from"] + 1 for _p in _s["quiz"]["mix"]) == 19
+assert [c["day"] for c in _m["carry"]] == ["2026-11-24", "2026-11-12"] and [c["day"] for c in _t2["carry"]] == ["2026-11-28"]
+_ohm = _m["carry"][1]
+assert _ohm.get("quiz") and not _ohm.get("steps")
+_m["carry"] = [_m["carry"][0],
+               {"day": "2026-11-28", "from": "Sat Nov 28", "say": "the power, power loss and power factor questions from the theory night that was not sat", "quiz": True,
+                "steps": ["You watched the power and power factor video on Tue Nov 24 and its questions never came, which is why these formulas were gone on Sim #4. Three formulas, nineteen questions.",
+                          "Power: watts = volts × amperes. A 20 A heater at 240 V: 240 × 20 = 4,800 W.",
+                          "Power lost in a wire or at a terminal = I × I × R. 10 A through 0.5 Ω: 10 × 10 × 0.5 = 50 W. Twice the current is four times the loss, which Mike's key calls 400 percent.",
+                          "Power factor = watts ÷ VA, and VA = volts × amperes. A 180 W load drawing 2 A at 120 V: 180 ÷ 240 = 0.75, so 75%.",
+                          "Turned around: VA = watts ÷ power factor (90 W at 75% is 120 VA; the VA is never smaller than the watts), and watts = VA × power factor (120 V × 10 A at 80% is 960 W). 20 kVA is 20,000 VA. Unity power factor is 100%."]}]
+_ohm = dict(_ohm, steps=["Volts = amperes × ohms. Watts = volts × amperes, so amperes = watts ÷ volts.",
+                         "From volts and ohms: watts = volts × volts ÷ ohms. 120 V across 10 Ω: 120 × 120 ÷ 10 = 1,440 W.",
+                         "Power lost in a wire = its amperes × the volts dropped along it: 10 A with 3 V dropped is 30 W."])
+_t2["carry"] = [_ohm]
+assert DAY["2026-11-12"]["carried_to"] == "2026-12-02"
+DAY["2026-11-12"]["carried_to"] = "2026-12-11"
+assert _t2["what"].startswith("Three things tonight, all theory or your own misses: the twenty power questions left from Sat Nov 28")
+_t2["what"] = "Three things tonight, all theory or your own misses: the Ohm's and Watt's law quiz left from Fri Nov 13, what you have missed twice, and twenty more theory questions. 20 of the 70 are theory, the biggest block on the exam."
+_q = _c78["quiz"]
+assert _q["name"] == "Art 700–830 · 20 timed" and sum(_p["to"] - _p["from"] + 1 for _p in _q["mix"]) == 20 and not _c78.get("minq")
+_q["mix"].append({"key": "Exam_Prep_Unit_20", "from": 11, "to": 20})
+_q["name"] = "Art 700–830 and theory · 30 timed"; _q["minutes"] = 45
+_c78["steps"] = list(_c78["steps"]) + ["Ten of tonight's 30 questions are theory left from Sat Nov 28. Efficiency = output watts ÷ input watts: 900 W out of 1,000 W in is 90%. Asked for the input: output ÷ efficiency, then amperes = watts ÷ volts. Cost = kilowatts × hours × the price of a kWh: 2,000 W for 5 hours a day for 30 days is 2 × 5 × 30 = 300 kWh, $30 at 10 cents. A year is 365 days. A wire's wasted watts are I × I × R."]
+
 CROSSWALK = [
     ("220.41 dwelling general lighting", "220.14(J)"), ("Table 220.42(A) lighting unit loads", "Table 220.12"),
     ("220.42(B) energy-code exception", "220.12 Exception"), ("220.43 office receptacle load", "220.14(K)"),

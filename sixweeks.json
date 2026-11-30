@@ -411,7 +411,7 @@
     "name": "Theory · Ohm's and Watt's law",
     "minutes": 30
    },
-   "carried_to": "2026-12-02",
+   "carried_to": "2026-12-11",
    "minutes_real": 104
   },
   {
@@ -1384,6 +1384,10 @@
     }
    ],
    "read_min": 25,
+   "coach": {
+    "sim": "2026-11-29",
+    "text": "Sim #4: 54 of 70, 5 over PSI's 49. Theory 14 of 20, code 40 of 50. Four theory misses were the power formulas your notes say you forgot: watts = volts × amperes; power lost = I × I × R; power factor = watts ÷ (volts × amperes). Their questions are now on Sat Dec 5, the day before benchmark 1. Ten of the 16 misses were not on your sticky note, and you graded with 30 minutes left: next Sunday, spend them redoing every theory calculation."
+   },
    "not_before": "2026-11-30",
    "minutes_real": 100
   },
@@ -1716,9 +1720,30 @@
     "minutes": 30
    },
    "quiz": {
-    "key": "Exam_Prep_Unit_20",
-    "from": 1,
-    "to": 20
+    "mix": [
+     {
+      "key": "Exam_Prep_Unit_20",
+      "from": 1,
+      "to": 10
+     },
+     {
+      "key": "Exam_Prep_Unit_20",
+      "from": 22,
+      "to": 23
+     },
+     {
+      "key": "Exam_Prep_Unit_20",
+      "from": 25,
+      "to": 27
+     },
+     {
+      "key": "Exam_Prep_Unit_20",
+      "from": 29,
+      "to": 32
+     }
+    ],
+    "name": "Theory · power, power loss, power factor",
+    "minutes": 29
    },
    "stars": [],
    "coach": {
@@ -1741,7 +1766,7 @@
    ],
    "drill_at": "2026-12-09",
    "carried_to": "2026-12-05",
-   "minutes_real": 87
+   "minutes_real": 86
   },
   {
    "day": "2026-11-29",
@@ -2252,14 +2277,21 @@
      ]
     },
     {
-     "day": "2026-11-12",
-     "from": "Fri Nov 13",
-     "say": "the Ohm's and Watt's law quiz that was never taken",
-     "quiz": true
+     "day": "2026-11-28",
+     "from": "Sat Nov 28",
+     "say": "the power, power loss and power factor questions from the theory night that was not sat",
+     "quiz": true,
+     "steps": [
+      "You watched the power and power factor video on Tue Nov 24 and its questions never came, which is why these formulas were gone on Sim #4. Three formulas, nineteen questions.",
+      "Power: watts = volts × amperes. A 20 A heater at 240 V: 240 × 20 = 4,800 W.",
+      "Power lost in a wire or at a terminal = I × I × R. 10 A through 0.5 Ω: 10 × 10 × 0.5 = 50 W. Twice the current is four times the loss, which Mike's key calls 400 percent.",
+      "Power factor = watts ÷ VA, and VA = volts × amperes. A 180 W load drawing 2 A at 120 V: 180 ÷ 240 = 0.75, so 75%.",
+      "Turned around: VA = watts ÷ power factor (90 W at 75% is 120 VA; the VA is never smaller than the watts), and watts = VA × power factor (120 V × 10 A at 80% is 960 W). 20 kVA is 20,000 VA. Unity power factor is 100%."
+     ]
     }
    ],
    "drill_at": "2026-12-16",
-   "minutes_real": 122
+   "minutes_real": 120
   },
   {
    "day": "2026-12-03",
@@ -3103,7 +3135,7 @@
    "kind": "notebook",
    "title": "Twice-missed, and theory",
    "redo": "^",
-   "what": "Three things tonight, all theory or your own misses: the twenty power questions left from Sat Nov 28, what you have missed twice, and twenty more theory questions. 20 of the 70 are theory, the biggest block on the exam.",
+   "what": "Three things tonight, all theory or your own misses: the Ohm's and Watt's law quiz left from Fri Nov 13, what you have missed twice, and twenty more theory questions. 20 of the 70 are theory, the biggest block on the exam.",
    "steps": [],
    "quiz": {
     "key": "Theory_Final_Exam",
@@ -3117,15 +3149,14 @@
    "redo_sort": "twice",
    "carry": [
     {
-     "day": "2026-11-28",
-     "from": "Sat Nov 28",
-     "say": "the 20 power questions from the theory night that was not sat",
+     "day": "2026-11-12",
+     "from": "Fri Nov 13",
+     "say": "the Ohm's and Watt's law quiz that was never taken",
      "quiz": true,
      "steps": [
-      "Power = volts × amperes for a heater or a lamp.",
-      "Power lost in a wire or at a terminal = I × I × R. 10 A through 0.5 Ω: 10 × 10 × 0.5 = 50 W.",
-      "Efficiency = output watts ÷ input watts: 900 W out of 1,000 W in is 90%. Asked for the input: output ÷ efficiency; then amperes = watts ÷ volts.",
-      "Cost = kilowatts × hours × the price of a kWh. 2,000 W for 5 hours a day for 30 days: 2 × 5 × 30 = 300 kWh, and at 10 cents that is $30. A year is 365 days."
+      "Volts = amperes × ohms. Watts = volts × amperes, so amperes = watts ÷ volts.",
+      "From volts and ohms: watts = volts × volts ÷ ohms. 120 V across 10 Ω: 120 × 120 ÷ 10 = 1,440 W.",
+      "Power lost in a wire = its amperes × the volts dropped along it: 10 A with 3 V dropped is 30 W."
      ]
     }
    ],
@@ -3152,7 +3183,8 @@
    "pages": [],
    "steps": [
     "Six of the seventy are Articles 700–830. In the 2020 book find, by the index and without the contents page: 700.10(B), 700.12, 701.12, 702.5, 725.121, 725.136, 760.41, 760.121, 800.24, 810.21. Mike's video is the 2023 Code: where a number differs, yours is the 2020 one in the book.",
-    "Read the scope (.1) of 700, 701, 702, 725, 760, 770, 800, 810, 820: one line each, so a question names its article."
+    "Read the scope (.1) of 700, 701, 702, 725, 760, 770, 800, 810, 820: one line each, so a question names its article.",
+    "Ten of tonight's 30 questions are theory left from Sat Nov 28. Efficiency = output watts ÷ input watts: 900 W out of 1,000 W in is 90%. Asked for the input: output ÷ efficiency, then amperes = watts ÷ volts. Cost = kilowatts × hours × the price of a kWh: 2,000 W for 5 hours a day for 30 days is 2 × 5 × 30 = 300 kWh, $30 at 10 cents. A year is 365 days. A wire's wasted watts are I × I × R."
    ],
    "drill": {
     "mix": [
@@ -3201,14 +3233,19 @@
       "key": "Exam_Prep_Ch_7",
       "from": 173,
       "to": 182
+     },
+     {
+      "key": "Exam_Prep_Unit_20",
+      "from": 11,
+      "to": 20
      }
     ],
-    "name": "Art 700–830 · 20 timed",
-    "minutes": 30
+    "name": "Art 700–830 and theory · 30 timed",
+    "minutes": 45
    },
    "stars": [],
    "drill_at": "2026-12-16",
-   "minutes_real": 84
+   "minutes_real": 99
   },
   {
    "day": "2026-12-13",
