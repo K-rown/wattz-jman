@@ -32,7 +32,8 @@ def rng(n, table):
 UNIT_Q = {  # (video, second by which that block of the unit quiz has been taught)
     'Exam_Prep_Unit_2': [(1, 12, (U2, 2772)), (13, 22, (U2, 4700))],
     'Exam_Prep_Unit_6': [(1, 4, (U6, 1377)), (5, 20, (U6, 4225)), (21, 31, (U6, 3598)), (32, 37, (U6, 4225)), (38, 53, (U6, 4341)), (54, 57, (U6, 7346))],
-    'Exam_Prep_Unit_1': [(1, 15, (U1, 1751)), (16, 45, (U1, 4300)), (46, 59, (U1, 8600))],   # past 30 min unverified: captions stop
+    # 2026-11-30: the night watches 50:40-60:55 (Table 4) and 64:50-67:10 (Annex C), placed by its frames; Q1-20 are cells and notes of Chapter 9 its card names
+    'Exam_Prep_Unit_1': [(1, 30, (U1, 3600)), (31, 45, (U1, 4000)), (46, 59, (U1, 8600))],
     'Exam_Prep_Unit_5': [(1, 40, (U5, 3800))],
     'Exam_Prep_Unit_3': [(1, 12, (U3, 2700)), (13, 24, (U3, 3600)), (25, 39, (U3, 5100)), (40, 43, (U3, 5700)), (44, 48, (U3, 6100)), (49, 63, (U3, 6900)), (64, 78, (U3, 8700))],
     'Exam_Prep_Unit_4': [(1, 6, (U4, 1314)), (7, 17, (U4, 2394)), (18, 19, (U4, 3100)), (20, 28, (U4, 4800)), (29, 37, (U4, 6200)), (38, 39, (U4, 6700)), (40, 43, (U4, 8278)), (44, 48, (U4, 8500)), (49, 54, (U4, 9186)), (55, 60, (U4, 9950)), (61, 62, (U4, 10150))],
@@ -61,10 +62,10 @@ def teach(k, n, q):
     if k == 'Theory_Final_Exam' and not r:
         u = TFE_NONE.get(n); return theory(u) if u else (None, 'Theory ?')
     if k == 'Exam_Prep_Module_III_Practice_Exam':   # refs are unit section titles
-        if re.search(r'Annex C|1\.[456] |392\.22', r): return day_of(U1, 8600 if re.search(r'1\.[456] |392', r) else 4300), 'Unit 1'
+        if re.search(r'Annex C|1\.[456] |392\.22', r): return day_of(U1, 8600 if re.search(r'1\.[456] |392', r) else 4000), 'Unit 1'
         if re.search(r'314\.16', r): return day_of(U2, 2772), 'Unit 2'
         if re.search(r'3\.[67] ', r): return day_of(U3, 5100), 'Unit 3'
-    if re.match(r'^(NEC )?(Chapter 9|Annex)', r): return day_of(U1, 4300), 'Ch 9 / Annex C'
+    if re.match(r'^(NEC )?(Chapter 9|Annex)', r): return day_of(U1, 3600), 'Ch 9 / Annex C'
     m = re.match(r'^(?:Table\s+)?(\d{3})\.(\d+)', r)
     if not m:
         m2 = re.match(r'^(\d{3}) ', r)

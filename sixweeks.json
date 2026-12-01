@@ -8,7 +8,7 @@
   "2026-11-14": "Day off",
   "2026-11-23": "Not sat · moved to Mon Nov 30",
   "2026-11-25": "Not sat · moved to Tue Dec 1",
-  "2026-11-26": "Thanksgiving · moved to Wed Dec 2"
+  "2026-12-02": "Night off"
  },
  "chat": "https://claude.ai/code/session_01StANTDh1Xk6D1iJErq86dB",
  "exam": {
@@ -1142,7 +1142,7 @@
    },
    "stars": [],
    "carried_to": "2026-11-24",
-   "drill_at": "2026-11-26",
+   "drill_at": "unsat",
    "minutes_real": 101
   },
   {
@@ -1487,9 +1487,15 @@
    "video": [
     {
      "id": "23EPUnit1",
-     "from": 0,
-     "to": 4318,
-     "say": "Unit 1, first half: Tables 1, 4, 5 and Annex C"
+     "from": 3040,
+     "to": 3655,
+     "say": "Unit 1, Table 4: raceway area, the 40% and 60% columns, trade size"
+    },
+    {
+     "id": "23EPUnit1",
+     "from": 3890,
+     "to": 4030,
+     "say": "Unit 1, Annex C: how many wires of one size fit"
     }
    ],
    "pages": [
@@ -1502,6 +1508,7 @@
     }
    ],
    "steps": [
+    "Tonight's ten questions are read straight off Chapter 9, open in front of you. Table 1: one wire 53%, two wires 31%, three or more 40%. Note 3: equipment grounds count, at their real size. Table 5: RHH or RHW with no outer cover is the row marked *.",
     "The Chapter 9 notes that decide answers: Note 7, round up only at 0.8 or more; Note 4, a nipple 24 in. or shorter fills to 60%. Wireways are 20% (376.22). Tab Annex C by raceway type (permanent tabs)."
    ],
    "drill": {
@@ -1516,9 +1523,20 @@
     "minutes": 30
    },
    "quiz": {
-    "key": "Exam_Prep_Unit_1",
-    "from": 1,
-    "to": 20
+    "mix": [
+     {
+      "key": "Exam_Prep_Unit_1",
+      "from": 1,
+      "to": 5
+     },
+     {
+      "key": "Exam_Prep_Unit_1",
+      "from": 16,
+      "to": 20
+     }
+    ],
+    "name": "Chapter 9 · 10 timed",
+    "minutes": 15
    },
    "stars": [],
    "work": [
@@ -1543,7 +1561,23 @@
    ],
    "drill_at": "2026-12-10",
    "not_before": "2026-11-30",
-   "minutes_real": 100
+   "drills_in": [
+    "2026-11-26"
+   ],
+   "carry": [
+    {
+     "day": "2026-11-26",
+     "from": "Thanksgiving",
+     "say": "the 20 wiring methods questions",
+     "quiz": true,
+     "steps": [
+      "Code book open. Find each answer before you click it, and highlight the section when you land on it.",
+      "They go in book order: eight from 300.5, two from 300.6, nine from Article 334, one from 336.10.",
+      "Every cable and raceway article is numbered alike: .10 uses permitted, .12 not permitted, .24 bends, .30 support."
+     ]
+    }
+   ],
+   "minutes_real": 88
   },
   {
    "day": "2026-11-26",
@@ -1599,12 +1633,10 @@
     "23UNEC1Article344",
     "23UNEC1Article352"
    ],
-   "drills_in": [
-    "2026-11-21"
-   ],
    "read_min": 30,
-   "not_before": "2026-11-30",
-   "minutes_real": 105
+   "drill_at": "2026-11-25",
+   "carried_to": "2026-11-25",
+   "minutes_real": 60
   },
   {
    "day": "2026-11-27",
@@ -3804,7 +3836,6 @@
   "2026-11-12": "2026-11-13",
   "2026-11-23": "2026-11-30",
   "2026-11-25": "2026-12-01",
-  "2026-11-26": "2026-12-02",
   "2026-11-30": "2026-12-03",
   "2026-12-01": "2026-12-04",
   "2026-12-02": "2026-12-05",
@@ -3821,6 +3852,6 @@
   "2026-12-15": "2026-12-18",
   "2026-12-16": "2026-12-19"
  },
- "checked": "Plan checked Nov 29: every weeknight from Nov 20 fits 1 h 45 and every Saturday 2 h 05 at the pace you really watch, every count and minute shown is the real one, every problem a night asks for is written on its card, page ranges match the books' contents, no quiz asks ahead of its video, and the two benchmarks hold no question seen before.",
+ "checked": "Plan checked Nov 30: every weeknight from Nov 20 fits 1 h 45 and every Saturday 2 h 05 at the pace you really watch, every count and minute shown is the real one, every problem a night asks for is written on its card, page ranges match the books' contents, no quiz asks ahead of its video, and the two benchmarks hold no question seen before.",
  "pace": 1.2
 }

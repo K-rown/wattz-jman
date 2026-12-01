@@ -886,6 +886,40 @@ _q["mix"].append({"key": "Exam_Prep_Unit_20", "from": 11, "to": 20})
 _q["name"] = "Art 700–830 and theory · 30 timed"; _q["minutes"] = 45
 _c78["steps"] = list(_c78["steps"]) + ["Ten of tonight's 30 questions are theory left from Sat Nov 28. Efficiency = output watts ÷ input watts: 900 W out of 1,000 W in is 90%. Asked for the input: output ÷ efficiency, then amperes = watts ÷ volts. Cost = kilowatts × hours × the price of a kWh: 2,000 W for 5 hours a day for 30 days is 2 × 5 × 30 = 300 kWh, $30 at 10 cents. A year is 365 days. A wire's wasted watts are I × I × R."]
 
+# 16. WED DEC 2 IS OFF (2026-11-30). No later night has room for what it held (the wiring methods night written for
+#     Thanksgiving), and the raceway fill night was 72 minutes of one video. Mon Nov 30 showed what that does: an
+#     80-minute calculation video was half watched and its questions could not be answered. So Tue Dec 1 is re-cut:
+#     - the video is two stretches, seen frame by frame (its captions stop at 30 minutes): Table 4 (50:40 to 60:55:
+#       area, the 40% and 60% columns, trade size) and the first Annex C problem (64:50 to 67:10). The first half
+#       hour reads cells off Tables 5 and 5A aloud;
+#     - its quiz keeps ten of twenty: Table 5 (Q1-5) and Table 1 and the notes (Q16-20). Q6-15 read single cells off
+#       Tables 5A and 8; the review nights' voltage drop questions read Table 8;
+#     - the twenty wiring methods questions and the second half of Art 230 move onto it, because 300-398 is twelve
+#       of the seventy and 100-285 is twenty;
+#     - on no night: the 30-minute Art 300 reading and the Art 422-450 drill (Dec 5, 7 and 8 teach 422, 430, 440, 450).
+#     The wiring methods night goes back to the Thanksgiving it was written for, like Nov 28: not sat, carried.
+#     Nothing is re-dealt and no other night moves.
+_w = DAY["2026-11-26"]; _r = DAY["2026-11-25"]
+assert [(v["id"], v["from"], v["to"]) for v in _r["video"]] == [("23EPUnit1", 0, 4318)] and not _r.get("carry") and not _r.get("drills_in")
+_r["video"] = [{"id": "23EPUnit1", "from": 3040, "to": 3655, "say": "Unit 1, Table 4: raceway area, the 40% and 60% columns, trade size"},
+               {"id": "23EPUnit1", "from": 3890, "to": 4030, "say": "Unit 1, Annex C: how many wires of one size fit"}]
+assert _r["quiz"] == {"key": "Exam_Prep_Unit_1", "from": 1, "to": 20}
+_r["quiz"] = {"mix": [{"key": "Exam_Prep_Unit_1", "from": 1, "to": 5}, {"key": "Exam_Prep_Unit_1", "from": 16, "to": 20}], "name": "Chapter 9 · 10 timed", "minutes": 15}
+assert len(_r["steps"]) == 1 and _r["steps"][0].startswith("The Chapter 9 notes that decide answers")
+_r["steps"] = ["Tonight's ten questions are read straight off Chapter 9, open in front of you. Table 1: one wire 53%, two wires 31%, three or more 40%. Note 3: equipment grounds count, at their real size. Table 5: RHH or RHW with no outer cover is the row marked *."] + list(_r["steps"])
+assert _w["drills_in"] == ["2026-11-21"] and DAY["2026-11-21"]["drill_at"] == "2026-11-26" and not _w.get("drill_at") and not _w.get("carry")
+assert sum(_p["to"] - _p["from"] + 1 for _p in _w["quiz"]["mix"]) == 20
+del _w["drills_in"]
+DAY["2026-11-21"]["drill_at"] = "unsat"
+_w["drill_at"] = "2026-11-25"
+_r["drills_in"] = ["2026-11-26"]
+_r["carry"] = [{"day": "2026-11-26", "from": "Thanksgiving", "say": "the 20 wiring methods questions", "quiz": True,
+                "steps": ["Code book open. Find each answer before you click it, and highlight the section when you land on it.",
+                          "They go in book order: eight from 300.5, two from 300.6, nine from Article 334, one from 336.10.",
+                          "Every cable and raceway article is numbered alike: .10 uses permitted, .12 not permitted, .24 bends, .30 support."]}]
+_w["carried_to"] = "2026-11-25"
+del _w["not_before"]
+
 CROSSWALK = [
     ("220.41 dwelling general lighting", "220.14(J)"), ("Table 220.42(A) lighting unit loads", "Table 220.12"),
     ("220.42(B) energy-code exception", "220.12 Exception"), ("220.43 office receptacle load", "220.14(K)"),
@@ -912,7 +946,7 @@ WEEKS = [
 # after it one free night later, keeps the sims on their Sundays, and lists anything pushed
 # past Dec 13. Days keep their written date as their name, so ticks and scores stay put.
 OFF_NIGHTS = {"2026-11-11": "Skipped · admin and the Germantown drive", "2026-11-14": "Day off",
-              "2026-11-23": "Not sat · moved to Mon Nov 30", "2026-11-25": "Not sat · moved to Tue Dec 1", "2026-11-26": "Thanksgiving · moved to Wed Dec 2"}
+              "2026-11-23": "Not sat · moved to Mon Nov 30", "2026-11-25": "Not sat · moved to Tue Dec 1", "2026-12-02": "Night off"}
 out = {"id": "six", "title": "Six weeks to the exam", "start": "2026-11-07", "exam_week": "2026-12-20", "off": OFF_NIGHTS,
        "chat": "https://claude.ai/code/session_01StANTDh1Xk6D1iJErq86dB",   # the Claude chat that keeps this plan: a press after grading lands back in it
        "exam": {"when": "Wed Dec 23, 1:00 pm, PSI Rockville (3206 Tower Oaks Blvd, Suite 400)", "questions": 70, "minutes": 210, "pass": 49, "shape": "Theory 20 · Wiring & Protection (100–285) 20 · Wiring Methods (300–398) 12 · Equipment (400–490) 6 · Special Occupancies 4 · Special Equipment 2 · Communications (700–830) 6", "source": "PSI Maryland Master and Journeyperson Electrician bulletin, read 2026-11-07"},
