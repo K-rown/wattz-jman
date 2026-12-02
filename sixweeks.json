@@ -1366,7 +1366,7 @@
    "stars": [
     "23UNEC1Article230"
    ],
-   "drill_at": "2026-12-08",
+   "drill_at": "unsat",
    "carry": [
     {
      "day": "2026-11-19",
@@ -1449,7 +1449,7 @@
     "to": 20
    },
    "stars": [],
-   "drill_at": "2026-12-09",
+   "drill_at": "unsat",
    "carry": [
     {
      "day": "2026-11-21",
@@ -1484,20 +1484,7 @@
    "day": "2026-11-25",
    "kind": "study",
    "title": "Raceway fill · Chapter 9 and Annex C",
-   "video": [
-    {
-     "id": "23EPUnit1",
-     "from": 3040,
-     "to": 3655,
-     "say": "Unit 1, Table 4: raceway area, the 40% and 60% columns, trade size"
-    },
-    {
-     "id": "23EPUnit1",
-     "from": 3890,
-     "to": 4030,
-     "say": "Unit 1, Annex C: how many wires of one size fit"
-    }
-   ],
+   "video": [],
    "pages": [
     {
      "book": "Exam Prep",
@@ -1539,31 +1526,9 @@
     "minutes": 15
    },
    "stars": [],
-   "work": [
-    {
-     "q": "How many 12 AWG THHN conductors fit in trade size ¾ EMT?",
-     "a": "16. All one size, so go straight to Annex C, Table C.1."
-    },
-    {
-     "q": "Three 4 AWG THHN and four 8 AWG THHN in one EMT. What trade size?",
-     "a": "Trade size 1¼. Table 5: 4 THHN = 0.0824 sq in., 8 THHN = 0.0366. 3 × 0.0824 = 0.2472; 4 × 0.0366 = 0.1464; together 0.3936 sq in. Table 4, EMT, 40% column: trade size 1 is 0.346, too small; 1¼ is 0.598.",
-     "min": 3
-    },
-    {
-     "q": "How many 6 AWG THHN conductors fit in a 20 in. nipple of trade size 1 RMC?",
-     "a": "10. A nipple 24 in. or shorter fills to 60% (Chapter 9, Note 4). Table 4, RMC trade size 1, 60% column: 0.532 sq in. Table 5: 6 THHN = 0.0507. 0.532 ÷ 0.0507 = 10.49. Note 7 rounds up only at 0.8 or more, so 10.",
-     "min": 3
-    },
-    {
-     "q": "By Tables 4 and 5, not Annex C: how many 10 AWG THHN fit in trade size ½ EMT?",
-     "a": "5. Table 4, EMT ½, 40% column: 0.122 sq in. Table 5: 10 THHN = 0.0211. 0.122 ÷ 0.0211 = 5.78. Under 0.8, so it stays 5. Annex C says 5 too."
-    }
-   ],
+   "work": [],
    "drill_at": "2026-12-10",
    "not_before": "2026-11-30",
-   "drills_in": [
-    "2026-11-26"
-   ],
    "carry": [
     {
      "day": "2026-11-26",
@@ -1577,7 +1542,8 @@
      ]
     }
    ],
-   "minutes_real": 88
+   "carried_to": "2026-12-09",
+   "minutes_real": 45
   },
   {
    "day": "2026-11-26",
@@ -1634,7 +1600,7 @@
     "23UNEC1Article352"
    ],
    "read_min": 30,
-   "drill_at": "2026-11-25",
+   "drill_at": "2026-12-08",
    "carried_to": "2026-11-25",
    "minutes_real": 60
   },
@@ -1796,7 +1762,7 @@
      ]
     }
    ],
-   "drill_at": "2026-12-09",
+   "drill_at": "unsat",
    "carried_to": "2026-12-05",
    "minutes_real": 86
   },
@@ -3011,7 +2977,9 @@
    "title": "All sim misses, cold",
    "redo": "^",
    "what": "Your misses from Sims #1–#5, the newest first. Redo them below without looking at the old answer; anything missed twice comes back on the twice-missed night.",
-   "steps": [],
+   "steps": [
+    "The first two timed questions are read off Annex C, the back of the code book. Annex C has one table per raceway: C.9 is rigid metal conduit, C.9(A) the same for compact conductors. Find the wire type and size on the left, then read across to the trade size column."
+   ],
    "quiz": {
     "key": "Exam_Prep_Module_III_Practice_Exam",
     "from": 1,
@@ -3062,7 +3030,7 @@
     }
    ],
    "drills_in": [
-    "2026-11-23"
+    "2026-11-26"
    ],
    "carry": [
     {
@@ -3089,7 +3057,7 @@
    "kind": "notebook",
    "title": "Chapter 9, voltage drop and 310 misses",
    "redo": "^(Table\\s+)?(310\\.|Chapter 9|Ch\\.? 9|Annex|Table [1458]\\b)",
-   "what": "Your conduit-fill, voltage-drop and ampacity misses, then the four problems written out under them.",
+   "what": "Tuesday's raceway fill video and its ten questions first. Then your conduit-fill, voltage-drop and ampacity misses, and the six problems written out under them.",
    "steps": [],
    "quiz": {
     "mix": [
@@ -3116,6 +3084,15 @@
      "min": 3
     },
     {
+     "q": "How many 6 AWG THHN conductors fit in a 20 in. nipple of trade size 1 RMC?",
+     "a": "10. A nipple 24 in. or shorter fills to 60% (Chapter 9, Note 4). Table 4, RMC trade size 1, 60% column: 0.532 sq in. Table 5: 6 THHN = 0.0507. 0.532 ÷ 0.0507 = 10.49. Note 7 rounds up only at 0.8 or more, so 10.",
+     "min": 3
+    },
+    {
+     "q": "By Tables 4 and 5, not Annex C: how many 10 AWG THHN fit in trade size ½ EMT?",
+     "a": "5. Table 4, EMT ½, 40% column: 0.122 sq in. Table 5: 10 THHN = 0.0211. 0.122 ÷ 0.0211 = 5.78. Under 0.8, so it stays 5. Annex C says 5 too."
+    },
+    {
      "q": "A 20 A load, 240 V single-phase, 120 ft away on 12 AWG copper. Voltage drop in volts and in percent?",
      "a": "9.48 V, 3.95%. Table 8: 12 AWG = 6,530 cmil. VD = 2 × 12.9 × 20 × 120 ÷ 6,530 = 61,920 ÷ 6,530 = 9.48 V. 9.48 ÷ 240 = 3.95%.",
      "min": 3
@@ -3126,12 +3103,36 @@
      "min": 3
     }
    ],
-   "drills_in": [
-    "2026-11-24",
-    "2026-11-28"
-   ],
    "redo_max": 26,
-   "minutes_real": 125
+   "carry": [
+    {
+     "day": "2026-11-25",
+     "from": "Tue Dec 1",
+     "say": "the raceway fill video and its ten questions",
+     "quiz": true,
+     "vsay": "the raceway fill video, 13 minutes: Table 4 and Annex C",
+     "video": [
+      {
+       "id": "23EPUnit1",
+       "from": 3040,
+       "to": 3655,
+       "say": "Unit 1, Table 4: raceway area, the 40% and 60% columns, trade size"
+      },
+      {
+       "id": "23EPUnit1",
+       "from": 3890,
+       "to": 4030,
+       "say": "Unit 1, Annex C: how many wires of one size fit"
+      }
+     ],
+     "steps": [
+      "Watch both stretches first, then the ten questions, Chapter 9 open in front of you.",
+      "Tonight's ten questions are read straight off Chapter 9, open in front of you. Table 1: one wire 53%, two wires 31%, three or more 40%. Note 3: equipment grounds count, at their real size. Table 5: RHH or RHW with no outer cover is the row marked *.",
+      "The Chapter 9 notes that decide answers: Note 7, round up only at 0.8 or more; Note 4, a nipple 24 in. or shorter fills to 60%. Wireways are 20% (376.22). Tab Annex C by raceway type (permanent tabs)."
+     ]
+    }
+   ],
+   "minutes_real": 110
   },
   {
    "day": "2026-12-10",
@@ -3852,6 +3853,6 @@
   "2026-12-15": "2026-12-18",
   "2026-12-16": "2026-12-19"
  },
- "checked": "Plan checked Nov 30: every weeknight from Nov 20 fits 1 h 45 and every Saturday 2 h 05 at the pace you really watch, every count and minute shown is the real one, every problem a night asks for is written on its card, page ranges match the books' contents, no quiz asks ahead of its video, and the two benchmarks hold no question seen before.",
+ "checked": "Plan checked Dec 1: every weeknight from Nov 20 fits 1 h 45 and every Saturday 2 h 05 at the pace you really watch, every count and minute shown is the real one, every problem a night asks for is written on its card, page ranges match the books' contents, no quiz asks ahead of its video, and the two benchmarks hold no question seen before.",
  "pace": 1.2
 }

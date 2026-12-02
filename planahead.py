@@ -20,6 +20,11 @@ def day_of(vid, t=None):
             if v['id'] == vid and (t is None or (v['from'] <= t <= v['to'])): return i
     return None
 
+def card_day(words):   # the first night whose own steps say it in words
+    for i, d in enumerate(DAYS):
+        if any(words in x for x in d.get('steps', [])): return i
+    return None
+
 def read_day(pat):   # a reading-only night, found by its title
     for i, d in enumerate(DAYS):
         if re.search(pat, d['title']): return i
@@ -56,6 +61,9 @@ def teach(k, n, q):
     r = (q.get('ref') or '').strip()
     if k in UNIT_Q:
         vid, t = rng(n, UNIT_Q[k]); return day_of(vid, t), '%s @%ds' % (k[10:], t)
+    if re.match(r'^Annex C, Table', r):   # 2026-12-01: an Annex C count, taught by the video or by a card that says how to read Annex C
+        c = [x for x in (day_of(U1, 4000), card_day('Annex C has one table per raceway')) if x is not None]
+        return (min(c) if c else None), 'Annex C'
     m = re.match(r'^Theory (\d+)\.(\d+)', r) or re.match(r'^(\d{1,2})\.(\d+) [A-Z]', r)
     if m and (k.startswith(('Theory', 'Exam_Prep_Module_I_', 'Exam_Prep_Unit_1', 'Exam_Prep_Unit_2', 'Simulated')) or r.startswith('Theory')):
         return theory(int(m.group(1)), int(m.group(2)))
@@ -139,9 +147,11 @@ tot = collections.Counter()
 for i, d in enumerate(DAYS):
     if not ('2026-11-13' <= d['day'] <= '2026-12-13') or d['kind'] == 'sim' or not d.get('quiz'): continue
     L = qs(d['quiz']); buckets = collections.defaultdict(list)
+    # 2026-12-01: a quiz carried whole to a later night is asked on that night
+    at = next((j for j, e in enumerate(DAYS) for c in e.get('carry', []) if c['day'] == d['day'] and c.get('quiz')), i)
     for k, n, q in L:
         j, label = teach(k, n, q)
-        v = 'OK' if isinstance(j, int) and j <= i else 'AHEAD' if isinstance(j, int) else 'PRIOR' if j == 'PRIOR' else 'UNTAUGHT'
+        v = 'OK' if isinstance(j, int) and j <= at else 'AHEAD' if isinstance(j, int) else 'PRIOR' if j == 'PRIOR' else 'UNTAUGHT'
         # a video night whose own unit quiz reaches past where the video was cut is the same failure
         if v == 'UNTAUGHT' and d['kind'] == 'study' and (k in UNIT_Q or k == 'B&G_Art_250'): v = 'AHEAD'; label += ' (past every video cut in the plan)'
         buckets[v].append((k, n, label, DAYS[j]['day'] if isinstance(j, int) else None))

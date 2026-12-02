@@ -920,6 +920,41 @@ _r["carry"] = [{"day": "2026-11-26", "from": "Thanksgiving", "say": "the 20 wiri
 _w["carried_to"] = "2026-11-25"
 del _w["not_before"]
 
+# 17. TUE DEC 1: ONLY THE WIRING METHODS QUESTIONS (2026-12-01). He started at 11 pm and did row 1 (15 of 20, two
+#     blank), nothing else; Wed Dec 2 is off. What Tuesday still held goes where it fits, and lookup drills give way:
+#     - the raceway video's two stretches and its ten Chapter 9 questions go to the Chapter 9 notebook night
+#       (written Dec 9, drawn Sat Dec 12), with the nipple and the Table 4 problems. That night already works an
+#       Annex C count and a mixed-size trade size, so the other two of Tuesday's problems are not repeated. It
+#       gives up its two lookup drills (Art 720-830: Wed Dec 16 is the Chapters 7 and 8 night; Art 430-450: the
+#       motor nights, Dec 5, 7 and 8): 125 to 111 minutes;
+#     - the second half of Art 230 (fifteen lookups) takes the place of the Art 600-695 drill on Fri Dec 11
+#       (written Dec 8). 100-285 is twenty of the seventy; 600-695 is two.
+#     Nothing is re-dealt and no night moves.
+_r = DAY["2026-11-25"]; _n9 = DAY["2026-12-09"]; _f = DAY["2026-12-08"]
+assert [v["from"] for v in _r["video"]] == [3040, 3890] and _r["drills_in"] == ["2026-11-26"] and len(_r["work"]) == 4
+assert _n9["drills_in"] == ["2026-11-24", "2026-11-28"] and not _n9.get("carry") and len(_n9["work"]) == 4
+assert _f["drills_in"] == ["2026-11-23"] and DAY["2026-11-23"]["drill_at"] == "2026-12-08"
+_n9["carry"] = [{"day": "2026-11-25", "from": "Tue Dec 1", "say": "the raceway fill video and its ten questions", "quiz": True,
+                 "vsay": "the raceway fill video, 13 minutes: Table 4 and Annex C", "video": _r["video"],
+                 "steps": ["Watch both stretches first, then the ten questions, Chapter 9 open in front of you."] + list(_r["steps"])}]
+_nip, _t45 = _r["work"][2], _r["work"][3]
+assert "nipple" in _nip["q"] and "Tables 4 and 5" in _t45["q"]
+_n9["work"] = _n9["work"][:2] + [_nip, _t45] + _n9["work"][2:]
+_r["video"] = []; _r["work"] = []
+_r["carried_to"] = "2026-12-09"
+for _x in ("2026-11-24", "2026-11-28"): DAY[_x]["drill_at"] = "unsat"
+del _n9["drills_in"]
+del _r["drills_in"]
+DAY["2026-11-23"]["drill_at"] = "unsat"
+DAY["2026-11-26"]["drill_at"] = "2026-12-08"
+_f["drills_in"] = ["2026-11-26"]
+# Thu Dec 10 (written Dec 7) asks two Annex C counts (Module III Q1-2) before Sat Dec 12 shows Annex C: its card says how to read it
+_c = DAY["2026-12-07"]
+assert _c["quiz"] == {"key": "Exam_Prep_Module_III_Practice_Exam", "from": 1, "to": 20} and _c["steps"] == []
+assert [QN[("Exam_Prep_Module_III_Practice_Exam", _n)]["ref"] for _n in (1, 2)] == ["Annex C, Table C.9", "Annex C, Table C.9(A)"]
+_c["steps"] = ["The first two timed questions are read off Annex C, the back of the code book. Annex C has one table per raceway: C.9 is rigid metal conduit, C.9(A) the same for compact conductors. Find the wire type and size on the left, then read across to the trade size column."]
+_n9["what"] = "Tuesday's raceway fill video and its ten questions first. Then your conduit-fill, voltage-drop and ampacity misses, and the six problems written out under them."
+
 CROSSWALK = [
     ("220.41 dwelling general lighting", "220.14(J)"), ("Table 220.42(A) lighting unit loads", "Table 220.12"),
     ("220.42(B) energy-code exception", "220.12 Exception"), ("220.43 office receptacle load", "220.14(K)"),
