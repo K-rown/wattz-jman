@@ -338,7 +338,7 @@
     "from": 21,
     "to": 46
    },
-   "drill_at": "unsat"
+   "drill_at": "2026-12-01"
   },
   {
    "day": "2026-11-12",
@@ -915,6 +915,11 @@
      {
       "key": "Exam_Prep_Ch_1",
       "from": 43,
+      "to": 49
+     },
+     {
+      "key": "Exam_Prep_Ch_1",
+      "from": 51,
       "to": 57
      }
     ],
@@ -938,8 +943,8 @@
     "minutes": 30
    },
    "stars": [],
-   "drill_at": "unsat",
-   "minutes_real": 107
+   "drill_at": "2026-12-02",
+   "minutes_real": 106
   },
   {
    "day": "2026-11-19",
@@ -1671,7 +1676,7 @@
      "a": "0.594 Ω. Chapter 9, Table 8: 12 AWG stranded, uncoated copper is 1.98 Ω per 1,000 ft. 1.98 × 0.3 = 0.594."
     }
    ],
-   "drill_at": "unsat",
+   "drill_at": "2026-12-01",
    "carried_to": "2026-11-28",
    "minutes_real": 94
   },
@@ -2132,7 +2137,8 @@
     }
    ],
    "steps": [
-    "Memorize 240.6(A). Highlight the whole article from its ★ list; 240.4(B), 240.4(D), 240.21(B) and (C), 240.24 first."
+    "Memorize 240.6(A). Highlight the whole article from its ★ list; 240.4(B), 240.4(D), 240.21(B) and (C), 240.24 first.",
+    "Two Chapter 3 drills close the night: Art 300, then Art 320–356, the cable and conduit articles. Tuesday's guesses and blanks were in 300.5 and Article 334. For each question, name the article, open to it and read down its bold section numbers until one fits: 300.4 protection, 300.5 underground; in every cable and conduit article .10 is permitted, .12 not permitted, .24 bends, .30 support. Never leave one blank."
    ],
    "drill": {
     "mix": [
@@ -2160,7 +2166,11 @@
    ],
    "minq": 2,
    "drill_at": "2026-12-15",
-   "minutes_real": 101
+   "drills_in": [
+    "2026-11-11",
+    "2026-11-27"
+   ],
+   "minutes_real": 146
   },
   {
    "day": "2026-12-02",
@@ -2184,7 +2194,8 @@
     }
    ],
    "steps": [
-    "FLC comes from the table, never the nameplate; the conductor is 125% of it by 430.22. Highlight Art 430 from its ★ list; tab Table 430.52 and the FLC tables."
+    "FLC comes from the table, never the nameplate; the conductor is 125% of it by 430.22. Highlight Art 430 from its ★ list; tab Table 430.52 and the FLC tables.",
+    "The Art 110 drill closes the night, in book order: 110.14 terminals, 110.15 the high leg, 110.16 arc-flash labels, 110.24 and 110.25, then 110.26 working space. Name the section, open to it, then answer."
    ],
    "drill": {
     "mix": [
@@ -2289,7 +2300,10 @@
     }
    ],
    "drill_at": "2026-12-16",
-   "minutes_real": 120
+   "drills_in": [
+    "2026-11-18"
+   ],
+   "minutes_real": 141
   },
   {
    "day": "2026-12-03",
@@ -3853,6 +3867,6 @@
   "2026-12-15": "2026-12-18",
   "2026-12-16": "2026-12-19"
  },
- "checked": "Plan checked Dec 1: every weeknight from Nov 20 fits 1 h 45 and every Saturday 2 h 05 at the pace you really watch, every count and minute shown is the real one, every problem a night asks for is written on its card, page ranges match the books' contents, no quiz asks ahead of its video, and the two benchmarks hold no question seen before.",
+ "checked": "Plan checked Dec 3: every weeknight from Nov 20 fits 1 h 45 and every Saturday 2 h 05 at the pace you really watch (45 minutes more on Dec 3 to 5, with no gym first), every count and minute shown is the real one, every problem a night asks for is written on its card, page ranges match the books' contents, no quiz asks ahead of its video, and the two benchmarks hold no question seen before.",
  "pace": 1.2
 }

@@ -955,6 +955,30 @@ assert [QN[("Exam_Prep_Module_III_Practice_Exam", _n)]["ref"] for _n in (1, 2)] 
 _c["steps"] = ["The first two timed questions are read off Annex C, the back of the code book. Annex C has one table per raceway: C.9 is rigid metal conduit, C.9(A) the same for compact conductors. Find the wire type and size on the left, then read across to the trade size column."]
 _n9["what"] = "Tuesday's raceway fill video and its ten questions first. Then your conduit-fill, voltage-drop and ampacity misses, and the six problems written out under them."
 
+# 18. Thu Dec 3, 5 pm: Kymani is at his desk and skips the gym until Sunday to catch up, so Thu Dec 3 to Sat Dec 5
+#     start near 5:30, not nine. Tonight's card is not touched (he is sitting at it); the time it frees goes to what
+#     the page lists under "Not finished". Friday and Saturday get lookup drills that were on no night, on the
+#     articles where points were lost:
+#     - Fri Dec 4 (written Dec 1): Art 300 (Ch 3 Q1-15) and Art 320-344 (Ch 3 Q106-108, 125-136). Five of Tuesday's
+#       twenty wiring methods questions were guessed or not found, in 300.5 and Article 334; wiring methods are
+#       twelve of the seventy. 101 to 146 minutes.
+#     - Sat Dec 5 (written Dec 2): Art 110 (Ch 1 Q43-57 less Q50, which is keyed to the 2023 arc-flash label,
+#       feeder equipment at 1,000 A; the 2020 110.16(B) is service equipment at 1,200 A). 120 to 141 minutes.
+#     On these nights the cap is the usual one plus the 45 minutes the gym took (GYM_OFF, by drawn date), and a drill
+#     may follow a video. Nothing is re-dealt and no night moves.
+GYM_OFF = {"2026-12-03", "2026-12-04", "2026-12-05"}
+_fr, _sa = DAY["2026-12-01"], DAY["2026-12-02"]
+assert not _fr.get("drills_in") and not _sa.get("drills_in") and _fr["drill_at"] == "2026-12-15" and _sa["drill_at"] == "2026-12-16"
+assert [DAY[_x]["drill_at"] for _x in ("2026-11-11", "2026-11-27", "2026-11-18")] == ["unsat"] * 3
+assert DAY["2026-11-18"]["drill"]["mix"] == [{"key": "Exam_Prep_Ch_1", "from": 43, "to": 57}] and QN[("Exam_Prep_Ch_1", 50)]["ref"] == "110.16(B)"
+NOT2020.add(("Exam_Prep_Ch_1", 50))   # after every deal: it is USED, so naming it changes no deal
+DAY["2026-11-18"]["drill"]["mix"] = [{"key": "Exam_Prep_Ch_1", "from": 43, "to": 49}, {"key": "Exam_Prep_Ch_1", "from": 51, "to": 57}]
+for _x in ("2026-11-11", "2026-11-27"): DAY[_x]["drill_at"] = "2026-12-01"
+_fr["drills_in"] = ["2026-11-11", "2026-11-27"]
+DAY["2026-11-18"]["drill_at"] = "2026-12-02"; _sa["drills_in"] = ["2026-11-18"]
+_fr["steps"] = list(_fr["steps"]) + ["Two Chapter 3 drills close the night: Art 300, then Art 320–356, the cable and conduit articles. Tuesday's guesses and blanks were in 300.5 and Article 334. For each question, name the article, open to it and read down its bold section numbers until one fits: 300.4 protection, 300.5 underground; in every cable and conduit article .10 is permitted, .12 not permitted, .24 bends, .30 support. Never leave one blank."]
+_sa["steps"] = list(_sa["steps"]) + ["The Art 110 drill closes the night, in book order: 110.14 terminals, 110.15 the high leg, 110.16 arc-flash labels, 110.24 and 110.25, then 110.26 working space. Name the section, open to it, then answer."]
+
 CROSSWALK = [
     ("220.41 dwelling general lighting", "220.14(J)"), ("Table 220.42(A) lighting unit loads", "Table 220.12"),
     ("220.42(B) energy-code exception", "220.12 Exception"), ("220.43 office receptacle load", "220.14(K)"),
@@ -1076,8 +1100,9 @@ for d in days:
         t = night_minutes(d); d["minutes_real"] = round(t)
         wd = dt.date.fromisoformat(DRAWN[d["day"]]).weekday()
         cap = TAPER if d["kind"] == "taper" else SATURDAY if wd == 5 else WEEKNIGHT
+        if DRAWN[d["day"]] in GYM_OFF: cap += 45   # no gym before it: he starts near 5:30
         if t > cap: bad.append((d["day"], "night is %d min at his pace, over %d" % (t, cap)))
-        if d["kind"] == "study" and wd < 5 and d["video"] and d.get("drill") and not d.get("drill_at"): bad.append((d["day"], "a lookup drill on a weeknight that has a video"))
+        if d["kind"] == "study" and wd < 5 and d["video"] and d.get("drill") and not d.get("drill_at") and DRAWN[d["day"]] not in GYM_OFF: bad.append((d["day"], "a lookup drill on a weeknight that has a video"))
         m = INVISIBLE.search(" ".join(list(d.get("steps", [])) + [d.get("what") or ""]))
         if m: bad.append((d["day"], "asks for work the page does not show: '%s'" % m.group(0)))
         for w in d.get("work", []):
@@ -1111,7 +1136,7 @@ for d in days:
         if r and not (lo == r[0] and hi <= r[1]): bad.append((d["day"], "pages %s %s for '%s': the book has it on %d–%d" % (p["book"], p["printed"], p["what"][:30], r[0], r[1])))
     if d["kind"] == "sim" and d["day"] >= "2026-11-15" and "mix" in d["quiz"] and count(d["quiz"]) != 70: bad.append((d["day"], "sim is %d questions" % count(d["quiz"])))
 assert not bad, "\n" + "\n".join("%s  %s" % b for b in bad)
-out["checked"] = "Plan checked " + dt.date.today().strftime("%b %d").replace(" 0", " ") + ": every weeknight from Nov 20 fits 1 h 45 and every Saturday 2 h 05 at the pace you really watch, every count and minute shown is the real one, every problem a night asks for is written on its card, page ranges match the books' contents, no quiz asks ahead of its video, and the two benchmarks hold no question seen before."
+out["checked"] = "Plan checked " + dt.date.today().strftime("%b %d").replace(" 0", " ") + ": every weeknight from Nov 20 fits 1 h 45 and every Saturday 2 h 05 at the pace you really watch (45 minutes more on Dec 3 to 5, with no gym first), every count and minute shown is the real one, every problem a night asks for is written on its card, page ranges match the books' contents, no quiz asks ahead of its video, and the two benchmarks hold no question seen before."
 out["pace"] = PACE
 json.dump(out, open("sixweeks.check.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 import subprocess, os
