@@ -979,6 +979,36 @@ DAY["2026-11-18"]["drill_at"] = "2026-12-02"; _sa["drills_in"] = ["2026-11-18"]
 _fr["steps"] = list(_fr["steps"]) + ["Two Chapter 3 drills close the night: Art 300, then Art 320–356, the cable and conduit articles. Tuesday's guesses and blanks were in 300.5 and Article 334. For each question, name the article, open to it and read down its bold section numbers until one fits: 300.4 protection, 300.5 underground; in every cable and conduit article .10 is permitted, .12 not permitted, .24 bends, .30 support. Never leave one blank."]
 _sa["steps"] = list(_sa["steps"]) + ["The Art 110 drill closes the night, in book order: 110.14 terminals, 110.15 the high leg, 110.16 arc-flash labels, 110.24 and 110.25, then 110.26 working space. Name the section, open to it, then answer."]
 
+# 19. Thu Dec 3: Kymani worked (Tradesman) and watched only the conductor sizing video, to 1:13 of 1:13:51, so it
+#     counts as watched. Its four problems and twenty questions are not done, nor the box fill catch-up (the last
+#     23 minutes of the box fill video and its questions, left since Thu Nov 19). Lookup drills give way first:
+#     - Fri Dec 4 (written Dec 1) takes Thursday's four problems and twenty questions (Unit 3 Q1-20, ahead of its
+#       own Q64-78) and the box fill video's last stretch. Its Art 240 video starts at 240.4(G): 240.1 to 240.4(D)
+#       is what Thursday's Unit 3 video taught. Its two Chapter 3 drills go back to no night. 146 to 147 of 150.
+#     - Sat Dec 5 (written Dec 2) takes the box fill questions; its Art 110 drill goes back to no night. 141 to 150 of 170.
+#     Thursday's card keeps only the video. Nothing is re-dealt and no night moves.
+_th3, _bx = DAY["2026-11-30"], DAY["2026-11-23"]
+assert _th3["quiz"] == {"key": "Exam_Prep_Unit_3", "from": 1, "to": 20} and len(_th3["work"]) == 4 and not _th3.get("carry")
+assert [c["day"] for c in _bx["carry"]] == ["2026-11-19"] and DAY["2026-11-19"]["carried_to"] == "2026-11-23"
+assert _fr["video"][0]["id"] == "23UNEC1Article240" and _fr["video"][0]["from"] == 0 and _fr["drills_in"] == ["2026-11-11", "2026-11-27"]
+_box = _bx.pop("carry")[0]
+_fr["video"][0] = dict(_fr["video"][0], **{"from": 1200, "say": "Art 240 from 240.4(G): 240.15, 240.21 taps, 240.22, 240.24, 240.33, 240.81"})
+_fr["carry"] = [{"day": "2026-11-30", "from": "Thu Dec 3", "say": "the conductor sizing questions", "quiz": True,
+                 "steps": ["You watched its video Thursday, so these can come first. " + _th3["steps"][0].split(" In the 2020 book")[0] + " Thursday's four problems are under tonight's video."]},
+                {"day": "2026-11-19", "from": "Thu Nov 19", "vsay": "the last 23 minutes of the box fill video: pull boxes", "video": _box["video"],
+                 "steps": ["Its questions are Saturday's."]}]
+_fr["work"] = list(_th3["work"])
+_th3["work"] = []; _th3["quiz_away"] = True; _th3["carried_to"] = "2026-12-01"
+for _x in ("2026-11-11", "2026-11-27"): DAY[_x]["drill_at"] = "unsat"
+del _fr["drills_in"]
+_fr["steps"] = [s for s in _fr["steps"] if not s.startswith("Two Chapter 3 drills")]
+_fr["steps"][0] = _fr["steps"][0].replace("Highlight the whole article", "Highlight the whole article (240.1 to 240.4(D) were on Thursday's video)")
+_sa["carry"] = _sa["carry"] + [{"day": "2026-11-19", "from": "Thu Nov 19", "say": "the box fill questions", "quiz": True,
+                                "steps": ["Friday's box fill video teaches the pull box ones: 8 × the largest raceway for a straight pull; 6 × the largest plus the others in the row for angle and U pulls."]}]
+DAY["2026-11-18"]["drill_at"] = "unsat"; del _sa["drills_in"]
+_sa["steps"] = [s for s in _sa["steps"] if not s.startswith("The Art 110 drill")]
+DAY["2026-11-19"]["carried_to"] = "2026-12-02"
+
 CROSSWALK = [
     ("220.41 dwelling general lighting", "220.14(J)"), ("Table 220.42(A) lighting unit loads", "Table 220.12"),
     ("220.42(B) energy-code exception", "220.12 Exception"), ("220.43 office receptacle load", "220.14(K)"),
@@ -1059,7 +1089,7 @@ INVISIBLE = re.compile(r"on paper|\bWork (example|six|three|five|every|\w+ fills
 def night_minutes(d):
     """the whole night at his pace, counting the most it can ask"""
     t = sum(v["to"] - v["from"] for v in d["video"]) / 60 / PACE + d.get("read_min", 0) + sum(w.get("min", 2) for w in d.get("work", []))
-    if d.get("quiz"): t += count(d["quiz"]) * d.get("minq", MIN_Q)
+    if d.get("quiz") and not d.get("quiz_away"): t += count(d["quiz"]) * d.get("minq", MIN_Q)
     if d.get("drill") and not d.get("drill_at"): t += count(d["drill"]) * MIN_Q
     t += sum(count(DAY[x]["drill"]) * MIN_Q for x in d.get("drills_in", []))
     for c in d.get("carry", []):
