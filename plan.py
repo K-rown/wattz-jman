@@ -1050,6 +1050,18 @@ _sa["lead"] = "Tonight is rows 1 to 3 only: questions on what you have already w
 _sa["tonight_n"] = 3
 _sa["later"] = "Not tonight. Rows 4 to 10 get their own nights this week, after the sim."
 
+# 22. Sat Dec 5, 7 pm: "I'm literally forgetting them... How can I easily remember it?" Row 1's formulas get the
+#     hooks electricians use: PIE (P = I × E), "twinkle, twinkle, little star, power equals I squared R", and the beer
+#     mug for power factor (the beer is the watts, the whole mug the VA). The nineteen questions ask exactly these
+#     (Unit 20 Q1-10, 22, 23, 25-27, 29-32: P = E × I, I²R in a wire and at a terminal, PF, apparent and true power).
+_pw = _sa["carry"][0]
+assert _pw["day"] == "2026-11-28" and len(_pw["steps"]) == 5 and _pw["steps"][1].startswith("Power: watts = volts × amperes.")
+_pw["steps"] = [_pw["steps"][0],
+    "PIE: Power = I × E. Mike writes amperes as I and volts as E, so it is watts = amperes × volts. A 20 A heater at 240 V: 20 × 240 = 4,800 W.",
+    "Twinkle, twinkle, little star: power equals I squared R. That is the power lost in a wire or at a terminal: I × I × R. 10 A through 0.5 Ω: 10 × 10 × 0.5 = 50 W. Twice the current is four times the loss, which Mike's key calls 400 percent.",
+    "Power factor is a mug of beer: the beer is the watts, the foam is not, the whole mug is the VA. Power factor = beer ÷ mug = watts ÷ VA, and VA is volts × amperes (the name says it). A 180 W load drawing 2 A at 120 V: 180 ÷ 240 = 0.75, so 75%.",
+    "The mug is never smaller than the beer. Turned around: VA = watts ÷ power factor (90 W at 75% is 120 VA), and watts = VA × power factor (120 V × 10 A at 80% is 960 W). 20 kVA is 20,000 VA. Unity power factor is 100%: no foam."]
+
 CROSSWALK = [
     ("220.41 dwelling general lighting", "220.14(J)"), ("Table 220.42(A) lighting unit loads", "Table 220.12"),
     ("220.42(B) energy-code exception", "220.12 Exception"), ("220.43 office receptacle load", "220.14(K)"),

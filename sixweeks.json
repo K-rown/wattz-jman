@@ -2215,10 +2215,10 @@
      "quiz": true,
      "steps": [
       "You watched the power and power factor video on Tue Nov 24 and its questions never came, which is why these formulas were gone on Sim #4. Three formulas, nineteen questions.",
-      "Power: watts = volts × amperes. A 20 A heater at 240 V: 240 × 20 = 4,800 W.",
-      "Power lost in a wire or at a terminal = I × I × R. 10 A through 0.5 Ω: 10 × 10 × 0.5 = 50 W. Twice the current is four times the loss, which Mike's key calls 400 percent.",
-      "Power factor = watts ÷ VA, and VA = volts × amperes. A 180 W load drawing 2 A at 120 V: 180 ÷ 240 = 0.75, so 75%.",
-      "Turned around: VA = watts ÷ power factor (90 W at 75% is 120 VA; the VA is never smaller than the watts), and watts = VA × power factor (120 V × 10 A at 80% is 960 W). 20 kVA is 20,000 VA. Unity power factor is 100%."
+      "PIE: Power = I × E. Mike writes amperes as I and volts as E, so it is watts = amperes × volts. A 20 A heater at 240 V: 20 × 240 = 4,800 W.",
+      "Twinkle, twinkle, little star: power equals I squared R. That is the power lost in a wire or at a terminal: I × I × R. 10 A through 0.5 Ω: 10 × 10 × 0.5 = 50 W. Twice the current is four times the loss, which Mike's key calls 400 percent.",
+      "Power factor is a mug of beer: the beer is the watts, the foam is not, the whole mug is the VA. Power factor = beer ÷ mug = watts ÷ VA, and VA is volts × amperes (the name says it). A 180 W load drawing 2 A at 120 V: 180 ÷ 240 = 0.75, so 75%.",
+      "The mug is never smaller than the beer. Turned around: VA = watts ÷ power factor (90 W at 75% is 120 VA), and watts = VA × power factor (120 V × 10 A at 80% is 960 W). 20 kVA is 20,000 VA. Unity power factor is 100%: no foam."
      ]
     },
     {
