@@ -2333,7 +2333,9 @@
     }
    ],
    "drill_at": "2026-12-16",
-   "lead": "Friday's card and today's in one day, in the order that counts most on the exam. Take ten minutes off every hour and eat a real meal. Stop by 8 pm, whatever is left, and sleep: benchmark 1 is at 1 pm tomorrow.",
+   "lead": "Tonight is rows 1 to 3 only: questions on what you have already watched. Then stop and sleep: benchmark 1 is at 1 pm tomorrow.",
+   "tonight_n": 3,
+   "later": "Not tonight. Rows 4 to 10 get their own nights this week, after the sim.",
    "minutes_real": 297
   },
   {

@@ -1041,6 +1041,15 @@ _b1 = DAY["2026-12-06"]
 _i = next(i for i, s in enumerate(_b1["steps"]) if s.startswith("Do not grade while the clock"))
 _b1["steps"] = list(_b1["steps"]); _b1["steps"][_i] = "Do not grade while the clock has time. Sim #4 was graded with 30 minutes left, and 10 of its 16 misses were not on your sticky note: use ⚑, not a note. Time left after the second pass goes to redoing every theory calculation, power and power factor first."
 
+# 21. Sat Dec 5, 6:30 pm: the day went to work, after about five hours of broken sleep. Kymani can study tonight after
+#     eating, and benchmark 1 is tomorrow at 1 pm. Tonight is rows 1-3 only: the questions on what was already watched
+#     (the 19 power questions, Thursday's 4 conductor sizing problems and its 20 questions), 68 minutes, then sleep.
+#     tonight_n makes the page count only those rows in tonight's total and draw a line before the rest; rows 4-10
+#     get nights in the re-cut after the benchmark.
+_sa["lead"] = "Tonight is rows 1 to 3 only: questions on what you have already watched. Then stop and sleep: benchmark 1 is at 1 pm tomorrow."
+_sa["tonight_n"] = 3
+_sa["later"] = "Not tonight. Rows 4 to 10 get their own nights this week, after the sim."
+
 CROSSWALK = [
     ("220.41 dwelling general lighting", "220.14(J)"), ("Table 220.42(A) lighting unit loads", "Table 220.12"),
     ("220.42(B) energy-code exception", "220.12 Exception"), ("220.43 office receptacle load", "220.14(K)"),
