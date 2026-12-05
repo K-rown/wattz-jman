@@ -2074,39 +2074,16 @@
    "work": [],
    "drill_at": "2026-12-14",
    "quiz_away": true,
-   "carried_to": "2026-12-01",
+   "carried_to": "2026-12-02",
    "minutes_real": 62
   },
   {
    "day": "2026-12-01",
    "kind": "study",
    "title": "Article 240 · overcurrent protection, feeders and taps",
-   "video": [
-    {
-     "id": "23UNEC1Article240",
-     "from": 1200,
-     "to": 2657,
-     "say": "Art 240 from 240.4(G): 240.15, 240.21 taps, 240.22, 240.24, 240.33, 240.81"
-    },
-    {
-     "id": "23EPUnit3edit",
-     "from": 6380,
-     "to": 8862,
-     "say": "Unit 3, the end: 215.2, 215.3, the tap rules of 240.21(B)"
-    }
-   ],
-   "pages": [
-    {
-     "book": "NEC Vol 1",
-     "printed": "223–246",
-     "viewer": "243–266",
-     "what": "Art 240",
-     "url": "https://www.mikeholt.com/checkout/#/account/digital-books/book-viewer/23UNEC1-DB/5392"
-    }
-   ],
-   "steps": [
-    "Memorize 240.6(A). Highlight the whole article (240.1 to 240.4(D) were on Thursday's video) from its ★ list; 240.4(B), 240.4(D), 240.21(B) and (C), 240.24 first."
-   ],
+   "video": [],
+   "pages": [],
+   "steps": [],
    "drill": {
     "mix": [
      {
@@ -2128,63 +2105,18 @@
     "from": 64,
     "to": 78
    },
-   "stars": [
-    "23UNEC1Article240"
-   ],
+   "stars": [],
    "minq": 2,
    "drill_at": "2026-12-15",
-   "carry": [
-    {
-     "day": "2026-11-30",
-     "from": "Thu Dec 3",
-     "say": "the conductor sizing questions",
-     "quiz": true,
-     "steps": [
-      "You watched its video Thursday, so these can come first. The method every time: size from the 75°C column for the terminals, then check that the corrected and adjusted 90°C ampacity still carries the load. Thursday's four problems are under tonight's video."
-     ]
-    },
-    {
-     "day": "2026-11-19",
-     "from": "Thu Nov 19",
-     "vsay": "the last 23 minutes of the box fill video: pull boxes",
-     "video": [
-      {
-       "id": "23EPUnit2",
-       "from": 3200,
-       "to": 4831,
-       "say": "Pull boxes: 8× for a straight pull, 6× for angle and U pulls, the distance between raceways holding the same conductor"
-      }
-     ],
-     "steps": [
-      "Its questions are Saturday's."
-     ]
-    }
-   ],
-   "work": [
-    {
-     "q": "A 100 A breaker with terminals rated 75°C, a 100 A load. What is the smallest copper THHN you can land on it?",
-     "a": "3 AWG. Size by the terminals: Table 310.16, 75°C column, 3 AWG = 100 A. THHN is 90°C wire, but 110.14(C) holds it to the terminal's column."
-    },
-    {
-     "q": "What is the ampacity of 8 AWG THHN copper in a 110°F ambient? Three current-carrying conductors.",
-     "a": "47.85 A. Table 310.16, 90°C column: 55 A. Table 310.15(B)(1), 105–113°F, 90°C wire: 0.87. 55 × 0.87 = 47.85."
-    },
-    {
-     "q": "Six current-carrying 12 AWG THHN copper conductors share one raceway, normal ambient. What is the ampacity of each?",
-     "a": "24 A. 90°C column: 30 A. Table 310.15(C)(1), 4 to 6 conductors: 80%. 30 × 0.80 = 24."
-    },
-    {
-     "q": "Eight current-carrying 10 AWG THHN copper conductors in one raceway at 100°F. What is the ampacity of each?",
-     "a": "25.48 A. 90°C column: 40 A. Correction for 96–104°F: 0.91. Adjustment for 7 to 9 conductors: 70%. 40 × 0.91 × 0.70 = 25.48.",
-     "min": 3
-    }
-   ],
-   "minutes_real": 146
+   "work": [],
+   "quiz_away": true,
+   "carried_to": "2026-12-02",
+   "minutes_real": 0
   },
   {
    "day": "2026-12-02",
    "kind": "study",
-   "title": "Motors · full-load current and conductors",
+   "title": "Friday and Saturday · power, conductor sizing, Art 240, motors, box fill",
    "video": [
     {
      "id": "23EPUnit4",
@@ -2277,6 +2209,111 @@
    ],
    "carry": [
     {
+     "day": "2026-11-28",
+     "from": "Sat Nov 28",
+     "say": "the power, power loss and power factor questions from the theory night that was not sat",
+     "quiz": true,
+     "steps": [
+      "You watched the power and power factor video on Tue Nov 24 and its questions never came, which is why these formulas were gone on Sim #4. Three formulas, nineteen questions.",
+      "Power: watts = volts × amperes. A 20 A heater at 240 V: 240 × 20 = 4,800 W.",
+      "Power lost in a wire or at a terminal = I × I × R. 10 A through 0.5 Ω: 10 × 10 × 0.5 = 50 W. Twice the current is four times the loss, which Mike's key calls 400 percent.",
+      "Power factor = watts ÷ VA, and VA = volts × amperes. A 180 W load drawing 2 A at 120 V: 180 ÷ 240 = 0.75, so 75%.",
+      "Turned around: VA = watts ÷ power factor (90 W at 75% is 120 VA; the VA is never smaller than the watts), and watts = VA × power factor (120 V × 10 A at 80% is 960 W). 20 kVA is 20,000 VA. Unity power factor is 100%."
+     ]
+    },
+    {
+     "day": "2026-11-30",
+     "from": "Thu Dec 3",
+     "wsay": "its 4 conductor sizing problems",
+     "work": [
+      {
+       "q": "A 100 A breaker with terminals rated 75°C, a 100 A load. What is the smallest copper THHN you can land on it?",
+       "a": "3 AWG. Size by the terminals: Table 310.16, 75°C column, 3 AWG = 100 A. THHN is 90°C wire, but 110.14(C) holds it to the terminal's column."
+      },
+      {
+       "q": "What is the ampacity of 8 AWG THHN copper in a 110°F ambient? Three current-carrying conductors.",
+       "a": "47.85 A. Table 310.16, 90°C column: 55 A. Table 310.15(B)(1), 105–113°F, 90°C wire: 0.87. 55 × 0.87 = 47.85."
+      },
+      {
+       "q": "Six current-carrying 12 AWG THHN copper conductors share one raceway, normal ambient. What is the ampacity of each?",
+       "a": "24 A. 90°C column: 30 A. Table 310.15(C)(1), 4 to 6 conductors: 80%. 30 × 0.80 = 24."
+      },
+      {
+       "q": "Eight current-carrying 10 AWG THHN copper conductors in one raceway at 100°F. What is the ampacity of each?",
+       "a": "25.48 A. 90°C column: 40 A. Correction for 96–104°F: 0.91. Adjustment for 7 to 9 conductors: 70%. 40 × 0.91 × 0.70 = 25.48.",
+       "min": 3
+      }
+     ],
+     "steps": [
+      "The method every time: size from the 75°C column for the terminals, then check that the corrected and adjusted 90°C ampacity still carries the load. Work each one before you open its answer."
+     ]
+    },
+    {
+     "day": "2026-11-30",
+     "from": "Thu Dec 3",
+     "say": "the conductor sizing questions",
+     "quiz": true,
+     "steps": [
+      "You watched its video Thursday. Table 310.16 and its correction and adjustment tables open, the same method as the problems."
+     ]
+    },
+    {
+     "day": "2026-12-01",
+     "from": "Fri Dec 4",
+     "say": "Art 240 and the end of Unit 3, and its 15 questions",
+     "quiz": true,
+     "vsay": "Art 240 from 240.4(G), then the end of Unit 3: feeders and the tap rules",
+     "video": [
+      {
+       "id": "23UNEC1Article240",
+       "from": 1200,
+       "to": 2657,
+       "say": "Art 240 from 240.4(G): 240.15, 240.21 taps, 240.22, 240.24, 240.33, 240.81"
+      },
+      {
+       "id": "23EPUnit3edit",
+       "from": 6380,
+       "to": 8862,
+       "say": "Unit 3, the end: 215.2, 215.3, the tap rules of 240.21(B)"
+      }
+     ],
+     "stars": [
+      "23UNEC1Article240"
+     ],
+     "pages": [
+      {
+       "book": "NEC Vol 1",
+       "printed": "223–246",
+       "viewer": "243–266",
+       "what": "Art 240",
+       "url": "https://www.mikeholt.com/checkout/#/account/digital-books/book-viewer/23UNEC1-DB/5392"
+      }
+     ],
+     "vsteps": [
+      "Memorize 240.6(A). Highlight the whole article (240.1 to 240.4(D) were on Thursday's video) from its ★ list; 240.4(B), 240.4(D), 240.21(B) and (C), 240.24 first."
+     ],
+     "steps": []
+    },
+    {
+     "day": "2026-11-19",
+     "from": "Thu Nov 19",
+     "say": "the pull box stretch and the box fill questions",
+     "quiz": true,
+     "after": true,
+     "vsay": "the last 23 minutes of the box fill video: pull boxes",
+     "video": [
+      {
+       "id": "23EPUnit2",
+       "from": 3200,
+       "to": 4831,
+       "say": "Pull boxes: 8× for a straight pull, 6× for angle and U pulls, the distance between raceways holding the same conductor"
+      }
+     ],
+     "steps": [
+      "The video teaches the pull box ones: 8 × the largest raceway for a straight pull; 6 × the largest plus the others in the row for angle and U pulls."
+     ]
+    },
+    {
      "day": "2026-11-24",
      "from": "Tue Nov 24",
      "say": "the 14-minute series-parallel video",
@@ -2291,33 +2328,13 @@
      ],
      "steps": [
       "Moved off Tue Nov 24 to make room there. In the book: Exam Prep p.71–72 (printed 51–52), Unit 16."
-     ]
-    },
-    {
-     "day": "2026-11-28",
-     "from": "Sat Nov 28",
-     "say": "the power, power loss and power factor questions from the theory night that was not sat",
-     "quiz": true,
-     "steps": [
-      "You watched the power and power factor video on Tue Nov 24 and its questions never came, which is why these formulas were gone on Sim #4. Three formulas, nineteen questions.",
-      "Power: watts = volts × amperes. A 20 A heater at 240 V: 240 × 20 = 4,800 W.",
-      "Power lost in a wire or at a terminal = I × I × R. 10 A through 0.5 Ω: 10 × 10 × 0.5 = 50 W. Twice the current is four times the loss, which Mike's key calls 400 percent.",
-      "Power factor = watts ÷ VA, and VA = volts × amperes. A 180 W load drawing 2 A at 120 V: 180 ÷ 240 = 0.75, so 75%.",
-      "Turned around: VA = watts ÷ power factor (90 W at 75% is 120 VA; the VA is never smaller than the watts), and watts = VA × power factor (120 V × 10 A at 80% is 960 W). 20 kVA is 20,000 VA. Unity power factor is 100%."
-     ]
-    },
-    {
-     "day": "2026-11-19",
-     "from": "Thu Nov 19",
-     "say": "the box fill questions",
-     "quiz": true,
-     "steps": [
-      "Friday's box fill video teaches the pull box ones: 8 × the largest raceway for a straight pull; 6 × the largest plus the others in the row for angle and U pulls."
-     ]
+     ],
+     "after": true
     }
    ],
    "drill_at": "2026-12-16",
-   "minutes_real": 150
+   "lead": "Friday's card and today's in one day, in the order that counts most on the exam. Take ten minutes off every hour and eat a real meal. Stop by 8 pm, whatever is left, and sleep: benchmark 1 is at 1 pm tomorrow.",
+   "minutes_real": 297
   },
   {
    "day": "2026-12-03",
@@ -2992,7 +3009,7 @@
     "Start at 1 pm, the hour of the real exam (9 am if the afternoon is taken). 3½ hours on the clock, 2020 code book only, phone face down. Silence, and nothing to eat or drink at the desk: PSI's room allows neither. No scheduled break; the clock runs if you leave the room.",
     "First pass, done by the 140-minute mark: answer all 70. Any answer you did not check in the book, tap ⚑ under it and keep moving. Past 3 minutes on one question: best guess, tap ⚑, next. Never leave a blank.",
     "Second pass, the last 70 minutes: tap Second pass at the top. It shows only what you marked. Open the book on each one, code lookups first, calculations after. Tap ⚑ again when the book agrees with your answer.",
-    "Do not grade while the clock has time and marks are left. Sim #2 was 46 of 70, three short of passing, graded with 45 minutes unused. 16 of its 23 wrong answers were given in under two minutes.",
+    "Do not grade while the clock has time. Sim #4 was graded with 30 minutes left, and 10 of its 16 misses were not on your sticky note: use ⚑, not a note. Time left after the second pass goes to redoing every theory calculation, power and power factor first.",
     "After grading, read every miss and press Rewatch where it offers one. Mike writes to the 2023 code and your exam is the 2020: a miss on a rule that changed between them says so. Review stops at 60 min; the redo nights bring the misses back."
    ],
    "video": [],
@@ -3881,6 +3898,6 @@
   "2026-12-15": "2026-12-18",
   "2026-12-16": "2026-12-19"
  },
- "checked": "Plan checked Dec 3: every weeknight from Nov 20 fits 1 h 45 and every Saturday 2 h 05 at the pace you really watch (45 minutes more on Dec 3 to 5, with no gym first), every count and minute shown is the real one, every problem a night asks for is written on its card, page ranges match the books' contents, no quiz asks ahead of its video, and the two benchmarks hold no question seen before.",
+ "checked": "Plan checked Dec 5: every weeknight from Nov 20 fits 1 h 45 and every Saturday 2 h 05 at the pace you really watch (45 minutes more on Dec 3 to 5, with no gym first), every count and minute shown is the real one, every problem a night asks for is written on its card, page ranges match the books' contents, no quiz asks ahead of its video, and the two benchmarks hold no question seen before.",
  "pace": 1.2
 }

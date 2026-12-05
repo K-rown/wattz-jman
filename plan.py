@@ -1009,6 +1009,38 @@ DAY["2026-11-18"]["drill_at"] = "unsat"; del _sa["drills_in"]
 _sa["steps"] = [s for s in _sa["steps"] if not s.startswith("The Art 110 drill")]
 DAY["2026-11-19"]["carried_to"] = "2026-12-02"
 
+# 20. Sat Dec 5, noon: Friday was not sat, and today is a whole day ("Today can be an ultra study day... I have a sim
+#     exam tomorrow, prep me for my best score yet"). Friday's card joins today's and no night moves: about five hours
+#     of work from 12:30, in the order that counts most on the 70: the power questions first (four of Sim #4's six
+#     theory misses), Thursday's conductor sizing problems and questions, Art 240 and the end of Unit 3 with their 15,
+#     the motors night itself, then the pull box stretch with the box fill questions, the series-parallel video last.
+#     ULTRA is today's cap. A carry may now hold problems (work), ★ lists and pages, steps for its video row (vsteps),
+#     and come after the day's own rows (after). Sunday's sim card says what Sim #4 showed about the last 30 minutes.
+ULTRA = {"2026-12-05": 300}
+_fr, _sa, _th3 = DAY["2026-12-01"], DAY["2026-12-02"], DAY["2026-11-30"]
+assert [c["day"] for c in _fr["carry"]] == ["2026-11-30", "2026-11-19"] and [c["day"] for c in _sa["carry"]] == ["2026-11-24", "2026-11-28", "2026-11-19"]
+assert len(_fr["work"]) == 4 and _fr["quiz"] == {"key": "Exam_Prep_Unit_3", "from": 64, "to": 78} and _fr["stars"] == ["23UNEC1Article240"]
+_csq, _bxv = _fr.pop("carry")
+_sp, _pw, _bxq = _sa["carry"]
+_csw = {"day": "2026-11-30", "from": "Thu Dec 3", "wsay": "its %d conductor sizing problems" % len(_fr["work"]), "work": _fr["work"],
+        "steps": [_th3["steps"][0].split(" In the 2020 book")[0] + " Work each one before you open its answer."]}
+_csq = dict(_csq, steps=["You watched its video Thursday. Table 310.16 and its correction and adjustment tables open, the same method as the problems."])
+_f240 = {"day": "2026-12-01", "from": "Fri Dec 4", "say": "Art 240 and the end of Unit 3, and its 15 questions", "quiz": True,
+         "vsay": "Art 240 from 240.4(G), then the end of Unit 3: feeders and the tap rules", "video": _fr["video"],
+         "stars": _fr["stars"], "pages": _fr["pages"], "vsteps": list(_fr["steps"]), "steps": []}
+_box = {"day": "2026-11-19", "from": "Thu Nov 19", "say": "the pull box stretch and the box fill questions", "quiz": True, "after": True,
+        "vsay": _bxv["vsay"], "video": _bxv["video"],
+        "steps": ["The video teaches the pull box ones: 8 × the largest raceway for a straight pull; 6 × the largest plus the others in the row for angle and U pulls."]}
+_sa["carry"] = [_pw, _csw, _csq, _f240, _box, dict(_sp, after=True)]
+_fr["video"] = []; _fr["work"] = []; _fr["stars"] = []; _fr["pages"] = []; _fr["steps"] = []
+_fr["quiz_away"] = True; _fr["carried_to"] = "2026-12-02"
+_th3["carried_to"] = "2026-12-02"
+_sa["title"] = "Friday and Saturday · power, conductor sizing, Art 240, motors, box fill"
+_sa["lead"] = "Friday's card and today's in one day, in the order that counts most on the exam. Take ten minutes off every hour and eat a real meal. Stop by 8 pm, whatever is left, and sleep: benchmark 1 is at 1 pm tomorrow."
+_b1 = DAY["2026-12-06"]
+_i = next(i for i, s in enumerate(_b1["steps"]) if s.startswith("Do not grade while the clock"))
+_b1["steps"] = list(_b1["steps"]); _b1["steps"][_i] = "Do not grade while the clock has time. Sim #4 was graded with 30 minutes left, and 10 of its 16 misses were not on your sticky note: use ⚑, not a note. Time left after the second pass goes to redoing every theory calculation, power and power factor first."
+
 CROSSWALK = [
     ("220.41 dwelling general lighting", "220.14(J)"), ("Table 220.42(A) lighting unit loads", "Table 220.12"),
     ("220.42(B) energy-code exception", "220.12 Exception"), ("220.43 office receptacle load", "220.14(K)"),
@@ -1094,6 +1126,7 @@ def night_minutes(d):
     t += sum(count(DAY[x]["drill"]) * MIN_Q for x in d.get("drills_in", []))
     for c in d.get("carry", []):
         t += sum(v["to"] - v["from"] for v in c.get("video", [])) / 60 / PACE
+        t += sum(w.get("min", 2) for w in c.get("work", []))
         if c.get("quiz"): t += count(DAY[c["day"]]["quiz"]) * DAY[c["day"]].get("minq", MIN_Q)
     if d.get("redo"): t += d.get("redo_max", 40) * MIN_Q
     if d.get("drill_note"): t += 20
@@ -1131,6 +1164,7 @@ for d in days:
         wd = dt.date.fromisoformat(DRAWN[d["day"]]).weekday()
         cap = TAPER if d["kind"] == "taper" else SATURDAY if wd == 5 else WEEKNIGHT
         if DRAWN[d["day"]] in GYM_OFF: cap += 45   # no gym before it: he starts near 5:30
+        cap = ULTRA.get(DRAWN[d["day"]], cap)   # a whole day, from noon
         if t > cap: bad.append((d["day"], "night is %d min at his pace, over %d" % (t, cap)))
         if d["kind"] == "study" and wd < 5 and d["video"] and d.get("drill") and not d.get("drill_at") and DRAWN[d["day"]] not in GYM_OFF: bad.append((d["day"], "a lookup drill on a weeknight that has a video"))
         m = INVISIBLE.search(" ".join(list(d.get("steps", [])) + [d.get("what") or ""]))
