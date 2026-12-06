@@ -1062,6 +1062,19 @@ _pw["steps"] = [_pw["steps"][0],
     "Power factor is a mug of beer: the beer is the watts, the foam is not, the whole mug is the VA. Power factor = beer ÷ mug = watts ÷ VA, and VA is volts × amperes (the name says it). A 180 W load drawing 2 A at 120 V: 180 ÷ 240 = 0.75, so 75%.",
     "The mug is never smaller than the beer. Turned around: VA = watts ÷ power factor (90 W at 75% is 120 VA), and watts = VA × power factor (120 V × 10 A at 80% is 960 W). 20 kVA is 20,000 VA. Unity power factor is 100%: no foam."]
 
+# 23. Sat Dec 5, 7:30 pm, at the shop: "make the most effective use possible of my hour or two, even a custom video to
+#     hone in the formulas". Watching is what did not stick; doing does. Row 4 is a formula sprint: fifteen problems
+#     the page makes up fresh each run (Ohm's law, PIE, I squared R, the beer mug, three-phase current), checked as he
+#     answers and worked out under each. Tonight is rows 1-4, 80 minutes, then sleep.
+_sprint = {"day": "2026-12-02", "from": "tonight", "sprint": 15, "sprint_min": 12,
+           "steps": ["Fifteen problems on the formulas that keep leaving: Ohm's law, PIE, twinkle, the beer mug, three-phase current. New numbers every time. Calculator out, type the answer, press Check; each one is worked out after you answer."]}
+assert [c.get("day") for c in _sa["carry"][:3]] == ["2026-11-28", "2026-11-30", "2026-11-30"]
+_sa["carry"] = _sa["carry"][:3] + [_sprint] + _sa["carry"][3:]
+_sa["tonight_n"] = 4
+_sa["lead"] = "Tonight is rows 1 to 4: questions on what you have already watched, then a formula sprint. Then stop and sleep: benchmark 1 is at 1 pm tomorrow."
+_sa["later"] = "Not tonight. Rows 5 to 11 get their own nights this week, after the sim."
+ULTRA["2026-12-05"] = 310   # the card holds 309 minutes; tonight is its first 80, the rest is re-cut after the benchmark
+
 CROSSWALK = [
     ("220.41 dwelling general lighting", "220.14(J)"), ("Table 220.42(A) lighting unit loads", "Table 220.12"),
     ("220.42(B) energy-code exception", "220.12 Exception"), ("220.43 office receptacle load", "220.14(K)"),
@@ -1148,6 +1161,7 @@ def night_minutes(d):
     for c in d.get("carry", []):
         t += sum(v["to"] - v["from"] for v in c.get("video", [])) / 60 / PACE
         t += sum(w.get("min", 2) for w in c.get("work", []))
+        t += c.get("sprint_min", 0)
         if c.get("quiz"): t += count(DAY[c["day"]]["quiz"]) * DAY[c["day"]].get("minq", MIN_Q)
     if d.get("redo"): t += d.get("redo_max", 40) * MIN_Q
     if d.get("drill_note"): t += 20

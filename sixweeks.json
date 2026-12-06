@@ -2258,6 +2258,15 @@
      ]
     },
     {
+     "day": "2026-12-02",
+     "from": "tonight",
+     "sprint": 15,
+     "sprint_min": 12,
+     "steps": [
+      "Fifteen problems on the formulas that keep leaving: Ohm's law, PIE, twinkle, the beer mug, three-phase current. New numbers every time. Calculator out, type the answer, press Check; each one is worked out after you answer."
+     ]
+    },
+    {
      "day": "2026-12-01",
      "from": "Fri Dec 4",
      "say": "Art 240 and the end of Unit 3, and its 15 questions",
@@ -2333,10 +2342,10 @@
     }
    ],
    "drill_at": "2026-12-16",
-   "lead": "Tonight is rows 1 to 3 only: questions on what you have already watched. Then stop and sleep: benchmark 1 is at 1 pm tomorrow.",
-   "tonight_n": 3,
-   "later": "Not tonight. Rows 4 to 10 get their own nights this week, after the sim.",
-   "minutes_real": 297
+   "lead": "Tonight is rows 1 to 4: questions on what you have already watched, then a formula sprint. Then stop and sleep: benchmark 1 is at 1 pm tomorrow.",
+   "tonight_n": 4,
+   "later": "Not tonight. Rows 5 to 11 get their own nights this week, after the sim.",
+   "minutes_real": 309
   },
   {
    "day": "2026-12-03",
