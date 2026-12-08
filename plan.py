@@ -1089,9 +1089,8 @@ _f240s, _boxs, _sps = _sa["carry"][4:7]
 assert [_f240s["day"], _boxs["day"], _sps["day"]] == ["2026-12-01", "2026-11-19", "2026-11-24"]
 assert _sa["quiz"] == {"key": "Exam_Prep_Unit_4", "from": 1, "to": 19}
 assert _m240.get("drills_in") == ["2026-11-25"] and _rnew.get("drills_in") == ["2026-11-30", "2026-11-16"]
-GYM_OFF.add("2026-12-07")
-_mo["carry"] = [{"day": "2026-12-02", "from": "Sat Dec 5", "say": "the motor full-load current and conductor questions", "quiz": True,
-                 "steps": ["These come before tonight's video. Code book open at the back of Article 430.",
+_u4a = [{"day": "2026-12-02", "from": "Sat Dec 5", "say": "the motor full-load current and conductor questions", "quiz": True,
+                 "steps": ["Code book open at the back of Article 430.",
                            "Full-load current (FLC) comes from the tables, never the nameplate: Table 430.247 for dc, 430.248 for single-phase, 430.250 for three-phase. Find the horsepower row, then the column for the voltage.",
                            "The branch-circuit conductor is 125% of the table FLC (430.22), then Table 310.16. Terminals rated 75°C: the 75°C column. No terminal rating given: the 60°C column (110.14(C)(1)). A 5 hp, 230 V, three-phase motor: 15.2 A × 1.25 = 19 A; no rating given, so 60°C: 12 AWG (20 A).",
                            "A motor that is not on continuous duty (430.22(E)): Table 430.22(E) gives a percent of the nameplate amps, by its duty and its minutes. That one starts from the nameplate, not the table."]}]
@@ -1100,8 +1099,12 @@ _mo["work"] = list(_mo.get("work", [])) + [
      "a": "12.5 A. Work out to wire, and the wire always gives more, so divide: 10 × 746 = 7,460 W ÷ 0.85 = 8,776 ÷ 0.88 = 9,973 VA ÷ (460 × 1.732 = 797) = 12.5 A. Benchmark 1 Q10 and Q19 were this, and both multiplied.", "min": 2},
     {"q": "The same motor. What current do you size its branch-circuit conductors from, and what size is that?",
      "a": "The table, not the nameplate: Table 430.250, 10 hp at 460 V = 14 A. × 1.25 = 17.5 A (430.22). The nameplate's 12.5 A is used only for the overloads (430.32).", "min": 2}]
-_mo["lead"] = "Row 1 is the motor questions from Saturday, taught in its steps; then tonight's video."
-_sa["carried_to"] = "2026-12-03"
+# Mon Dec 7, 6 pm: "I'm going to the gym tonight though!" Tonight stays as written, with the two problems; the
+# motor FLC questions go to Saturday Dec 12, ahead of its raceway fill video, for fewer misses redone there.
+_sat12 = DAY["2026-12-09"]
+_sat12["carry"] = _u4a + list(_sat12.get("carry", []))
+_sat12["redo_max"] = 16
+_sa["carried_to"] = "2026-12-09"
 # Wed Dec 9: series-parallel with the theory misses
 _thv["carry"] = list(_thv.get("carry", [])) + [dict(_sps, after=False, steps=["In the book: Exam Prep p.71–72 (printed 51–52), Unit 16."])]
 _thv["redo_max"] -= 8

@@ -2345,7 +2345,7 @@
    "lead": "Tonight is rows 1 to 4: questions on what you have already watched, then a formula sprint. Then stop and sleep: benchmark 1 is at 1 pm tomorrow.",
    "tonight_n": 4,
    "later": "Not tonight. Rows 5 to 11 get their own nights this week, after the sim.",
-   "carried_to": "2026-12-03",
+   "carried_to": "2026-12-09",
    "minutes_real": 309
   },
   {
@@ -2454,22 +2454,7 @@
     }
    ],
    "drill_at": "2026-12-15",
-   "carry": [
-    {
-     "day": "2026-12-02",
-     "from": "Sat Dec 5",
-     "say": "the motor full-load current and conductor questions",
-     "quiz": true,
-     "steps": [
-      "These come before tonight's video. Code book open at the back of Article 430.",
-      "Full-load current (FLC) comes from the tables, never the nameplate: Table 430.247 for dc, 430.248 for single-phase, 430.250 for three-phase. Find the horsepower row, then the column for the voltage.",
-      "The branch-circuit conductor is 125% of the table FLC (430.22), then Table 310.16. Terminals rated 75°C: the 75°C column. No terminal rating given: the 60°C column (110.14(C)(1)). A 5 hp, 230 V, three-phase motor: 15.2 A × 1.25 = 19 A; no rating given, so 60°C: 12 AWG (20 A).",
-      "A motor that is not on continuous duty (430.22(E)): Table 430.22(E) gives a percent of the nameplate amps, by its duty and its minutes. That one starts from the nameplate, not the table."
-     ]
-    }
-   ],
-   "lead": "Row 1 is the motor questions from Saturday, taught in its steps; then tonight's video.",
-   "minutes_real": 128
+   "minutes_real": 100
   },
   {
    "day": "2026-12-04",
@@ -3203,8 +3188,20 @@
      "min": 3
     }
    ],
-   "redo_max": 26,
+   "redo_max": 16,
    "carry": [
+    {
+     "day": "2026-12-02",
+     "from": "Sat Dec 5",
+     "say": "the motor full-load current and conductor questions",
+     "quiz": true,
+     "steps": [
+      "Code book open at the back of Article 430.",
+      "Full-load current (FLC) comes from the tables, never the nameplate: Table 430.247 for dc, 430.248 for single-phase, 430.250 for three-phase. Find the horsepower row, then the column for the voltage.",
+      "The branch-circuit conductor is 125% of the table FLC (430.22), then Table 310.16. Terminals rated 75°C: the 75°C column. No terminal rating given: the 60°C column (110.14(C)(1)). A 5 hp, 230 V, three-phase motor: 15.2 A × 1.25 = 19 A; no rating given, so 60°C: 12 AWG (20 A).",
+      "A motor that is not on continuous duty (430.22(E)): Table 430.22(E) gives a percent of the nameplate amps, by its duty and its minutes. That one starts from the nameplate, not the table."
+     ]
+    },
     {
      "day": "2026-11-25",
      "from": "Tue Dec 1",
@@ -3232,7 +3229,7 @@
      ]
     }
    ],
-   "minutes_real": 110
+   "minutes_real": 124
   },
   {
    "day": "2026-12-10",
