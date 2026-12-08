@@ -1096,7 +1096,7 @@
      "min": 3
     }
    ],
-   "drill_at": "2026-12-07",
+   "drill_at": "unsat",
    "carried_to": "2026-12-08",
    "minutes_real": 85
   },
@@ -2426,23 +2426,6 @@
    "stars": [],
    "work": [
     {
-     "q": "A motor's nameplate reads 24 A, service factor 1.15. What is the largest overload setting?",
-     "a": "30 A. 430.32(A)(1): service factor 1.15 or more, 125% of the nameplate current. 24 × 1.25 = 30. Overloads are the one place the nameplate is used."
-    },
-    {
-     "q": "A 10 hp, 208 V, three-phase motor (FLC 30.8 A). What size inverse time breaker?",
-     "a": "80 A. Table 430.52: inverse time breaker, 250%. 30.8 × 2.5 = 77 A. That is not a standard size, so 430.52(C)(1) Exception 1 allows the next size up in 240.6(A): 80 A.",
-     "min": 3
-    },
-    {
-     "q": "The same motor on that 80 A breaker. What size copper equipment grounding conductor?",
-     "a": "8 AWG. Table 250.122, by the breaker: 80 A is over the 60 A row, so use the 100 A row."
-    },
-    {
-     "q": "The same motor on dual-element time-delay fuses instead. What size?",
-     "a": "60 A. Table 430.52: dual-element fuse, 175%. 30.8 × 1.75 = 53.9 A; next size up, 60 A."
-    },
-    {
      "q": "A 10 hp, 460 V, three-phase motor, 85% efficient, 88% power factor. What does its nameplate read, in amperes?",
      "a": "12.5 A. Work out to wire, and the wire always gives more, so divide: 10 × 746 = 7,460 W ÷ 0.85 = 8,776 ÷ 0.88 = 9,973 VA ÷ (460 × 1.732 = 797) = 12.5 A. Benchmark 1 Q10 and Q19 were this, and both multiplied.",
      "min": 2
@@ -2454,7 +2437,9 @@
     }
    ],
    "drill_at": "2026-12-15",
-   "minutes_real": 100
+   "quiz_away": true,
+   "lead": "Tonight is about an hour: the video, then the two problems under it. Its other four problems and its 20 questions are on Thursday's card.",
+   "minutes_real": 61
   },
   {
    "day": "2026-12-04",
@@ -3073,13 +3058,48 @@
    "video": [],
    "stars": [],
    "pages": [],
-   "drills_in": [
-    "2026-11-20"
-   ],
    "minq": 2,
-   "redo_max": 26,
+   "redo_max": 14,
    "redo_sort": "new",
-   "minutes_real": 102
+   "carry": [
+    {
+     "day": "2026-12-03",
+     "from": "Mon Dec 7",
+     "wsay": "the 4 motor sizing problems from Monday's video",
+     "work": [
+      {
+       "q": "A motor's nameplate reads 24 A, service factor 1.15. What is the largest overload setting?",
+       "a": "30 A. 430.32(A)(1): service factor 1.15 or more, 125% of the nameplate current. 24 × 1.25 = 30. Overloads are the one place the nameplate is used."
+      },
+      {
+       "q": "A 10 hp, 208 V, three-phase motor (FLC 30.8 A). What size inverse time breaker?",
+       "a": "80 A. Table 430.52: inverse time breaker, 250%. 30.8 × 2.5 = 77 A. That is not a standard size, so 430.52(C)(1) Exception 1 allows the next size up in 240.6(A): 80 A.",
+       "min": 3
+      },
+      {
+       "q": "The same motor on that 80 A breaker. What size copper equipment grounding conductor?",
+       "a": "8 AWG. Table 250.122, by the breaker: 80 A is over the 60 A row, so use the 100 A row."
+      },
+      {
+       "q": "The same motor on dual-element time-delay fuses instead. What size?",
+       "a": "60 A. Table 430.52: dual-element fuse, 175%. 30.8 × 1.75 = 53.9 A; next size up, 60 A."
+      }
+     ],
+     "steps": [
+      "Overloads go by the nameplate (430.32). The breaker or fuse goes by the table FLC and Table 430.52, and 430.52(C)(1) Exception 1 allows the next size up. The EGC goes by the breaker (Table 250.122). Work each one before you open its answer."
+     ]
+    },
+    {
+     "day": "2026-12-03",
+     "from": "Mon Dec 7",
+     "say": "the 20 questions on Monday's motors video",
+     "quiz": true,
+     "steps": [
+      "The video you watched Monday: overloads by the nameplate, the breaker by the table FLC and Table 430.52, the EGC by Table 250.122."
+     ]
+    }
+   ],
+   "minutes_real": 100
   },
   {
    "day": "2026-12-08",

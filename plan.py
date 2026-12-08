@@ -1119,6 +1119,21 @@ del _rnew["drills_in"]
 _rnew["redo_max"] = 5
 _rnew["carry"] = list(_rnew.get("carry", [])) + [dict(_boxs, after=False, **{"from": "Sat Dec 5"})]
 
+# 25. Mon Dec 7, 6:15 pm: "I can only spare like an hour tonight." Tonight is the video and the two problems on the
+#     benchmark's motor misses. The video's four sizing problems and its 20 questions go to Thu Dec 10, the night of
+#     all the sim misses, ahead of them; its lookup drill gives way and fewer misses are redone.
+_m10 = DAY["2026-12-07"]
+assert _m10.get("drills_in") == ["2026-11-20"] and len(_mo["work"]) == 6
+_mw = {"day": "2026-12-03", "from": "Mon Dec 7", "wsay": "the 4 motor sizing problems from Monday's video", "work": _mo["work"][:4],
+       "steps": [_mo["steps"][0] + " Work each one before you open its answer."]}
+_mq = {"day": "2026-12-03", "from": "Mon Dec 7", "say": "the 20 questions on Monday's motors video", "quiz": True,
+       "steps": ["The video you watched Monday: overloads by the nameplate, the breaker by the table FLC and Table 430.52, the EGC by Table 250.122."]}
+_mo["work"] = _mo["work"][4:]; _mo["quiz_away"] = True
+_mo["lead"] = "Tonight is about an hour: the video, then the two problems under it. Its other four problems and its 20 questions are on Thursday's card."
+DAY["2026-11-20"]["drill_at"] = "unsat"; del _m10["drills_in"]
+_m10["carry"] = [_mw, _mq] + list(_m10.get("carry", []))
+_m10["redo_max"] = 14
+
 CROSSWALK = [
     ("220.41 dwelling general lighting", "220.14(J)"), ("Table 220.42(A) lighting unit loads", "Table 220.12"),
     ("220.42(B) energy-code exception", "220.12 Exception"), ("220.43 office receptacle load", "220.14(K)"),
