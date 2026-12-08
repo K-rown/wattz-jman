@@ -1075,6 +1075,47 @@ _sa["lead"] = "Tonight is rows 1 to 4: questions on what you have already watche
 _sa["later"] = "Not tonight. Rows 5 to 11 get their own nights this week, after the sim."
 ULTRA["2026-12-05"] = 310   # the card holds 309 minutes; tonight is its first 80, the rest is re-cut after the benchmark
 
+# 24. Mon Dec 7, at the shop after benchmark 1 (55/70, theory 12/20): "update the card then". Saturday's rows 5-11
+#     were never sat. They go where they fit, and lookup drills give way first:
+#     - tonight (no gym, at the shop early, so GYM_OFF): the motor FLC and conductor questions (Unit 4 Q1-19) come
+#       first, taught in the steps (the tables and 430.22 are lookups he already does), then the night as written;
+#       two problems on the sim's motor misses (nameplate amps by calculation against the table FLC for sizing);
+#     - Wed Dec 9, the theory night: the series-parallel video, for six fewer misses redone;
+#     - Mon Dec 14, the 240/430/440 night: the rest of Art 240 and the end of Unit 3 with its 15 questions, in place
+#       of its lookup drill and its twenty code-wide questions;
+#     - Thu Dec 17: the pull box stretch with the box fill questions, in place of its two lookup drills.
+_mo, _thv, _m240, _rnew = DAY["2026-12-03"], DAY["2026-12-05"], DAY["2026-12-10"], DAY["2026-12-14"]
+_f240s, _boxs, _sps = _sa["carry"][4:7]
+assert [_f240s["day"], _boxs["day"], _sps["day"]] == ["2026-12-01", "2026-11-19", "2026-11-24"]
+assert _sa["quiz"] == {"key": "Exam_Prep_Unit_4", "from": 1, "to": 19}
+assert _m240.get("drills_in") == ["2026-11-25"] and _rnew.get("drills_in") == ["2026-11-30", "2026-11-16"]
+GYM_OFF.add("2026-12-07")
+_mo["carry"] = [{"day": "2026-12-02", "from": "Sat Dec 5", "say": "the motor full-load current and conductor questions", "quiz": True,
+                 "steps": ["These come before tonight's video. Code book open at the back of Article 430.",
+                           "Full-load current (FLC) comes from the tables, never the nameplate: Table 430.247 for dc, 430.248 for single-phase, 430.250 for three-phase. Find the horsepower row, then the column for the voltage.",
+                           "The branch-circuit conductor is 125% of the table FLC (430.22), then Table 310.16. Terminals rated 75°C: the 75°C column. No terminal rating given: the 60°C column (110.14(C)(1)). A 5 hp, 230 V, three-phase motor: 15.2 A × 1.25 = 19 A; no rating given, so 60°C: 12 AWG (20 A).",
+                           "A motor that is not on continuous duty (430.22(E)): Table 430.22(E) gives a percent of the nameplate amps, by its duty and its minutes. That one starts from the nameplate, not the table."]}]
+_mo["work"] = list(_mo.get("work", [])) + [
+    {"q": "A 10 hp, 460 V, three-phase motor, 85% efficient, 88% power factor. What does its nameplate read, in amperes?",
+     "a": "12.5 A. Work out to wire, and the wire always gives more, so divide: 10 × 746 = 7,460 W ÷ 0.85 = 8,776 ÷ 0.88 = 9,973 VA ÷ (460 × 1.732 = 797) = 12.5 A. Benchmark 1 Q10 and Q19 were this, and both multiplied.", "min": 2},
+    {"q": "The same motor. What current do you size its branch-circuit conductors from, and what size is that?",
+     "a": "The table, not the nameplate: Table 430.250, 10 hp at 460 V = 14 A. × 1.25 = 17.5 A (430.22). The nameplate's 12.5 A is used only for the overloads (430.32).", "min": 2}]
+_mo["lead"] = "Row 1 is the motor questions from Saturday, taught in its steps; then tonight's video."
+_sa["carried_to"] = "2026-12-03"
+# Wed Dec 9: series-parallel with the theory misses
+_thv["carry"] = list(_thv.get("carry", [])) + [dict(_sps, after=False, steps=["In the book: Exam Prep p.71–72 (printed 51–52), Unit 16."])]
+_thv["redo_max"] -= 8
+# Mon Dec 14: Art 240's rest and the end of Unit 3
+DAY["2026-11-25"]["drill_at"] = "unsat"; del _m240["drills_in"]
+_m240["quiz_away"] = True
+_m240["redo_max"] = 8   # its 240/430/440 misses, fewer: the untaught rest of Art 240 counts for more
+_m240["carry"] = list(_m240.get("carry", [])) + [dict(_f240s, **{"from": "Sat Dec 5"})]
+# Thu Dec 17: pull boxes and the box fill questions
+for _x in _rnew["drills_in"]: DAY[_x]["drill_at"] = "unsat"
+del _rnew["drills_in"]
+_rnew["redo_max"] = 5
+_rnew["carry"] = list(_rnew.get("carry", [])) + [dict(_boxs, after=False, **{"from": "Sat Dec 5"})]
+
 CROSSWALK = [
     ("220.41 dwelling general lighting", "220.14(J)"), ("Table 220.42(A) lighting unit loads", "Table 220.12"),
     ("220.42(B) energy-code exception", "220.12 Exception"), ("220.43 office receptacle load", "220.14(K)"),

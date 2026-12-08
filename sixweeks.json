@@ -777,7 +777,7 @@
      "a": "4 AWG copper. Table 250.66, aluminum column: 4/0 or 250 kcmil."
     }
    ],
-   "drill_at": "2026-12-14",
+   "drill_at": "unsat",
    "minutes_real": 112
   },
   {
@@ -1516,7 +1516,7 @@
    },
    "stars": [],
    "work": [],
-   "drill_at": "2026-12-10",
+   "drill_at": "unsat",
    "not_before": "2026-11-30",
    "carry": [
     {
@@ -2072,7 +2072,7 @@
     "23UNEC1Article310"
    ],
    "work": [],
-   "drill_at": "2026-12-14",
+   "drill_at": "unsat",
    "quiz_away": true,
    "carried_to": "2026-12-02",
    "minutes_real": 62
@@ -2345,6 +2345,7 @@
    "lead": "Tonight is rows 1 to 4: questions on what you have already watched, then a formula sprint. Then stop and sleep: benchmark 1 is at 1 pm tomorrow.",
    "tonight_n": 4,
    "later": "Not tonight. Rows 5 to 11 get their own nights this week, after the sim.",
+   "carried_to": "2026-12-03",
    "minutes_real": 309
   },
   {
@@ -2440,10 +2441,35 @@
     {
      "q": "The same motor on dual-element time-delay fuses instead. What size?",
      "a": "60 A. Table 430.52: dual-element fuse, 175%. 30.8 × 1.75 = 53.9 A; next size up, 60 A."
+    },
+    {
+     "q": "A 10 hp, 460 V, three-phase motor, 85% efficient, 88% power factor. What does its nameplate read, in amperes?",
+     "a": "12.5 A. Work out to wire, and the wire always gives more, so divide: 10 × 746 = 7,460 W ÷ 0.85 = 8,776 ÷ 0.88 = 9,973 VA ÷ (460 × 1.732 = 797) = 12.5 A. Benchmark 1 Q10 and Q19 were this, and both multiplied.",
+     "min": 2
+    },
+    {
+     "q": "The same motor. What current do you size its branch-circuit conductors from, and what size is that?",
+     "a": "The table, not the nameplate: Table 430.250, 10 hp at 460 V = 14 A. × 1.25 = 17.5 A (430.22). The nameplate's 12.5 A is used only for the overloads (430.32).",
+     "min": 2
     }
    ],
    "drill_at": "2026-12-15",
-   "minutes_real": 96
+   "carry": [
+    {
+     "day": "2026-12-02",
+     "from": "Sat Dec 5",
+     "say": "the motor full-load current and conductor questions",
+     "quiz": true,
+     "steps": [
+      "These come before tonight's video. Code book open at the back of Article 430.",
+      "Full-load current (FLC) comes from the tables, never the nameplate: Table 430.247 for dc, 430.248 for single-phase, 430.250 for three-phase. Find the horsepower row, then the column for the voltage.",
+      "The branch-circuit conductor is 125% of the table FLC (430.22), then Table 310.16. Terminals rated 75°C: the 75°C column. No terminal rating given: the 60°C column (110.14(C)(1)). A 5 hp, 230 V, three-phase motor: 15.2 A × 1.25 = 19 A; no rating given, so 60°C: 12 AWG (20 A).",
+      "A motor that is not on continuous duty (430.22(E)): Table 430.22(E) gives a percent of the nameplate amps, by its duty and its minutes. That one starts from the nameplate, not the table."
+     ]
+    }
+   ],
+   "lead": "Row 1 is the motor questions from Saturday, taught in its steps; then tonight's video.",
+   "minutes_real": 128
   },
   {
    "day": "2026-12-04",
@@ -2648,9 +2674,27 @@
       "Keep from it: a 4:1 transformer divides the voltage by 4 and multiplies the current by 4. Current = VA ÷ volts, and VA ÷ (volts × 1.732) for three-phase.",
       "In the book: Exam Prep p.111–116 (printed 91–96), Unit 24."
      ]
+    },
+    {
+     "day": "2026-11-24",
+     "from": "Tue Nov 24",
+     "say": "the 14-minute series-parallel video",
+     "vsay": "series-parallel circuits",
+     "video": [
+      {
+       "id": "ETC6U16",
+       "from": 0,
+       "to": 841,
+       "say": "Unit 16 series-parallel circuits"
+      }
+     ],
+     "steps": [
+      "In the book: Exam Prep p.71–72 (printed 51–52), Unit 16."
+     ],
+     "after": false
     }
    ],
-   "redo_max": 25,
+   "redo_max": 17,
    "drill_at": "2026-12-21",
    "minutes_real": 104
   },
@@ -3212,12 +3256,49 @@
      "min": 7
     }
    ],
-   "drills_in": [
-    "2026-11-25"
-   ],
    "minq": 2,
-   "redo_max": 22,
-   "minutes_real": 102
+   "redo_max": 8,
+   "quiz_away": true,
+   "carry": [
+    {
+     "day": "2026-12-01",
+     "from": "Sat Dec 5",
+     "say": "Art 240 and the end of Unit 3, and its 15 questions",
+     "quiz": true,
+     "vsay": "Art 240 from 240.4(G), then the end of Unit 3: feeders and the tap rules",
+     "video": [
+      {
+       "id": "23UNEC1Article240",
+       "from": 1200,
+       "to": 2657,
+       "say": "Art 240 from 240.4(G): 240.15, 240.21 taps, 240.22, 240.24, 240.33, 240.81"
+      },
+      {
+       "id": "23EPUnit3edit",
+       "from": 6380,
+       "to": 8862,
+       "say": "Unit 3, the end: 215.2, 215.3, the tap rules of 240.21(B)"
+      }
+     ],
+     "stars": [
+      "23UNEC1Article240"
+     ],
+     "pages": [
+      {
+       "book": "NEC Vol 1",
+       "printed": "223–246",
+       "viewer": "243–266",
+       "what": "Art 240",
+       "url": "https://www.mikeholt.com/checkout/#/account/digital-books/book-viewer/23UNEC1-DB/5392"
+      }
+     ],
+     "vsteps": [
+      "Memorize 240.6(A). Highlight the whole article (240.1 to 240.4(D) were on Thursday's video) from its ★ list; 240.4(B), 240.4(D), 240.21(B) and (C), 240.24 first."
+     ],
+     "steps": []
+    }
+   ],
+   "minutes_real": 104
   },
   {
    "day": "2026-12-11",
@@ -3714,7 +3795,7 @@
    "kind": "notebook",
    "title": "Review · your newest misses",
    "redo": "^",
-   "redo_max": 10,
+   "redo_max": 5,
    "redo_sort": "new",
    "quiz": {
     "mix": [
@@ -3740,11 +3821,28 @@
    "video": [],
    "stars": [],
    "pages": [],
-   "drills_in": [
-    "2026-11-30",
-    "2026-11-16"
-   ],
    "minq": 1.63,
+   "carry": [
+    {
+     "day": "2026-11-19",
+     "from": "Sat Dec 5",
+     "say": "the pull box stretch and the box fill questions",
+     "quiz": true,
+     "after": false,
+     "vsay": "the last 23 minutes of the box fill video: pull boxes",
+     "video": [
+      {
+       "id": "23EPUnit2",
+       "from": 3200,
+       "to": 4831,
+       "say": "Pull boxes: 8× for a straight pull, 6× for angle and U pulls, the distance between raceways holding the same conductor"
+      }
+     ],
+     "steps": [
+      "The video teaches the pull box ones: 8 × the largest raceway for a straight pull; 6 × the largest plus the others in the row for angle and U pulls."
+     ]
+    }
+   ],
    "minutes_real": 104
   },
   {
@@ -3909,6 +4007,6 @@
   "2026-12-15": "2026-12-18",
   "2026-12-16": "2026-12-19"
  },
- "checked": "Plan checked Dec 5: every weeknight from Nov 20 fits 1 h 45 and every Saturday 2 h 05 at the pace you really watch (45 minutes more on Dec 3 to 5, with no gym first), every count and minute shown is the real one, every problem a night asks for is written on its card, page ranges match the books' contents, no quiz asks ahead of its video, and the two benchmarks hold no question seen before.",
+ "checked": "Plan checked Dec 7: every weeknight from Nov 20 fits 1 h 45 and every Saturday 2 h 05 at the pace you really watch (45 minutes more on Dec 3 to 5, with no gym first), every count and minute shown is the real one, every problem a night asks for is written on its card, page ranges match the books' contents, no quiz asks ahead of its video, and the two benchmarks hold no question seen before.",
  "pace": 1.2
 }
