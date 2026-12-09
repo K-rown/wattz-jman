@@ -2107,7 +2107,7 @@
    },
    "stars": [],
    "minq": 2,
-   "drill_at": "2026-12-15",
+   "drill_at": "unsat",
    "work": [],
    "quiz_away": true,
    "carried_to": "2026-12-02",
@@ -2341,7 +2341,7 @@
      "after": true
     }
    ],
-   "drill_at": "2026-12-16",
+   "drill_at": "unsat",
    "lead": "Tonight is rows 1 to 4: questions on what you have already watched, then a formula sprint. Then stop and sleep: benchmark 1 is at 1 pm tomorrow.",
    "tonight_n": 4,
    "later": "Not tonight. Rows 5 to 11 get their own nights this week, after the sim.",
@@ -2436,7 +2436,7 @@
      "min": 2
     }
    ],
-   "drill_at": "2026-12-15",
+   "drill_at": "unsat",
    "quiz_away": true,
    "lead": "Tonight is about an hour: the video, then the two problems under it. Its other four problems and its 20 questions are on Thursday's card.",
    "minutes_real": 61
@@ -2445,26 +2445,9 @@
    "day": "2026-12-04",
    "kind": "study",
    "title": "Motor feeders, air conditioning, transformers · Art 422, 424, 440",
-   "video": [
-    {
-     "id": "23EPUnit4",
-     "from": 7254,
-     "to": 10215,
-     "say": "Unit 4, the end: feeders 430.24 and 430.62, air conditioning 440, transformers 450.3"
-    }
-   ],
-   "pages": [
-    {
-     "book": "NEC Vol 1",
-     "printed": "589–600",
-     "viewer": "609–620",
-     "what": "Art 422 and 424",
-     "url": "https://www.mikeholt.com/checkout/#/account/digital-books/book-viewer/23UNEC1-DB/5392"
-    }
-   ],
-   "steps": [
-    "Highlight 422, 424 and 440 from their ★ lists: 422.10, 422.11, 422.16 cords, 422.31 disconnects, 424.3, 440.4(B), 440.14. Six of the seventy are Articles 400–490."
-   ],
+   "video": [],
+   "pages": [],
+   "steps": [],
    "drill": {
     "mix": [
      {
@@ -2516,47 +2499,15 @@
     "from": 40,
     "to": 62
    },
-   "stars": [
-    "23UNEC1Article422",
-    "23UNEC1Article424",
-    "23UNEC1Article440"
-   ],
-   "work": [
-    {
-     "q": "One feeder supplies three 460 V, three-phase motors: 10 hp, 15 hp and 25 hp. Terminals rated 75°C. What size copper feeder conductors?",
-     "a": "4 AWG. Table 430.250 at 460 V: 14 A, 21 A, 34 A. 430.24: 125% of the largest plus the others. 34 × 1.25 = 42.5; 42.5 + 21 + 14 = 77.5 A. Table 310.16, 75°C: 6 AWG is 65 A, too small; 4 AWG is 85 A.",
-     "min": 3
-    },
-    {
-     "q": "The same three motors, each on its own inverse time breaker. What is the largest feeder breaker?",
-     "a": "125 A. 430.62(A): the largest branch breaker plus the FLC of the other motors. Largest: 34 × 2.5 = 85, next size up 90 A. 90 + 21 + 14 = 125 A. A feeder may not round up; 125 A happens to be a standard size.",
-     "min": 3
-    }
-   ],
+   "stars": [],
+   "work": [],
    "minq": 2,
    "drill_at": "2026-12-16",
-   "carry": [
-    {
-     "day": "2026-11-20",
-     "from": "Fri Nov 20",
-     "say": "the 12 minutes of the dwelling video that work the lighting load",
-     "vsay": "the lighting load, worked on video",
-     "video": [
-      {
-       "id": "23EPUnit6",
-       "from": 1643,
-       "to": 2340,
-       "say": "The lighting load, worked: 3 VA a square foot, then the 35%"
-      }
-     ],
-     "steps": [
-      "He teaches from the 2023 book. When he says 220.41, open 220.14(J); when he says Table 220.45, open Table 220.42. Both are highlighted in your book already.",
-      "Three steps, the same for every house. One: square feet × 3 VA, plus 1,500 VA for each of the two small-appliance circuits, plus 1,500 VA for the laundry circuit (220.52). Two: Table 220.42, the first 3,000 VA counts in full and the rest at 35%. Three: add those two.",
-      "A 2,000 sq ft house: 6,000 + 3,000 + 1,500 = 10,500 VA. First 3,000 in full; the other 7,500 × 0.35 = 2,625. 3,000 + 2,625 = 5,625 VA."
-     ]
-    }
-   ],
-   "minutes_real": 103
+   "carry": [],
+   "quiz_away": true,
+   "carried_to": "2026-12-11",
+   "lead": "Night off. Its video is on Tue Dec 15, its problems and questions on Fri Dec 18, the lighting video on Sat Dec 19.",
+   "minutes_real": 0
   },
   {
    "day": "2026-12-05",
@@ -3332,9 +3283,41 @@
    "video": [],
    "stars": [],
    "pages": [],
-   "redo_max": 30,
+   "redo_max": 2,
    "redo_sort": "twice",
    "carry": [
+    {
+     "day": "2026-12-04",
+     "from": "Tue Dec 8",
+     "say": "the end of the motors video",
+     "vsay": "Unit 4, the end: motor feeders, air conditioning, transformers",
+     "video": [
+      {
+       "id": "23EPUnit4",
+       "from": 7254,
+       "to": 10215,
+       "say": "Unit 4, the end: feeders 430.24 and 430.62, air conditioning 440, transformers 450.3"
+      }
+     ],
+     "stars": [
+      "23UNEC1Article422",
+      "23UNEC1Article424",
+      "23UNEC1Article440"
+     ],
+     "pages": [
+      {
+       "book": "NEC Vol 1",
+       "printed": "589–600",
+       "viewer": "609–620",
+       "what": "Art 422 and 424",
+       "url": "https://www.mikeholt.com/checkout/#/account/digital-books/book-viewer/23UNEC1-DB/5392"
+      }
+     ],
+     "vsteps": [
+      "Highlight 422, 424 and 440 from their ★ lists: 422.10, 422.11, 422.16 cords, 422.31 disconnects, 424.3, 440.4(B), 440.14. Six of the seventy are Articles 400–490."
+     ],
+     "steps": []
+    },
     {
      "day": "2026-11-12",
      "from": "Fri Nov 13",
@@ -3347,7 +3330,7 @@
      ]
     }
    ],
-   "minutes_real": 105
+   "minutes_real": 104
   },
   {
    "day": "2026-12-12",
@@ -3867,7 +3850,7 @@
    "kind": "notebook",
    "title": "Review · theory misses",
    "redo": "^(Theory\\b|\\d{1,2}\\.\\d)",
-   "redo_max": 10,
+   "redo_max": 5,
    "redo_sort": "twice",
    "quiz": {
     "mix": [
@@ -3895,11 +3878,38 @@
    "video": [],
    "stars": [],
    "pages": [],
-   "drills_in": [
-    "2026-12-01",
-    "2026-12-03"
-   ],
    "minq": 1.63,
+   "carry": [
+    {
+     "day": "2026-12-04",
+     "from": "Tue Dec 8",
+     "wsay": "the 2 motor feeder problems from Tuesday's video",
+     "work": [
+      {
+       "q": "One feeder supplies three 460 V, three-phase motors: 10 hp, 15 hp and 25 hp. Terminals rated 75°C. What size copper feeder conductors?",
+       "a": "4 AWG. Table 430.250 at 460 V: 14 A, 21 A, 34 A. 430.24: 125% of the largest plus the others. 34 × 1.25 = 42.5; 42.5 + 21 + 14 = 77.5 A. Table 310.16, 75°C: 6 AWG is 65 A, too small; 4 AWG is 85 A.",
+       "min": 3
+      },
+      {
+       "q": "The same three motors, each on its own inverse time breaker. What is the largest feeder breaker?",
+       "a": "125 A. 430.62(A): the largest branch breaker plus the FLC of the other motors. Largest: 34 × 2.5 = 85, next size up 90 A. 90 + 21 + 14 = 125 A. A feeder may not round up; 125 A happens to be a standard size.",
+       "min": 3
+      }
+     ],
+     "steps": [
+      "The video you watched Tuesday: 430.24 for the feeder conductors, 430.62(A) for the feeder breaker. Work each one before you open its answer."
+     ]
+    },
+    {
+     "day": "2026-12-04",
+     "from": "Tue Dec 8",
+     "say": "the 23 questions on Tuesday's motors video",
+     "quiz": true,
+     "steps": [
+      "Motor feeders, air conditioning (Art 440) and transformers (450.3), from the end of the Unit 4 video."
+     ]
+    }
+   ],
    "minutes_real": 104
   },
   {
@@ -3931,12 +3941,32 @@
    "stars": [],
    "pages": [],
    "drills_in": [
-    "2026-12-02",
     "2026-12-04",
     "2026-12-12"
    ],
    "minq": 1.62,
-   "minutes_real": 123
+   "carry": [
+    {
+     "day": "2026-11-20",
+     "from": "Fri Nov 20",
+     "say": "the 12 minutes of the dwelling video that work the lighting load",
+     "vsay": "the lighting load, worked on video",
+     "video": [
+      {
+       "id": "23EPUnit6",
+       "from": 1643,
+       "to": 2340,
+       "say": "The lighting load, worked: 3 VA a square foot, then the 35%"
+      }
+     ],
+     "steps": [
+      "He teaches from the 2023 book. When he says 220.41, open 220.14(J); when he says Table 220.45, open Table 220.42. Both are highlighted in your book already.",
+      "Three steps, the same for every house. One: square feet × 3 VA, plus 1,500 VA for each of the two small-appliance circuits, plus 1,500 VA for the laundry circuit (220.52). Two: Table 220.42, the first 3,000 VA counts in full and the rest at 35%. Three: add those two.",
+      "A 2,000 sq ft house: 6,000 + 3,000 + 1,500 = 10,500 VA. First 3,000 in full; the other 7,500 × 0.35 = 2,625. 3,000 + 2,625 = 5,625 VA."
+     ]
+    }
+   ],
+   "minutes_real": 110
   },
   {
    "day": "2026-12-20",
@@ -4024,6 +4054,6 @@
   "2026-12-15": "2026-12-18",
   "2026-12-16": "2026-12-19"
  },
- "checked": "Plan checked Dec 7: every weeknight from Nov 20 fits 1 h 45 and every Saturday 2 h 05 at the pace you really watch (45 minutes more on Dec 3 to 5, with no gym first), every count and minute shown is the real one, every problem a night asks for is written on its card, page ranges match the books' contents, no quiz asks ahead of its video, and the two benchmarks hold no question seen before.",
+ "checked": "Plan checked Dec 8: every weeknight from Nov 20 fits 1 h 45 and every Saturday 2 h 05 at the pace you really watch (45 minutes more on Dec 3 to 5, with no gym first), every count and minute shown is the real one, every problem a night asks for is written on its card, page ranges match the books' contents, no quiz asks ahead of its video, and the two benchmarks hold no question seen before.",
  "pace": 1.2
 }

@@ -149,6 +149,7 @@ for i, d in enumerate(DAYS):
     L = qs(d['quiz']); buckets = collections.defaultdict(list)
     # 2026-12-01: a quiz carried whole to a later night is asked on that night
     at = next((j for j, e in enumerate(DAYS) for c in e.get('carry', []) if c['day'] == d['day'] and c.get('quiz')), i)
+    if d.get('quiz_away') and at == i: continue   # 2026-12-08: a quiz taken off its night and carried nowhere is not asked
     for k, n, q in L:
         j, label = teach(k, n, q)
         v = 'OK' if isinstance(j, int) and j <= at else 'AHEAD' if isinstance(j, int) else 'PRIOR' if j == 'PRIOR' else 'UNTAUGHT'

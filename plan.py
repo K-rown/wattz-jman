@@ -1134,6 +1134,30 @@ DAY["2026-11-20"]["drill_at"] = "unsat"; del _m10["drills_in"]
 _m10["carry"] = [_mw, _mq] + list(_m10.get("carry", []))
 _m10["redo_max"] = 14
 
+# 26. Tue Dec 8: "I'm going to skip tonight." Every night to Dec 19 is full, so Skip (which pushes every night back
+#     one) would run into exam week. Tonight's rows go where reviews give way instead: the end of the motors video to
+#     Tue Dec 15 (in place of most of its twice-missed redo; Sat Dec 19 still redoes those), its two feeder problems
+#     and its 23 questions to Fri Dec 18 (in place of its two lookup drills), the lighting load video to Sat Dec 19
+#     (in place of one lookup drill).
+_tu, _d15, _d18, _d19 = DAY["2026-12-04"], DAY["2026-12-11"], DAY["2026-12-15"], DAY["2026-12-16"]
+assert [c["day"] for c in _tu["carry"]] == ["2026-11-20"] and _d18["drills_in"] == ["2026-12-01", "2026-12-03"]
+assert _d19["drills_in"] == ["2026-12-02", "2026-12-04", "2026-12-12"] and _tu["quiz"] == {"key": "Exam_Prep_Unit_4", "from": 40, "to": 62}
+_d15["carry"] = [{"day": "2026-12-04", "from": "Tue Dec 8", "say": "the end of the motors video", "vsay": "Unit 4, the end: motor feeders, air conditioning, transformers",
+                  "video": _tu["video"], "stars": _tu["stars"], "pages": _tu["pages"], "vsteps": list(_tu["steps"]), "steps": []}] + list(_d15.get("carry", []))
+_d15["redo_max"] = 2
+_d18["carry"] = [{"day": "2026-12-04", "from": "Tue Dec 8", "wsay": "the 2 motor feeder problems from Tuesday's video", "work": _tu["work"],
+                  "steps": ["The video you watched Tuesday: 430.24 for the feeder conductors, 430.62(A) for the feeder breaker. Work each one before you open its answer."]},
+                 {"day": "2026-12-04", "from": "Tue Dec 8", "say": "the 23 questions on Tuesday's motors video", "quiz": True,
+                  "steps": ["Motor feeders, air conditioning (Art 440) and transformers (450.3), from the end of the Unit 4 video."]}] + list(_d18.get("carry", []))
+for _x in _d18["drills_in"]: DAY[_x]["drill_at"] = "unsat"
+del _d18["drills_in"]
+_d18["redo_max"] = 5
+_d19["carry"] = list(_tu["carry"]) + list(_d19.get("carry", []))
+DAY["2026-12-02"]["drill_at"] = "unsat"; _d19["drills_in"] = ["2026-12-04", "2026-12-12"]
+_tu["carry"] = []; _tu["video"] = []; _tu["work"] = []; _tu["stars"] = []; _tu["pages"] = []; _tu["steps"] = []
+_tu["quiz_away"] = True; _tu["carried_to"] = "2026-12-11"
+_tu["lead"] = "Night off. Its video is on Tue Dec 15, its problems and questions on Fri Dec 18, the lighting video on Sat Dec 19."
+
 CROSSWALK = [
     ("220.41 dwelling general lighting", "220.14(J)"), ("Table 220.42(A) lighting unit loads", "Table 220.12"),
     ("220.42(B) energy-code exception", "220.12 Exception"), ("220.43 office receptacle load", "220.14(K)"),
