@@ -1158,6 +1158,20 @@ _tu["carry"] = []; _tu["video"] = []; _tu["work"] = []; _tu["stars"] = []; _tu["
 _tu["quiz_away"] = True; _tu["carried_to"] = "2026-12-11"
 _tu["lead"] = "Night off. Its video is on Tue Dec 15, its problems and questions on Fri Dec 18, the lighting video on Sat Dec 19."
 
+# 27. Thu Dec 10, 9:40 pm: up at 5:30 for work, nothing sat tonight. Monday's four motor problems and its 20
+#     questions go to Sat Dec 12, first on the card, in place of Saturday's redo; Saturday runs to 2 h 20, the day
+#     before benchmark 2. Tonight's own twenty (Module III Q1-20) and its redo give way: the review nights bring the
+#     misses back.
+_th10, _sat12 = DAY["2026-12-07"], DAY["2026-12-09"]
+_mcar = [c for c in _th10["carry"] if c["day"] == "2026-12-03"]
+assert len(_mcar) == 2 and _sat12["carry"][0]["day"] == "2026-12-02"
+_th10["carry"] = [c for c in _th10["carry"] if c["day"] != "2026-12-03"]
+_th10["quiz_away"] = True; _th10["carried_to"] = "2026-12-09"; _th10["redo_max"] = 0; _th10["steps"] = []
+_th10["lead"] = "Night off: up at 5:30. Monday's motor problems and questions are on Saturday's card."
+_sat12["carry"] = [dict(c, **{"from": "Mon Dec 7"}) for c in _mcar] + list(_sat12["carry"])
+_sat12["redo_max"] = 0
+ULTRA["2026-12-12"] = 140
+
 CROSSWALK = [
     ("220.41 dwelling general lighting", "220.14(J)"), ("Table 220.42(A) lighting unit loads", "Table 220.12"),
     ("220.42(B) energy-code exception", "220.12 Exception"), ("220.43 office receptacle load", "220.14(K)"),
