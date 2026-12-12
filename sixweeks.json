@@ -1097,7 +1097,7 @@
     }
    ],
    "drill_at": "unsat",
-   "carried_to": "2026-12-08",
+   "carried_to": "2026-12-16",
    "minutes_real": 85
   },
   {
@@ -1589,7 +1589,7 @@
     "23UNEC1Article352"
    ],
    "read_min": 30,
-   "drill_at": "2026-12-08",
+   "drill_at": "unsat",
    "carried_to": "2026-11-25",
    "minutes_real": 60
   },
@@ -2502,7 +2502,7 @@
    "stars": [],
    "work": [],
    "minq": 2,
-   "drill_at": "2026-12-16",
+   "drill_at": "unsat",
    "carry": [],
    "quiz_away": true,
    "carried_to": "2026-12-11",
@@ -2617,6 +2617,7 @@
    ],
    "redo_max": 17,
    "drill_at": "2026-12-21",
+   "carried_to": "2026-12-15",
    "minutes_real": 104
   },
   {
@@ -3019,7 +3020,7 @@
   {
    "day": "2026-12-08",
    "kind": "notebook",
-   "title": "250, 220 and 314 misses",
+   "title": "Grounding · 20 questions",
    "redo": "^(Table\\s+)?(250|220|314)\\.",
    "what": "Your grounding, load-calc and box-fill misses. For each one you miss again, read the whole section in the 2020 book, not just the line. Then the one whole dwelling calculation written out under them.",
    "steps": [],
@@ -3042,35 +3043,11 @@
    "video": [],
    "stars": [],
    "pages": [],
-   "work": [
-    {
-     "q": "The standard method, start to finish: a 2,000 sq ft house, 120/240 V, with a 10 kW range, a 5 kW dryer, a 4.5 kW water heater and a 1.2 kW dishwasher. What is the service load in amperes?",
-     "a": "101 A. Lighting 6,000 + small-appliance 3,000 + laundry 1,500 = 10,500; 3,000 at 100% and 7,500 at 35% = 5,625 VA (Table 220.42). Water heater and dishwasher: only two appliances, so no 75% (220.53 needs four): 5,700. Dryer 5,000 (220.54). Range 8,000 (Table 220.55, Column C). 5,625 + 5,700 + 5,000 + 8,000 = 24,325 VA ÷ 240 V = 101 A.",
-     "min": 7
-    }
-   ],
-   "drills_in": [
-    "2026-11-26"
-   ],
-   "carry": [
-    {
-     "day": "2026-11-20",
-     "from": "Fri Nov 20",
-     "say": "the 20 dwelling load questions that were never taken",
-     "quiz": true,
-     "steps": [
-      "Book open at Article 220. Every question is one of these rules used once; all of them are on the pages you highlighted on Nov 20.",
-      "Lighting, 220.14(J) and Table 220.42: square feet × 3 VA, plus 3,000 VA for the two small-appliance circuits, plus 1,500 VA for the laundry. The first 3,000 VA in full, the rest at 35%.",
-      "Appliances, 220.53: four or more fastened in place count at 75% of their total; three or fewer count in full. Four that add up to 8,000 VA count as 6,000 VA.",
-      "Dryer, 220.54: 5,000 W or the nameplate, whichever is larger. A 4.5 kW dryer counts as 5 kW; a 6 kW dryer counts as 6 kW.",
-      "Range, Table 220.55, Column C: one range over 8¾ kW and up to 12 kW is 8 kW. Over 12 kW, Note 1 adds 5% for each kW over 12, and half a kW or more counts as a whole one. A 14 kW range: 2 over, 8 × 1.10 = 8.8 kW. A 17.5 kW range: 5.5 over counts as 6, 8 × 1.30 = 10.4 kW.",
-      "Oven and cooktop, Note 4 under Table 220.55: one wall oven or one cooktop counts at its nameplate. A cooktop and up to two wall ovens on one circuit in the same room: add the nameplates and treat the total as one range. A 6 kW cooktop and two 4 kW ovens are one 14 kW range, 8.8 kW.",
-      "Air conditioning against heat, 220.60: count only the larger. Heat counts in full (220.51). A/C in VA is amperes × volts: 25 A at 240 V is 6,000 VA, so against 10 kW of heat you count the 10 kW."
-     ]
-    }
-   ],
-   "redo_max": 8,
-   "minutes_real": 102
+   "work": [],
+   "carry": [],
+   "redo_max": 0,
+   "lead": "Just these 20 tonight. The ones you already answered are saved: press the quiz and carry on. The load questions are on Sat Dec 19.",
+   "minutes_real": 30
   },
   {
    "day": "2026-12-09",
@@ -3941,7 +3918,6 @@
    "stars": [],
    "pages": [],
    "drills_in": [
-    "2026-12-04",
     "2026-12-12"
    ],
    "minq": 1.62,
@@ -3949,7 +3925,7 @@
     {
      "day": "2026-11-20",
      "from": "Fri Nov 20",
-     "say": "the 12 minutes of the dwelling video that work the lighting load",
+     "say": "the 12 minutes of the dwelling video, and its 20 dwelling load questions",
      "vsay": "the lighting load, worked on video",
      "video": [
       {
@@ -3960,13 +3936,30 @@
       }
      ],
      "steps": [
+      "Book open at Article 220. Every question is one of these rules used once; all of them are on the pages you highlighted on Nov 20.",
+      "Lighting, 220.14(J) and Table 220.42: square feet × 3 VA, plus 3,000 VA for the two small-appliance circuits, plus 1,500 VA for the laundry. The first 3,000 VA in full, the rest at 35%.",
+      "Appliances, 220.53: four or more fastened in place count at 75% of their total; three or fewer count in full. Four that add up to 8,000 VA count as 6,000 VA.",
+      "Dryer, 220.54: 5,000 W or the nameplate, whichever is larger. A 4.5 kW dryer counts as 5 kW; a 6 kW dryer counts as 6 kW.",
+      "Range, Table 220.55, Column C: one range over 8¾ kW and up to 12 kW is 8 kW. Over 12 kW, Note 1 adds 5% for each kW over 12, and half a kW or more counts as a whole one. A 14 kW range: 2 over, 8 × 1.10 = 8.8 kW. A 17.5 kW range: 5.5 over counts as 6, 8 × 1.30 = 10.4 kW.",
+      "Oven and cooktop, Note 4 under Table 220.55: one wall oven or one cooktop counts at its nameplate. A cooktop and up to two wall ovens on one circuit in the same room: add the nameplates and treat the total as one range. A 6 kW cooktop and two 4 kW ovens are one 14 kW range, 8.8 kW.",
+      "Air conditioning against heat, 220.60: count only the larger. Heat counts in full (220.51). A/C in VA is amperes × volts: 25 A at 240 V is 6,000 VA, so against 10 kW of heat you count the 10 kW."
+     ],
+     "quiz": true,
+     "vsteps": [
       "He teaches from the 2023 book. When he says 220.41, open 220.14(J); when he says Table 220.45, open Table 220.42. Both are highlighted in your book already.",
       "Three steps, the same for every house. One: square feet × 3 VA, plus 1,500 VA for each of the two small-appliance circuits, plus 1,500 VA for the laundry circuit (220.52). Two: Table 220.42, the first 3,000 VA counts in full and the rest at 35%. Three: add those two.",
       "A 2,000 sq ft house: 6,000 + 3,000 + 1,500 = 10,500 VA. First 3,000 in full; the other 7,500 × 0.35 = 2,625. 3,000 + 2,625 = 5,625 VA."
      ]
     }
    ],
-   "minutes_real": 110
+   "work": [
+    {
+     "q": "The standard method, start to finish: a 2,000 sq ft house, 120/240 V, with a 10 kW range, a 5 kW dryer, a 4.5 kW water heater and a 1.2 kW dishwasher. What is the service load in amperes?",
+     "a": "101 A. Lighting 6,000 + small-appliance 3,000 + laundry 1,500 = 10,500; 3,000 at 100% and 7,500 at 35% = 5,625 VA (Table 220.42). Water heater and dishwasher: only two appliances, so no 75% (220.53 needs four): 5,700. Dryer 5,000 (220.54). Range 8,000 (Table 220.55, Column C). 5,625 + 5,700 + 5,000 + 8,000 = 24,325 VA ÷ 240 V = 101 A.",
+     "min": 7
+    }
+   ],
+   "minutes_real": 125
   },
   {
    "day": "2026-12-20",
@@ -4054,6 +4047,6 @@
   "2026-12-15": "2026-12-18",
   "2026-12-16": "2026-12-19"
  },
- "checked": "Plan checked Dec 10: every weeknight from Nov 20 fits 1 h 45 and every Saturday 2 h 05 at the pace you really watch (45 minutes more on Dec 3 to 5, with no gym first), every count and minute shown is the real one, every problem a night asks for is written on its card, page ranges match the books' contents, no quiz asks ahead of its video, and the two benchmarks hold no question seen before.",
+ "checked": "Plan checked Dec 11: every weeknight from Nov 20 fits 1 h 45 and every Saturday 2 h 05 at the pace you really watch (45 minutes more on Dec 3 to 5, with no gym first), every count and minute shown is the real one, every problem a night asks for is written on its card, page ranges match the books' contents, no quiz asks ahead of its video, and the two benchmarks hold no question seen before.",
  "pace": 1.2
 }

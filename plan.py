@@ -1172,6 +1172,24 @@ _sat12["carry"] = [dict(c, **{"from": "Mon Dec 7"}) for c in _mcar] + list(_sat1
 _sat12["redo_max"] = 0
 ULTRA["2026-12-12"] = 140
 
+# 28. Fri Dec 11, 11:30 pm: tonight is the Art 250 questions only, already part answered, so that quiz is untouched
+#     (its answers are kept under mix:2026-12-08). The 20 dwelling load questions and the whole dwelling calculation
+#     go to Sat Dec 19, under the lighting load video that teaches them, in place of one mixed lookup drill. The
+#     Art 230 drill and tonight's redo give way; Wednesday's open theory redo is left to Fri Dec 18's theory review.
+_fr11, _d19 = DAY["2026-12-08"], DAY["2026-12-16"]
+_ld, _lv = _fr11["carry"][0], _d19["carry"][0]
+assert len(_fr11["carry"]) == 1 and _ld["day"] == _lv["day"] == "2026-11-20" and _ld["quiz"] and _lv["video"] and len(_fr11["work"]) == 1
+assert _fr11["drills_in"] == ["2026-11-26"] and _d19["drills_in"] == ["2026-12-04", "2026-12-12"]
+_d19["carry"] = [dict(_lv, quiz=True, say="the 12 minutes of the dwelling video, and its 20 dwelling load questions", vsteps=list(_lv["steps"]), steps=list(_ld["steps"]))] + list(_d19["carry"][1:])
+_d19["work"] = list(_fr11["work"]) + list(_d19.get("work") or [])
+_d19["drills_in"] = ["2026-12-12"]; DAY["2026-12-04"]["drill_at"] = "unsat"
+_fr11["carry"] = []; _fr11["work"] = []; _fr11["redo_max"] = 0
+del _fr11["drills_in"]; DAY["2026-11-26"]["drill_at"] = "unsat"
+_fr11["title"] = "Grounding · 20 questions"
+_fr11["lead"] = "Just these 20 tonight. The ones you already answered are saved: press the quiz and carry on. The load questions are on Sat Dec 19."
+DAY["2026-11-20"]["carried_to"] = "2026-12-16"
+DAY["2026-12-05"]["carried_to"] = "2026-12-15"
+
 CROSSWALK = [
     ("220.41 dwelling general lighting", "220.14(J)"), ("Table 220.42(A) lighting unit loads", "Table 220.12"),
     ("220.42(B) energy-code exception", "220.12 Exception"), ("220.43 office receptacle load", "220.14(K)"),
